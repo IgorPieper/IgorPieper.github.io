@@ -116,6 +116,13 @@ body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
   .sidebar,.contact-panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
   .copy-status{grid-column:1/-1}
 }
+.book-search{display:flex;align-items:center;gap:8px;max-width:100%;width:260px;min-width:0;color:var(--muted);background:var(--tile);border:1px solid var(--line);border-radius:8px;padding:0 10px}
+.book-search[hidden]{display:none}
+.book-search:focus-within{border-color:var(--active-line);outline:1px solid var(--accent)}
+.book-search svg{flex:none}
+.book-search input{font:inherit;font-size:13px;color:var(--text);background:transparent;border:0;outline:none;width:100%;min-width:0;padding:7px 0}
+.book-search input::placeholder{color:var(--muted);opacity:1}
+@media(max-width:600px){.header-actions{width:100%}.book-search{width:100%}}
 </style>
 </head>
 <body>
@@ -143,6 +150,10 @@ body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
         <p id="panelDescription">Moje aktualne projekty.</p>
       </div>
       <div class="header-actions">
+      <label id="bookSearchControl" class="book-search" hidden>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
+        <input id="bookSearch" type="search" placeholder="Szukaj tytułu lub autora" aria-label="Szukaj tytułu lub autora" autocomplete="off">
+      </label>
       <label id="sortControl" class="sort-control" hidden>
         <span id="sortLabel">Sortuj:</span>
         <select id="bookSort">
@@ -180,6 +191,21 @@ const HOME="home";
 let active=HOME, renderVersion=0, bookRequests=new Map();
 const sortControl=document.getElementById('sortControl');
 const bookSort=document.getElementById('bookSort');
+const bookSearch=document.getElementById('bookSearch');
+const bookSearchControl=document.getElementById('bookSearchControl');
+function normalizeBookSearch(value){
+  return String(value??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ł/g,'l');
+}
+function filterBooks(books,query){
+  const words=normalizeBookSearch(query).trim().split(/\s+/).filter(Boolean);
+  return books.filter(book=>{
+    const haystack=normalizeBookSearch([book.title,book.titleEn,book.description,book.descriptionEn].filter(Boolean).join(' '));
+    return words.every(word=>haystack.includes(word));
+  });
+}
+bookSearch.addEventListener('input',()=>{
+  if(active==='opracowania'&&displayedBooks){content.scrollTop=0;renderBookCards(displayedBooks);}
+});
 const sortModes=['github','github-reverse','az','za'];
 let sortMode='github', displayedBooks=null;
 try {const saved=localStorage.getItem('portfolio-book-sort');if(sortModes.includes(saved))sortMode=saved;}catch{}
@@ -193,6 +219,8 @@ function sortBooks(books, mode, lang){
   return sorted;
 }
 function updateSortLabels(){
+  bookSearch.placeholder=text('Szukaj tytułu lub autora','Search title or author');
+  bookSearch.setAttribute('aria-label',bookSearch.placeholder);
   document.getElementById('sortLabel').textContent=text('Sortuj:','Sort:');
   const labels=language==='en'?['Original order','Original order (reverse)','Alphabetical A–Z','Alphabetical Z–A']:['Kolejność oryginalna','Kolejność oryginalna (odwrotnie)','Alfabetycznie A–Z','Alfabetycznie Z–A'];
   [...bookSort.options].forEach((option,i)=>option.textContent=labels[i]);
@@ -363,7 +391,13 @@ function loadBooks(lang){
 
 function renderBookCards({books,partial}){
   content.replaceChildren();
-  for(const book of sortBooks(books,sortMode,language))content.append(makeCard(book));
+  const filtered=filterBooks(books,bookSearch.value);
+  for(const book of sortBooks(filtered,sortMode,language))content.append(makeCard(book));
+  if(!filtered.length){
+    const p=document.createElement('p');p.className='status';
+    p.textContent=text('Nie znaleziono pasujących opracowań.','No matching book takeaways.');
+    content.append(p);
+  }
   if(partial){
     const p=document.createElement('p'); p.className='status';
     p.textContent=text('Podgląd awaryjny: niepełna lista ze zrzutu ekranu. Pełna lista zostanie wygenerowana podczas publikacji.','Offline preview: incomplete list. Full list is generated during deployment.');
@@ -387,6 +421,7 @@ async function show(id){
   active=id;
   displayedBooks=null;
   sortControl.hidden=id!=='opracowania';
+  bookSearchControl.hidden=id!=='opracowania';
   const version=++renderVersion;
   setHeader(id);
   for(const b of categories.children) b.setAttribute('aria-pressed', String(b.dataset.category===id));
