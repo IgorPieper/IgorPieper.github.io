@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1d2230">
+<title>Igor Pieper</title>
+<link rel="icon" href="favicon.svg">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#151822;
+  --panel:#1d2230;
+  --panel-soft:#202637;
+  --tile:#181d29;
+  --line:#343949;
+  --line-soft:#40475d;
+  --text:#eef0f8;
+  --muted:#a6aec6;
+  --accent:#bb9ae8;
+  --active:#3d3155;
+  --active-line:#8666b0;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.shell{width:min(1364px,calc(100% - 32px));margin-inline:auto}
+.topbar{background:var(--panel);border-bottom:1px solid var(--line)}
+.top-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:58px}
+.brand{display:flex;align-items:center;gap:12px;font-size:19px;font-weight:720;letter-spacing:-.025em;white-space:nowrap}
+.brand-icon{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:var(--active);border:1px solid var(--active-line);color:var(--accent);font-size:13px;font-weight:750;letter-spacing:.04em}
+.social{display:flex;justify-content:flex-end;align-items:center;gap:5px;flex-wrap:wrap}
+.social a,.category,.language button{border:1px solid var(--line);border-radius:8px;background:var(--tile);transition:background .12s,border-color .12s,transform .12s}
+.social a{display:flex;align-items:center;justify-content:center;padding:6px 12px;min-height:32px;font-size:13px}
+.social a[href]:hover,.category:hover,.language button:hover{background:#292c3c;border-color:var(--active-line)}
+.social a[aria-disabled=true]{cursor:default;color:var(--muted)}
+.workspace{display:grid;grid-template-columns:230px minmax(0,1fr);gap:12px;margin-block:13px;min-height:calc(100dvh - 85px)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;min-width:0}
+.side-column{display:flex;flex-direction:column;gap:12px;align-self:start;min-width:0}
+.sidebar{padding:16px;display:flex;flex-direction:column;gap:6px}
+.contact-panel{padding:16px;display:flex;flex-direction:column;gap:6px}
+.contact-action{display:block;text-align:left;padding:9px 12px;width:100%;min-height:36px;font-weight:500;border:1px solid var(--line);border-radius:8px;background:var(--tile);transition:background .12s,border-color .12s}
+.contact-action:not(:disabled):hover{background:#292c3c;border-color:var(--active-line)}
+.contact-action:disabled{color:var(--muted);cursor:default}
+.copy-status{margin:2px 0 0;color:var(--accent);font-size:12px;overflow-wrap:anywhere;user-select:text}
+.copy-status:empty{display:none}
+.category{text-align:left;padding:9px 12px;width:100%;min-height:36px;font-weight:500}
+.category[aria-pressed=true]{background:var(--active);border-color:var(--active-line);color:#e8d8ff}
+.viewer{display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
+.viewer-header{padding:14px 20px 12px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.015),rgba(255,255,255,0))}
+.viewer-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.header-actions{display:flex;align-items:center;gap:8px;max-width:100%;flex-wrap:wrap}
+.current-work{grid-column:1/-1;min-height:184px}
+.current-work h2{margin:0 0 12px;font-size:21px;line-height:1.35}
+.current-work .work-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:14px}
+.current-work .project{min-height:130px;box-shadow:none}
+.sort-control{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);max-width:100%}
+.sort-control[hidden]{display:none}
+.sort-control select{font:inherit;color:var(--text);background:var(--tile);border:1px solid var(--line);border-radius:8px;padding:7px 10px;max-width:100%;cursor:pointer}
+.sort-control select:hover{border-color:var(--active-line)}
+.sort-control select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.viewer-header h1{margin:0;font-size:18px;line-height:1.2;font-weight:800;letter-spacing:-.02em}
+.viewer-header p{margin:4px 0 0;color:var(--muted);font-size:14px;line-height:1.45}
+.viewer-content{padding:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(360px,100%),1fr));align-content:start;gap:14px;min-height:360px;background:var(--panel-soft)}
+.project{display:flex;flex-direction:column;position:relative;border:1px solid var(--line-soft);border-radius:12px;background:var(--tile);padding:24px;min-width:0;min-height:184px;transition:background .15s,border-color .15s,transform .15s,box-shadow .15s;box-shadow:0 10px 24px rgba(0,0,0,.12)}
+.project.placeholder{border-style:dashed;box-shadow:none}
+.project.placeholder .format{color:var(--muted)}
+.project[href]:hover{border-color:var(--active-line);background:#262a3b;transform:translateY(-2px)}
+.project strong{display:block;font-size:21px;line-height:1.35;overflow-wrap:anywhere;padding-right:24px}
+.project p{color:var(--muted);font-size:15px;line-height:1.6;margin:12px 0 0;overflow-wrap:anywhere}
+.project[href]::after{content:"↗";position:absolute;top:24px;right:24px;color:var(--accent);font-size:20px;line-height:1}
+.project img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;margin-bottom:8px}
+.project .format{font-size:12px;color:var(--accent);margin-top:auto;padding-top:14px;letter-spacing:.03em}
+.viewer-footer{display:flex;align-items:center;justify-content:flex-end;gap:12px;padding:8px 12px;border-top:1px solid var(--line);background:var(--panel);min-height:48px}
+.language{display:flex;gap:4px;align-items:center}
+.language button{padding:4px 11px;font-size:12px;min-height:28px}
+.language button[aria-pressed=true]{background:var(--active);border-color:var(--active-line);color:#e8d8ff}
+.status{grid-column:1/-1;color:var(--muted);margin:0;padding:12px 8px}
+.status a{color:var(--accent);text-decoration:underline}
+.status button{background:var(--tile);border:1px solid var(--line);border-radius:7px;padding:5px 10px;margin-left:10px}
+.empty{grid-column:1/-1;display:grid;place-items:center;text-align:center;padding:32px 20px;border:1px dashed var(--line-soft);border-radius:14px;color:var(--muted);min-height:220px;background:rgba(0,0,0,.08)}
+.empty strong{display:block;font-size:16px;color:var(--text);margin-bottom:6px}
+@media(max-width:860px){
+  .workspace{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:10px;min-height:calc(100dvh - 80px)}
+  .sidebar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:10px;gap:6px}
+}
+@media(max-width:600px){
+  .shell{width:calc(100% - 20px)}
+  .top-inner{flex-wrap:wrap;gap:8px;padding-block:10px}
+  .brand{font-size:17px}
+  .social{justify-content:flex-start}
+  .social a{padding:6px 8px;font-size:12px}
+  .sidebar{grid-template-columns:1fr}
+  .contact-panel{padding:10px}
+  .contact-action{font-size:13px;padding:8px}
+  .category{font-size:13px;padding:8px}
+  .viewer-header{padding:14px 14px 12px}
+  .viewer-content{padding:12px;min-height:40vh}
+  .viewer-footer{justify-content:center}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="shell top-inner">
+    <a class="brand" href="#home"><span class="brand-icon">IP</span><span>Igor Pieper</span></a>
+    <nav class="social" aria-label="Media społecznościowe" id="social"></nav>
+  </div>
+</header>
+
+<div class="shell workspace">
+  <div class="side-column">
+    <aside class="panel sidebar" aria-label="Kategorie" id="categories"></aside>
+    <section class="panel contact-panel" id="contactPanel" aria-label="Kontakt i wsparcie">
+      <button type="button" class="contact-action" id="supportButton">Wesprzyj</button>
+      <button type="button" class="contact-action" id="contactButton">Napisz do mnie</button>
+      <p class="copy-status" id="copyStatus" role="status" aria-live="polite"></p>
+    </section>
+  </div>
+
+  <section class="panel viewer" aria-live="polite">
+    <div class="viewer-header">
+      <div>
+        <h1 id="panelTitle">Strona główna</h1>
+        <p id="panelDescription">Moje aktualne projekty.</p>
+      </div>
+      <div class="header-actions">
+      <label id="sortControl" class="sort-control" hidden>
+        <span id="sortLabel">Sortuj:</span>
+        <select id="bookSort">
+          <option value="github">Kolejność oryginalna</option>
+          <option value="github-reverse">Kolejność oryginalna (odwrotnie)</option>
+          <option value="az">Alfabetycznie A–Z</option>
+          <option value="za">Alfabetycznie Z–A</option>
+        </select>
+      </label>
+
+      </div>
+    </div>
+    <main class="viewer-content" id="content"></main>
+    <div class="viewer-footer">
+      <div class="language" role="group" aria-label="Język / Language">
+        <button type="button" data-lang="pl" aria-pressed="true">PL</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script src="content.js"></script>
+<script src="books-data.js"></script>
+<script>
+'use strict';
+const social=document.getElementById('social');
+const categories=document.getElementById('categories');
+const content=document.getElementById('content');
+const panelTitle=document.getElementById('panelTitle');
+const panelDescription=document.getElementById('panelDescription');
+const langButtons=[...document.querySelectorAll('[data-lang]')];
+let language='pl'; try { if(localStorage.getItem('portfolio-language')==='en') language='en'; } catch {}
+const HOME="home";
+let active=HOME, renderVersion=0, bookRequests=new Map();
+const sortControl=document.getElementById('sortControl');
+const bookSort=document.getElementById('bookSort');
+const sortModes=['github','github-reverse','az','za'];
+let sortMode='github', displayedBooks=null;
+try {const saved=localStorage.getItem('portfolio-book-sort');if(sortModes.includes(saved))sortMode=saved;}catch{}
+bookSort.value=sortMode;
+function sortBooks(books, mode, lang){
+  const sorted=[...books];
+  const githubOrder=(a,b)=>a.order-b.order || a.title.localeCompare(b.title,lang);
+  const titleOrder=(a,b)=>a.title.localeCompare(b.title,lang,{sensitivity:'base',numeric:true}) || githubOrder(a,b);
+  sorted.sort(mode==='az'||mode==='za'?titleOrder:githubOrder);
+  if(mode==='github-reverse'||mode==='za')sorted.reverse();
+  return sorted;
+}
+function updateSortLabels(){
+  document.getElementById('sortLabel').textContent=text('Sortuj:','Sort:');
+  const labels=language==='en'?['Original order','Original order (reverse)','Alphabetical A–Z','Alphabetical Z–A']:['Kolejność oryginalna','Kolejność oryginalna (odwrotnie)','Alfabetycznie A–Z','Alfabetycznie Z–A'];
+  [...bookSort.options].forEach((option,i)=>option.textContent=labels[i]);
+}
+bookSort.addEventListener('change',()=>{
+  sortMode=bookSort.value;
+  try{localStorage.setItem('portfolio-book-sort',sortMode);}catch{}
+  if(active==='opracowania'&&displayedBooks)renderBookCards(displayedBooks);
+});
+const EN={doswiadczenie:'Experience',opracowania:'Book takeaways',gry:'Games I created',programy:'Software I created',ksiazki:'Books I wrote',inne:'Other'};
+const DESCRIPTIONS={
+  pl:{
+    doswiadczenie:'Moje doświadczenie i najważniejsze obszary działalności.',
+    opracowania:'Moje notatki i najważniejsze wnioski z przeczytanych książek.',
+    gry:'To moje gry i interaktywne projekty.',
+    programy:'To moje programy i narzędzia.',
+    ksiazki:'To moje książki i dłuższe publikacje.',
+    inne:'To pozostałe projekty i materiały.'
+  },
+  en:{
+    doswiadczenie:'My experience and the main areas of my work.',
+    opracowania:'My notes and key takeaways from the books I have read.',
+    gry:'These are my games and interactive projects.',
+    programy:'These are my software projects and tools.',
+    ksiazki:'These are my books and longer publications.',
+    inne:'These are my remaining projects and materials.'
+  }
+};
+const text=(pl,en)=>language==='en'?en:pl;
+const supportButton=document.getElementById('supportButton');
+const contactButton=document.getElementById('contactButton');
+const copyStatus=document.getElementById('copyStatus');
+let copyTimer;
+if(SITE.supportUrl){
+  supportButton.addEventListener('click',()=>window.open(SITE.supportUrl,'_blank','noopener,noreferrer'));
+}else{supportButton.disabled=true;}
+function updateContactLabels(){
+  document.getElementById('contactPanel').setAttribute('aria-label',text('Kontakt i wsparcie','Contact and support'));
+  supportButton.textContent=text('Wesprzyj','Support me');
+  supportButton.title=SITE.supportUrl?'':text('Adres wsparcia nie został jeszcze uzupełniony.','Support link has not been added yet.');
+  contactButton.textContent=text('Napisz do mnie','Contact me');
+  contactButton.title=text('Skopiuj adres e-mail','Copy email address');
+  clearTimeout(copyTimer);copyStatus.textContent='';
+}
+function legacyCopy(value){
+  const field=document.createElement('textarea');field.value=value;field.style.cssText='position:fixed;left:0;top:0;opacity:0;pointer-events:none';
+  document.body.append(field);field.focus();field.select();field.setSelectionRange(0,value.length);
+  try{return document.execCommand('copy');}catch{return false;}finally{field.remove();contactButton.focus();}
+}
+contactButton.addEventListener('click',async()=>{
+  let copied=false;const email=SITE.contactEmail;
+  try{await navigator.clipboard.writeText(email);copied=true;}catch{copied=legacyCopy(email);}
+  clearTimeout(copyTimer);
+  copyStatus.textContent=copied?text('Skopiowano adres e-mail.','Email address copied.'):text('Skopiuj ręcznie: ','Copy manually: ')+email;
+  if(copied)copyTimer=setTimeout(()=>{copyStatus.textContent='';},3500);
+});
+const repo=SITE.bookTakeaways.repository, api='https://api.github.com/repos/'+repo, repoURL='https://github.com/'+repo;
+
+for(const item of SITE.socials){
+  const a=document.createElement('a');
+  a.textContent=item.name;
+  if(item.url){ a.href=item.url; a.target='_blank'; a.rel='noopener noreferrer'; }
+  else { a.setAttribute('aria-disabled','true'); a.title='Adres do uzupełnienia w content.js'; }
+  social.append(a);
+}
+
+function makeCard(p){
+  const card=document.createElement(p.url?'a':'article');
+  card.className='project';
+  if(p.url){ card.href=p.url; card.target='_blank'; card.rel='noopener noreferrer'; }
+  if(p.image){ const img=document.createElement('img'); img.src=p.image; img.alt=''; card.append(img); }
+  const title=document.createElement('strong');
+  title.textContent=language==='en'?(p.titleEn||p.title):p.title;
+  card.append(title);
+  const description=language==='en'?(p.descriptionEn||p.description):p.description;
+  if(description){ const desc=document.createElement('p'); desc.textContent=description; card.append(desc); }
+  if(p.format){ const format=document.createElement('span'); format.className='format'; format.textContent=p.format.toUpperCase(); card.append(format); }
+  return card;
+}
+
+function appendPlaceholder(id, target=content){
+  const item=SITE.placeholders?.[id];
+  if(!item)return;
+  const card=makeCard({...item, url:undefined, format:text('Przykład','Example')});
+  card.classList.add('placeholder');
+  target.append(card);
+}
+
+function setHeader(id){
+  if(id===HOME){
+    panelTitle.textContent=text('Strona główna','Home');
+    panelDescription.textContent=text('Moje aktualne projekty.','My current projects.');
+    return;
+  }
+  const category=SITE.categories.find(c=>c.id===id) || SITE.categories[0];
+  panelTitle.textContent=language==='en' ? (EN[category.id] || category.name) : category.name;
+  panelDescription.textContent=DESCRIPTIONS[language][category.id] || '';
+}
+
+function status(message, retry=false){
+  const p=document.createElement('p');
+  p.className='status';
+  p.textContent=message;
+  if(retry){
+    const a=document.createElement('a');
+    a.href=repoURL; a.target='_blank'; a.rel='noopener noreferrer';
+    a.textContent=text(' Otwórz repozytorium',' Open repository');
+    p.append(a);
+    const b=document.createElement('button'); b.type='button'; b.textContent=text('Ponów','Retry');
+    b.onclick=()=>{ bookRequests.delete(language); show(active); };
+    p.append(b);
+  }
+  content.replaceChildren(p);
+  if(retry && active==='opracowania')appendPlaceholder(active);
+}
+
+function emptyState(){
+  const box=document.createElement('div');
+  box.className='empty';
+  const title=document.createElement('div');
+  title.innerHTML=language==='en'
+    ? '<strong>No items yet</strong>'
+    : '<strong>Brak pozycji</strong>';
+  box.append(title);
+  content.replaceChildren(box);
+}
+
+async function getJSON(url){
+  const response=await fetch(url,{cache:'no-cache',signal:AbortSignal.timeout(6000)});
+  if(!response.ok) throw Error('GitHub API '+response.status);
+  return response.json();
+}
+
+// Repozytorium zawiera opracowania Markdown w katalogach PL i EN na gałęzi main.
+function parseBook(item, lang){
+  if(item.type !== 'file' || !/^\d+_.+\.md$/i.test(item.name)) return null;
+  const match=item.name.match(/^(\d+)_(.+)\.md$/i);
+  const parts=match[2].split(/_By_/i);
+  const clean=value=>value.replace(/_+/g,' ').trim();
+  const author=parts.length>1 ? clean(parts.pop()) : '';
+  const title=clean(parts.join('_By_'));
+  const folder=lang.toUpperCase();
+  return {order:Number(match[1]), title, description:author, descriptionEn:author,
+    url:item.html_url || repoURL+'/blob/main/'+folder+'/'+encodeURIComponent(item.name)};
+}
+async function fetchBooks(lang){
+  const data=window.BOOK_DATA;
+  const folder=lang.toUpperCase();
+  const convert=entries=>entries.map(item=>parseBook(item,lang)).filter(Boolean)
+    .sort((a,b)=>a.order-b.order || a.title.localeCompare(b.title,lang));
+  // Published site: generated at build time, no browser requests to GitHub API.
+  if(data?.complete && Array.isArray(data[lang])) return {books:convert(data[lang]),partial:false};
+  try {
+    const entries=await getJSON(api+'/contents/'+folder+'?ref=main');
+    if(!Array.isArray(entries)) throw Error('Invalid folder response');
+    return {books:convert(entries),partial:false};
+  } catch(error) {
+    // Standalone preview / initial files: only entries confirmed in the screenshot.
+    return {books:convert(data?.[lang] || []),partial:true};
+  }
+}
+function loadBooks(lang){
+  if(!bookRequests.has(lang)){
+    const request=fetchBooks(lang).then(result=>{if(result.partial)bookRequests.delete(lang);return result;}).catch(error=>{bookRequests.delete(lang);throw error});
+    bookRequests.set(lang,request);
+  }
+  return bookRequests.get(lang);
+}
+
+function renderBookCards({books,partial}){
+  content.replaceChildren();
+  for(const book of sortBooks(books,sortMode,language))content.append(makeCard(book));
+  appendPlaceholder('opracowania');
+  if(partial){
+    const p=document.createElement('p'); p.className='status';
+    p.textContent=text('Podgląd awaryjny: niepełna lista ze zrzutu ekranu. Pełna lista zostanie wygenerowana podczas publikacji.','Offline preview: incomplete list. Full list is generated during deployment.');
+    content.append(p);
+  }
+}
+function renderHome(){
+  const card=document.createElement('section');card.className='project current-work';
+  const heading=document.createElement('h2');heading.textContent=text('Pracuję teraz nad','Currently working on');card.append(heading);
+  const items=SITE.currentWork||[];
+  if(items.length || SITE.placeholders?.home){
+    const grid=document.createElement('div');grid.className='work-items';
+    for(const item of items)grid.append(makeCard(item));
+    appendPlaceholder('home',grid);
+    card.append(grid);
+  }
+  content.replaceChildren(card);
+}
+async function show(id){
+  active=id;
+  displayedBooks=null;
+  sortControl.hidden=id!=='opracowania';
+  const version=++renderVersion;
+  setHeader(id);
+  for(const b of categories.children) b.setAttribute('aria-pressed', String(b.dataset.category===id));
+  content.replaceChildren();
+  if(id===HOME){renderHome();return;}
+  if(id!=='opracowania'){
+    const items=SITE.projects.filter(x=>x.category===id);
+    if(!items.length && !SITE.placeholders?.[id]){ emptyState(); return; }
+    for(const p of items) content.append(makeCard(p));
+    appendPlaceholder(id);
+    return;
+  }
+  status(text('Wczytywanie opracowań…','Loading book takeaways…'));
+  try{
+    const {books,partial}=await loadBooks(language);
+    if(version!==renderVersion) return;
+    content.replaceChildren();
+    if(!books.length){
+      status(partial ? text('Brak lokalnej listy PL. Aktualizacja wymaga połączenia z GitHubem.','No offline EN list. The complete list is generated when the site is deployed.') : text('Brak opracowań w folderze PL.','No book takeaways found in the EN folder.'),partial);
+      if(!partial)appendPlaceholder(id);
+      return;
+    }
+    displayedBooks={books,partial};
+    renderBookCards(displayedBooks);
+  }catch(error){
+    if(version!==renderVersion) return;
+    status(text('Nie udało się pobrać opracowań z GitHuba.','Could not load book takeaways from GitHub.'), true);
+  }
+}
+
+for(const c of SITE.categories){
+  const b=document.createElement('button');
+  b.type='button'; b.className='category'; b.dataset.category=c.id;
+  b.addEventListener('click',()=>show(active===c.id ? HOME : c.id));
+  categories.append(b);
+}
+function setLanguage(lang){
+  language=lang; document.documentElement.lang=lang;
+  updateSortLabels();
+  updateContactLabels();
+  try{ localStorage.setItem('portfolio-language',lang); }catch{}
+  for(const b of langButtons) b.setAttribute('aria-pressed', String(b.dataset.lang===lang));
+  for(const b of categories.children){
+    const c=SITE.categories.find(c=>c.id===b.dataset.category);
+    b.textContent=lang==='en' ? (EN[c.id] || c.name) : c.name;
+  }
+  social.setAttribute('aria-label', text('Media społecznościowe','Social media'));
+  categories.setAttribute('aria-label', text('Kategorie','Categories'));
+  show(active);
+}
+for(const b of langButtons) b.onclick=()=>setLanguage(b.dataset.lang);
+document.querySelector('.brand').addEventListener('click',e=>{ e.preventDefault(); show(HOME); });
+setLanguage(language);
+</script>
+</body>
+</html>
