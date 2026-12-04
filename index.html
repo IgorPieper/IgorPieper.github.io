@@ -101,6 +101,21 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   .viewer-content{padding:12px;min-height:40vh}
   .viewer-footer{justify-content:center}
 }
+/* Keep navigation visible; scroll only the main content. */
+body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+.topbar{flex:none;z-index:10}
+.workspace{flex:1;min-height:0;grid-template-rows:minmax(0,1fr)}
+.side-column{max-height:100%;overflow-y:auto;overscroll-behavior:contain}
+.viewer{min-height:0}
+.viewer-content{min-height:0;overflow-y:auto;overscroll-behavior:contain}
+@media(max-width:860px){
+  .workspace{min-height:0;grid-template-rows:auto minmax(0,1fr)}
+  .side-column{max-height:36dvh}
+}
+@media(max-width:600px){
+  .sidebar,.contact-panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .copy-status{grid-column:1/-1}
+}
 </style>
 </head>
 <body>
@@ -291,7 +306,6 @@ function status(message, retry=false){
     p.append(b);
   }
   content.replaceChildren(p);
-  if(retry && active==='opracowania')appendPlaceholder(active);
 }
 
 function emptyState(){
@@ -350,7 +364,6 @@ function loadBooks(lang){
 function renderBookCards({books,partial}){
   content.replaceChildren();
   for(const book of sortBooks(books,sortMode,language))content.append(makeCard(book));
-  appendPlaceholder('opracowania');
   if(partial){
     const p=document.createElement('p'); p.className='status';
     p.textContent=text('Podgląd awaryjny: niepełna lista ze zrzutu ekranu. Pełna lista zostanie wygenerowana podczas publikacji.','Offline preview: incomplete list. Full list is generated during deployment.');
@@ -370,6 +383,7 @@ function renderHome(){
   content.replaceChildren(card);
 }
 async function show(id){
+  content.scrollTop=0;
   active=id;
   displayedBooks=null;
   sortControl.hidden=id!=='opracowania';
@@ -392,7 +406,6 @@ async function show(id){
     content.replaceChildren();
     if(!books.length){
       status(partial ? text('Brak lokalnej listy PL. Aktualizacja wymaga połączenia z GitHubem.','No offline EN list. The complete list is generated when the site is deployed.') : text('Brak opracowań w folderze PL.','No book takeaways found in the EN folder.'),partial);
-      if(!partial)appendPlaceholder(id);
       return;
     }
     displayedBooks={books,partial};
