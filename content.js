@@ -9,7 +9,7 @@ const SITE = {
     recipient: 'Igor Pieper',
     bic: 'REVOLT21',
     // Wspólny IBAN do przelewów międzynarodowych w poniższych walutach.
-    iban: '',
+    iban: 'LT263250041678380802',
     accounts: [
       { currency: 'USD', name: 'Dolar amerykański', nameEn: 'US dollar', iban: '' },
       { currency: 'EUR', name: 'Euro', nameEn: 'Euro', iban: '' },
