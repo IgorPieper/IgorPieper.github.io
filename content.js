@@ -5,11 +5,12 @@ const SITE = {
   // Dane do dobrowolnych przelewów. Puste pola nie są aktywne.
   donations: {
     transferTitle: 'Dotacja',
+    recipient: '',
     accounts: [
-      { currency: 'USD', name: 'Dolar amerykański', nameEn: 'US dollar', recipient: '', iban: '', bic: '', bank: '' },
-      { currency: 'EUR', name: 'Euro', nameEn: 'Euro', recipient: '', iban: '', bic: '', bank: '' },
-      { currency: 'PLN', name: 'Polski złoty', nameEn: 'Polish zloty', recipient: '', iban: '', bic: '', bank: '' },
-      { currency: 'GBP', name: 'Funt brytyjski', nameEn: 'British pound', recipient: '', iban: '', bic: '', bank: '' }
+      { currency: 'USD', name: 'Dolar amerykański', nameEn: 'US dollar', iban: '', bic: '' },
+      { currency: 'EUR', name: 'Euro', nameEn: 'Euro', iban: '', bic: '' },
+      { currency: 'PLN', name: 'Polski złoty', nameEn: 'Polish zloty', iban: '', bic: '' },
+      { currency: 'GBP', name: 'Funt brytyjski', nameEn: 'British pound', iban: '', bic: '' }
     ],
     githubSponsors: 'https://github.com/sponsors/IgorPieper'
   },
