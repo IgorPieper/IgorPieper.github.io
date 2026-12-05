@@ -11,7 +11,7 @@ const SITE = {
     // Wspólny IBAN do przelewów międzynarodowych w poniższych walutach.
     iban: 'LT263250041678380802',
     // Polski numer rachunku do przelewów krajowych w PLN.
-    domesticPln: '',
+    domesticPln: '82291000062469800209273678',
     accounts: [
       { currency: 'USD', name: 'Dolar amerykański', nameEn: 'US dollar', iban: '' },
       { currency: 'EUR', name: 'Euro', nameEn: 'Euro', iban: '' },
