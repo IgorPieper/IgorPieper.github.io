@@ -5,7 +5,8 @@ const SITE = {
   // Dane do dobrowolnych przelewów. Puste pola nie są aktywne.
   donations: {
     transferTitle: 'Dotacja',
-    recipient: '',
+    transferTitleEn: 'Donation',
+    recipient: 'Igor Pieper',
     bic: 'REVOLT21',
     accounts: [
       { currency: 'USD', name: 'Dolar amerykański', nameEn: 'US dollar', iban: '' },
