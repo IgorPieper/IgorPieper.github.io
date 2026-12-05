@@ -10,6 +10,8 @@ const SITE = {
     bic: 'REVOLT21',
     // Wspólny IBAN do przelewów międzynarodowych w poniższych walutach.
     iban: 'LT263250041678380802',
+    // Polski numer rachunku do przelewów krajowych w PLN.
+    domesticPln: '',
     accounts: [
       { currency: 'USD', name: 'Dolar amerykański', nameEn: 'US dollar', iban: '' },
       { currency: 'EUR', name: 'Euro', nameEn: 'Euro', iban: '' },
