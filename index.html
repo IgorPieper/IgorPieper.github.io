@@ -73,6 +73,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .project p{color:var(--muted);font-size:15px;line-height:1.6;margin:12px 0 0;overflow-wrap:anywhere}
 .project[href]::after{content:"↗";position:absolute;top:24px;right:24px;color:var(--accent);font-size:20px;line-height:1}
 .project img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;margin-bottom:8px}
+.project img.project-logo{width:64px;height:64px;aspect-ratio:1;object-fit:contain;align-self:flex-start;margin:0 0 12px;border-radius:8px}
+.project-type{font-size:12px;color:var(--accent);margin-top:5px}
+.project-state{margin-top:auto;padding-top:16px}
+.project-state-label{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600}
+.project-state-label.completed{color:#f18a8a}
+.project-state-label.completed::before{content:'';width:7px;height:7px;border-radius:50%;background:#f18a8a}
 .project .format{font-size:12px;color:var(--accent);margin-top:auto;padding-top:14px;letter-spacing:.03em}
 .viewer-footer{display:flex;align-items:center;justify-content:flex-end;gap:12px;padding:8px 12px;border-top:1px solid var(--line);background:var(--panel);min-height:48px}
 .language{display:flex;gap:4px;align-items:center}
@@ -213,7 +219,7 @@ body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
   </section>
 </div>
 
-<script src="content.js?v=2c0d39d87cba"></script>
+<script src="content.js?v=4cb5029f8bea"></script>
 <script src="books-data.js"></script>
 <script>
 'use strict';
@@ -327,13 +333,15 @@ function makeCard(p){
   const card=document.createElement(p.url?'a':'article');
   card.className='project';
   if(p.url){ card.href=p.url; card.target='_blank'; card.rel='noopener noreferrer'; }
-  if(p.image){ const img=document.createElement('img'); img.src=p.image; img.alt=''; card.append(img); }
+  if(p.image){ const img=document.createElement('img'); img.src=p.image; img.alt=p.title||''; img.loading='lazy'; if(p.imageKind==='logo'){img.className='project-logo'; img.addEventListener('error',()=>img.remove());} card.append(img); }
   const title=document.createElement('strong');
   title.textContent=language==='en'?(p.titleEn||p.title):p.title;
   card.append(title);
+  if(p.type){ const kind=document.createElement('span'); kind.className='project-type'; kind.textContent=language==='en'?(p.typeEn||p.type):p.type; card.append(kind); }
   const description=language==='en'?(p.descriptionEn||p.description):p.description;
   if(description){ const desc=document.createElement('p'); desc.textContent=description; card.append(desc); }
   if(p.format){ const format=document.createElement('span'); format.className='format'; format.textContent=p.format.toUpperCase(); card.append(format); }
+  if(p.status){ const footer=document.createElement('div'); footer.className='project-state'; const state=document.createElement('span'); state.className='project-state-label'+(p.statusKind==='completed'?' completed':''); state.textContent=language==='en'?(p.statusEn||p.status):p.status; footer.append(state); card.append(footer); }
   return card;
 }
 
