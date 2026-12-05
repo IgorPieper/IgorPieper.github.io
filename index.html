@@ -156,6 +156,7 @@ body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
 .donation-feedback{font-size:12px;color:var(--accent);overflow-wrap:anywhere}
 .donation-feedback:empty{display:none}
 @media(max-width:600px){.donation-note{padding:16px}.donation-currencies{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.donation-account-copy{width:100%;min-width:0}.donation-account-copy strong{overflow-wrap:anywhere;max-width:100%;font-size:16px}.donation-note .donation-sponsor{box-shadow:none}
 </style>
 </head>
 <body>
@@ -209,7 +210,7 @@ body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
   </section>
 </div>
 
-<script src="content.js?v=fb7921d0b773"></script>
+<script src="content.js?v=6d0e03a2ebfa"></script>
 <script src="books-data.js"></script>
 <script>
 'use strict';
@@ -492,40 +493,53 @@ function renderNews(){
   });
   update();return section;
 }
+function supportRegions(lang){
+  return lang==='pl'?['PL']:['US','EU','PL'];
+}
 function renderSupport(){
   const data=SITE.donations||{};
-  const card=document.createElement('section');card.className='project donation-note';
-  const heading=document.createElement('h2');heading.textContent=text('Przelew','Bank transfer');card.append(heading);
-  const fields=document.createElement('dl');fields.className='donation-fields';
-  for(const [label,value] of [
-    [text('Odbiorca','Recipient'),data.recipient],
-    [text('Tytuł','Reference'),language==='en'?data.transferTitleEn:data.transferTitle],
-    ['SWIFT',data.bic]
-  ]){
-    const row=document.createElement('div');row.className='donation-field';
-    const dt=document.createElement('dt');dt.textContent=label+':';
-    const dd=document.createElement('dd');dd.textContent=value||'–';
-    row.append(dt,dd);fields.append(row);
-  }
-  card.append(fields);
-  const label=document.createElement('h3');label.className='donation-iban-label';label.textContent='IBAN:';card.append(label);
-  const grid=document.createElement('div');grid.className='donation-currencies';
-  const feedback=document.createElement('div');feedback.className='donation-feedback';feedback.setAttribute('role','status');
-  for(const account of data.accounts||[]){
-    const iban=account.iban||data.iban||'';
-    const button=document.createElement('button');button.type='button';button.className='donation-currency';
-    const currency=document.createElement('strong');currency.textContent=account.currency;
-    const hint=document.createElement('span');hint.textContent=iban?text('Kopiuj IBAN','Copy IBAN'):text('Brak numeru','Not available');
-    button.append(currency,hint);button.disabled=!iban;
+  function bankCard(headingText,currency,number,international){
+    const card=document.createElement('section');card.className='project donation-note';
+    const heading=document.createElement('h2');heading.textContent=headingText;card.append(heading);
+    const fields=document.createElement('dl');fields.className='donation-fields';
+    const rows=[
+      [text('Odbiorca','Recipient'),data.recipient],
+      [text('Tytuł','Reference'),language==='en'?data.transferTitleEn:data.transferTitle],
+      [text('Waluta','Currency'),currency]
+    ];
+    if(international)rows.push(['SWIFT',data.bic]);
+    for(const [label,value] of rows){
+      const row=document.createElement('div');row.className='donation-field';
+      const dt=document.createElement('dt');dt.textContent=label+':';
+      const dd=document.createElement('dd');dd.textContent=value||'–';
+      row.append(dt,dd);fields.append(row);
+    }
+    card.append(fields);
+    const label=document.createElement('h3');label.className='donation-iban-label';label.textContent=international?'IBAN:':text('Numer rachunku:','Account number:');card.append(label);
+    const button=document.createElement('button');button.type='button';button.className='donation-currency donation-account-copy';
+    const value=document.createElement('strong');value.textContent=number||text('Brak numeru','Not available');
+    const hint=document.createElement('span');hint.textContent=number?text('Kliknij, aby skopiować','Click to copy'):text('Numer zostanie uzupełniony','Account details coming later');
+    button.append(value,hint);button.disabled=!number;
+    const feedback=document.createElement('div');feedback.className='donation-feedback';feedback.setAttribute('role','status');
     button.addEventListener('click',async()=>{
-      try{await navigator.clipboard.writeText(iban);feedback.textContent=text('Skopiowano IBAN: ','IBAN copied: ')+account.currency;}
-      catch{feedback.textContent=text('Skopiuj numer ręcznie: ','Copy the number manually: ')+iban;}
+      try{await navigator.clipboard.writeText(number);feedback.textContent=text('Skopiowano numer rachunku.','Account number copied.');}
+      catch{feedback.textContent=text('Skopiuj numer ręcznie.','Please copy the number manually.');}
     });
-    grid.append(button);
+    card.append(button,feedback);return card;
   }
-  card.append(grid,feedback);content.append(card);
-  const sponsor=makeCard({title:'GitHub Sponsors',description:text('Wymaga konta GitHub','Requires a GitHub account'),url:data.githubSponsors});
-  sponsor.classList.add('donation-sponsor');content.append(sponsor);
+  for(const region of supportRegions(language)){
+    if(region==='US'){
+      const card=document.createElement('section');card.className='project donation-note';
+      const heading=document.createElement('h2');heading.textContent='United States (USD)';card.append(heading);
+      const sponsor=makeCard({title:'GitHub Sponsors',description:'Requires a GitHub account',url:data.githubSponsors});
+      sponsor.classList.add('donation-sponsor');card.append(sponsor);content.append(card);
+    }else if(region==='EU'){
+      const eur=(data.accounts||[]).find(account=>account.currency==='EUR');
+      content.append(bankCard('Europe (EUR) · SEPA','EUR',eur?.iban||data.iban||'',true));
+    }else{
+      content.append(bankCard(text('Przelew krajowy (PLN)','Poland (PLN) · Domestic bank transfer'),'PLN',data.domesticPln||'',false));
+    }
+  }
 }
 function renderHome(){
   const card=document.createElement('section');card.className='project current-work';
