@@ -5,9 +5,9 @@ const SITE = {
   supportUrl: '',
   socials: [
     { name: 'GitHub', url: 'https://github.com/IgorPieper' },
-    { name: 'YouTube', url: '' },
-    { name: 'Facebook', url: '' },
-    { name: 'LinkedIn', url: '' }
+    { name: 'YouTube', url: "https://www.youtube.com/@igorpieper6835" },
+    { name: 'Facebook', url: "https://www.facebook.com/igor.pieper" },
+    { name: 'LinkedIn', url: "https://www.linkedin.com/in/igor-pieper-22176b231/" }
   ],
   categories: [
     { id: 'doswiadczenie', name: 'Doświadczenie' },
