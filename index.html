@@ -211,7 +211,7 @@ body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
   </section>
 </div>
 
-<script src="content.js?v=a2869c8c72ec"></script>
+<script src="content.js?v=e212088c92f6"></script>
 <script src="books-data.js"></script>
 <script>
 'use strict';
@@ -509,13 +509,18 @@ function renderSupport(){
     });
     return button;
   }
-  note.append(feedback);content.append(note);
+  const recipient=document.createElement('div');recipient.className='donation-field';
+  const recipientLabel=document.createElement('span');recipientLabel.textContent=text('Odbiorca','Recipient');
+  const recipientValue=document.createElement('span');recipientValue.textContent=data.recipient||'–';
+  const recipientDetails=document.createElement('div');recipientDetails.style.cssText='display:flex;align-items:center;gap:8px;overflow-wrap:anywhere';
+  recipientDetails.append(recipientValue,copyButton(data.recipient));recipient.append(recipientLabel,recipientDetails);
+  note.append(recipient,feedback);content.append(note);
   for(const account of data.accounts||[]){
     const card=document.createElement('section');card.className='project donation-card';
     const h=document.createElement('h2');h.textContent=account.currency;
     const name=document.createElement('span');name.textContent=language==='en'?account.nameEn:account.name;h.append(name);card.append(h);
     const list=document.createElement('dl');list.className='donation-fields';
-    for(const [label,value] of [[text('Odbiorca','Recipient'),account.recipient],[text('Numer konta / IBAN','Account number / IBAN'),account.iban],['SWIFT / BIC',account.bic],[text('Bank','Bank'),account.bank]]){
+    for(const [label,value] of [[text('Numer konta / IBAN','Account number / IBAN'),account.iban],['SWIFT / BIC',account.bic]]){
       const row=document.createElement('div');row.className='donation-field';
       const dt=document.createElement('dt');dt.textContent=label;
       const dd=document.createElement('dd');const span=document.createElement('span');span.textContent=value||'–';dd.append(span,copyButton(value));
