@@ -152,7 +152,9 @@ body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
 .support-feedback{color:var(--accent);font-size:12px;margin-top:8px}
 .support-feedback:empty{display:none}
 .support-sponsor{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0;min-width:0;text-decoration:none}
-.support-sponsor:hover strong{color:var(--accent)}
+.support-card-link{display:block;cursor:pointer;transition:background .15s,border-color .15s}
+.support-card-link:hover{background:#262a3b;border-color:var(--active-line)}
+.support-card-link:hover .support-sponsor strong{color:var(--accent)}
 .support-sponsor strong{font-size:14px;color:var(--text)}
 .support-sponsor span{display:block;color:var(--muted);font-size:12px;margin-top:2px}
 .support-sponsor .support-arrow{color:var(--accent);font-size:18px;flex:none}
@@ -547,13 +549,15 @@ function renderSupport(){
   }
   for(const region of supportRegions(language)){
     if(region==='US'){
-      const node=card('Payments from the USA');
-      const link=element('a','support-sponsor');link.href=data.githubSponsors;link.target='_blank';link.rel='noopener noreferrer';
+      const node=element('a','support-card support-card-link');
+      node.href=data.githubSponsors;node.target='_blank';node.rel='noopener noreferrer';
+      node.append(element('h2','','Payments from the USA'));
+      const body=element('div','support-sponsor');
       const label=element('div');label.append(element('strong','','GitHub Sponsors'),element('span','','Requires a GitHub account'));
-      link.append(label,element('span','support-arrow','↗'));node.append(link);list.append(node);
+      body.append(label,element('span','support-arrow','↗'));node.append(body);list.append(node);
     }else if(region==='EU'){
       const eur=(data.accounts||[]).find(account=>account.currency==='EUR');
-      list.append(bankCard('Payments within Europe',eur?.iban||data.iban||'',true));
+      list.append(bankCard('Payments within Europe (EUR, GBP)',eur?.iban||data.iban||'',true));
     }else{
       list.append(bankCard(text('Przelew krajowy (PLN)','Domestic payments in Poland (PLN)'),data.domesticPln||'',false));
     }
