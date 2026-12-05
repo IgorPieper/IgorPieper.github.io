@@ -138,6 +138,27 @@ body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
 .news-track .project p{font-size:14px;margin-top:8px}
 .news-date{font-size:12px;color:var(--accent);margin-bottom:8px}
 @media(max-width:600px){.news-panel{padding:16px}.news-track .project{padding:14px}}
+.contact-action[aria-pressed=true]{background:var(--active);border-color:var(--active-line);color:#e8d8ff}
+.donation-note{grid-column:1/-1;min-height:0;padding:18px 22px;gap:8px}
+.donation-note h2,.donation-card h2{margin:0;font-size:19px;line-height:1.35}
+.donation-note p{margin:0;font-size:14px}
+.donation-title{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.donation-title code{font:600 16px system-ui,sans-serif;color:var(--accent)}
+.donation-copy{border:1px solid var(--line);border-radius:7px;background:var(--panel-soft);padding:5px 10px;color:var(--accent);font-size:12px}
+.donation-copy:hover:not(:disabled){border-color:var(--active-line)}
+.donation-copy:disabled{opacity:.45;cursor:default}
+.donation-card{min-height:0;padding:18px 22px;box-shadow:none}
+.donation-card h2{display:flex;align-items:baseline;gap:10px}
+.donation-card h2 span{color:var(--muted);font-size:13px;font-weight:400}
+.donation-fields{display:grid;gap:8px;margin:14px 0 0}
+.donation-field{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:8px;min-width:0}
+.donation-field dt{font-size:12px;color:var(--muted);flex:0 0 auto}
+.donation-field dd{margin:0;display:flex;align-items:center;justify-content:flex-end;gap:8px;min-width:0;text-align:right;overflow-wrap:anywhere}
+.donation-field dd span{min-width:0}
+.donation-card .donation-unavailable{font-size:12px;color:var(--muted);margin:12px 0 0}
+.donation-sponsor{grid-column:1/-1;min-height:110px}
+.donation-feedback{font-size:12px;color:var(--accent);min-height:18px}
+@media(max-width:600px){.donation-note,.donation-card{padding:16px}.donation-field{flex-wrap:wrap}.donation-field dd{margin-left:auto}}
 </style>
 </head>
 <body>
@@ -191,7 +212,7 @@ body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
   </section>
 </div>
 
-<script src="content.js?v=49f2097aef82"></script>
+<script src="content.js?v=a2869c8c72ec"></script>
 <script src="books-data.js"></script>
 <script>
 'use strict';
@@ -202,8 +223,8 @@ const panelTitle=document.getElementById('panelTitle');
 const panelDescription=document.getElementById('panelDescription');
 const langButtons=[...document.querySelectorAll('[data-lang]')];
 let language='en'; try { const saved=localStorage.getItem('portfolio-language-v2'); if(saved==='pl'||saved==='en') language=saved; } catch {}
-const HOME="home";
-let active=HOME, renderVersion=0, bookRequests=new Map();
+const HOME="home", SUPPORT="support";
+let active=location.hash==="#support"?SUPPORT:HOME, renderVersion=0, bookRequests=new Map();
 const sortControl=document.getElementById('sortControl');
 const bookSort=document.getElementById('bookSort');
 const bookSearch=document.getElementById('bookSearch');
@@ -269,13 +290,12 @@ const supportButton=document.getElementById('supportButton');
 const contactButton=document.getElementById('contactButton');
 const copyStatus=document.getElementById('copyStatus');
 let copyTimer;
-if(SITE.supportUrl){
-  supportButton.addEventListener('click',()=>window.open(SITE.supportUrl,'_blank','noopener,noreferrer'));
-}else{supportButton.disabled=true;}
+supportButton.setAttribute('aria-pressed','false');
+supportButton.addEventListener('click',()=>show(active===SUPPORT?HOME:SUPPORT));
 function updateContactLabels(){
   document.getElementById('contactPanel').setAttribute('aria-label',text('Kontakt i wsparcie','Contact and support'));
   supportButton.textContent=text('Wesprzyj','Support me');
-  supportButton.title=SITE.supportUrl?'':text('Adres wsparcia nie został jeszcze uzupełniony.','Support link has not been added yet.');
+  supportButton.title=text('Dobrowolne wpłaty','Voluntary donations');
   contactButton.textContent=text('Napisz do mnie','Contact me');
   contactButton.title=text('Skopiuj adres e-mail','Copy email address');
   clearTimeout(copyTimer);copyStatus.textContent='';
@@ -325,6 +345,11 @@ function appendPlaceholder(id, target=content){
 }
 
 function setHeader(id){
+  if(id===SUPPORT){
+    panelTitle.textContent=text('Wesprzyj','Support me');
+    panelDescription.textContent=text('Dobrowolne wpłaty na rozwój moich projektów.','Voluntary donations to support the development of my projects.');
+    return;
+  }
   if(id===HOME){
     panelTitle.textContent=text('Strona główna','Home');
     panelDescription.textContent=text('Moje aktualne projekty.','My current projects.');
@@ -470,6 +495,42 @@ function renderNews(){
   });
   update();return section;
 }
+function renderSupport(){
+  const data=SITE.donations||{};
+  const note=document.createElement('section');note.className='project donation-note';
+  const heading=document.createElement('h2');heading.textContent=text('Tytuł przelewu','Transfer reference');note.append(heading);
+  const p=document.createElement('p');p.textContent=text('W tytule przelewu wpisz słowo „Dotacja”.','Please use the word “Dotacja” as the transfer reference.');note.append(p);
+  const titleRow=document.createElement('div');titleRow.className='donation-title';
+  const title=document.createElement('code');title.textContent=data.transferTitle||'Dotacja';titleRow.append(title);
+  const feedback=document.createElement('div');feedback.className='donation-feedback';feedback.setAttribute('role','status');
+  function copyButton(value){
+    const button=document.createElement('button');button.type='button';button.className='donation-copy';button.textContent=text('Kopiuj','Copy');
+    button.disabled=!value;
+    button.addEventListener('click',async()=>{
+      try{await navigator.clipboard.writeText(value);feedback.textContent=text('Skopiowano.','Copied.');}
+      catch{feedback.textContent=text('Skopiuj tekst ręcznie.','Please copy the text manually.');}
+    });
+    return button;
+  }
+  titleRow.append(copyButton(title.textContent));note.append(titleRow,feedback);content.append(note);
+  for(const account of data.accounts||[]){
+    const card=document.createElement('section');card.className='project donation-card';
+    const h=document.createElement('h2');h.textContent=account.currency;
+    const name=document.createElement('span');name.textContent=language==='en'?account.nameEn:account.name;h.append(name);card.append(h);
+    const list=document.createElement('dl');list.className='donation-fields';
+    for(const [label,value] of [[text('Odbiorca','Recipient'),account.recipient],[text('Numer konta / IBAN','Account number / IBAN'),account.iban],['SWIFT / BIC',account.bic],[text('Bank','Bank'),account.bank]]){
+      const row=document.createElement('div');row.className='donation-field';
+      const dt=document.createElement('dt');dt.textContent=label;
+      const dd=document.createElement('dd');const span=document.createElement('span');span.textContent=value||'–';dd.append(span,copyButton(value));
+      row.append(dt,dd);list.append(row);
+    }
+    card.append(list);
+    if(!account.iban){const p=document.createElement('p');p.className='donation-unavailable';p.textContent=text('Dane rachunku zostaną uzupełnione.','Bank details will be added later.');card.append(p);}
+    content.append(card);
+  }
+  const sponsor=makeCard({title:'GitHub Sponsors',description:text('Wesprzyj moje projekty za pośrednictwem GitHuba.','Support my projects through GitHub.'),url:data.githubSponsors});
+  sponsor.classList.add('donation-sponsor');content.append(sponsor);
+}
 function renderHome(){
   const card=document.createElement('section');card.className='project current-work';
   const heading=document.createElement('h2');heading.textContent=text('Pracuję teraz nad','Currently working on');card.append(heading);
@@ -483,6 +544,9 @@ function renderHome(){
   content.replaceChildren(card,renderNews());
 }
 async function show(id){
+  if(id===SUPPORT && location.hash!=='#support')history.pushState(null,'','#support');
+  else if(id!==SUPPORT && location.hash==='#support')history.pushState(null,'',location.pathname+location.search);
+  supportButton.setAttribute('aria-pressed',String(id===SUPPORT));
   content.scrollTop=0;
   active=id;
   displayedBooks=null;
@@ -493,6 +557,7 @@ async function show(id){
   for(const b of categories.children) b.setAttribute('aria-pressed', String(b.dataset.category===id));
   content.replaceChildren();
   if(id===HOME){renderHome();return;}
+  if(id===SUPPORT){renderSupport();return;}
   if(id!=='opracowania'){
     const items=SITE.projects.filter(x=>x.category===id);
     if(!items.length && !SITE.placeholders?.[id]){ emptyState(); return; }
@@ -539,6 +604,7 @@ function setLanguage(lang){
 }
 for(const b of langButtons) b.onclick=()=>setLanguage(b.dataset.lang);
 document.querySelector('.brand').addEventListener('click',e=>{ e.preventDefault(); show(HOME); });
+window.addEventListener('hashchange',()=>{if(location.hash==='#support'&&active!==SUPPORT)show(SUPPORT);else if(location.hash!=='#support'&&active===SUPPORT)show(HOME);});
 setLanguage(language);
 </script>
 </body>
