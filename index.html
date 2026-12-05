@@ -123,6 +123,21 @@ body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
 .book-search input{font:inherit;font-size:13px;color:var(--text);background:transparent;border:0;outline:none;width:100%;min-width:0;padding:7px 0}
 .book-search input::placeholder{color:var(--muted);opacity:1}
 @media(max-width:600px){.header-actions{width:100%}.book-search{width:100%}}
+.news-panel{grid-column:1/-1;min-width:0;min-height:0;overflow:hidden}
+.news-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.news-head h2{margin:0;font-size:21px;line-height:1.35}
+.news-nav{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.news-nav button{width:32px;height:32px;display:grid;place-items:center;border:1px solid var(--line);border-radius:8px;background:var(--panel-soft);font-size:19px;color:var(--accent);line-height:1}
+.news-nav button:not(:disabled):hover{border-color:var(--active-line);background:var(--active)}
+.news-nav button:disabled{opacity:.35;cursor:default}
+.news-count{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.news-track{display:flex;gap:12px;min-width:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-color:var(--active-line) var(--tile);scrollbar-width:thin;padding-bottom:8px}
+.news-track .project{flex:0 0 100%;min-width:0;min-height:120px;scroll-snap-align:start;box-shadow:none;padding:18px}
+.news-track .project[href]:hover{transform:none}
+.news-track .project strong{font-size:18px}
+.news-track .project p{font-size:14px;margin-top:8px}
+.news-date{font-size:12px;color:var(--accent);margin-bottom:8px}
+@media(max-width:600px){.news-panel{padding:16px}.news-track .project{padding:14px}}
 </style>
 </head>
 <body>
@@ -176,7 +191,7 @@ body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
   </section>
 </div>
 
-<script src="content.js?v=33327903af98"></script>
+<script src="content.js?v=49f2097aef82"></script>
 <script src="books-data.js"></script>
 <script>
 'use strict';
@@ -404,6 +419,57 @@ function renderBookCards({books,partial}){
     content.append(p);
   }
 }
+function latestNews(entries){
+  return [...(entries||[])].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))).slice(0,10);
+}
+function renderNews(){
+  const section=document.createElement('section');section.className='project news-panel';
+  const header=document.createElement('div');header.className='news-head';
+  const heading=document.createElement('h2');heading.textContent=text('Newsy','News');header.append(heading);section.append(header);
+  const items=latestNews(SITE.news);
+  if(!items.length){
+    const p=document.createElement('p');p.className='status';p.textContent=text('Brak aktualności.','No news yet.');section.append(p);return section;
+  }
+  const nav=document.createElement('div');nav.className='news-nav';
+  const prev=document.createElement('button');prev.type='button';prev.textContent='‹';prev.setAttribute('aria-label',text('Nowszy wpis','Newer post'));
+  const next=document.createElement('button');next.type='button';next.textContent='›';next.setAttribute('aria-label',text('Starszy wpis','Older post'));
+  const count=document.createElement('span');count.className='news-count';count.setAttribute('aria-live','polite');
+  nav.append(prev,count,next);header.append(nav);
+  const track=document.createElement('div');track.className='news-track';track.tabIndex=0;
+  track.setAttribute('role','region');track.setAttribute('aria-label',text('Przewijane aktualności','Scrollable news'));
+  for(const item of items){
+    const card=makeCard(item);
+    if(item.date){
+      const date=document.createElement('time');date.className='news-date';date.dateTime=item.date;
+      const parsed=new Date(item.date+'T00:00:00Z');
+      date.textContent=Number.isNaN(parsed.getTime())?item.date:new Intl.DateTimeFormat(language==='pl'?'pl-PL':'en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(parsed);
+      card.prepend(date);
+    }
+    track.append(card);
+  }
+  section.append(track);
+  let index=0;
+  const update=()=>{count.textContent=(index+1)+' / '+items.length;prev.disabled=index===0;next.disabled=index===items.length-1;};
+  const go=target=>{
+    index=Math.max(0,Math.min(items.length-1,target));update();
+    const card=track.children[index];
+    track.scrollTo({left:card.offsetLeft-track.children[0].offsetLeft,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  };
+  prev.onclick=()=>go(index-1);next.onclick=()=>go(index+1);
+  track.addEventListener('scroll',()=>{
+    let closest=0,dist=Infinity;
+    for(let i=0;i<track.children.length;i++){
+      const d=Math.abs(track.children[i].offsetLeft-track.children[0].offsetLeft-track.scrollLeft);
+      if(d<dist){dist=d;closest=i;}
+    }
+    index=closest;update();
+  },{passive:true});
+  track.addEventListener('keydown',e=>{
+    if(e.target!==track)return;
+    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(index+(e.key==='ArrowRight'?1:-1));}
+  });
+  update();return section;
+}
 function renderHome(){
   const card=document.createElement('section');card.className='project current-work';
   const heading=document.createElement('h2');heading.textContent=text('Pracuję teraz nad','Currently working on');card.append(heading);
@@ -414,7 +480,7 @@ function renderHome(){
     appendPlaceholder('home',grid);
     card.append(grid);
   }
-  content.replaceChildren(card);
+  content.replaceChildren(card,renderNews());
 }
 async function show(id){
   content.scrollTop=0;
