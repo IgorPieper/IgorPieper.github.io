@@ -47,6 +47,7 @@ const SITE = {
   // Newsy: dodawaj nowe wpisy na początku. Data w formacie RRRR-MM-DD.
   // W widoku strony pozostaje maksymalnie 10 najnowszych wpisów.
   news: [
+    {"date":"2026-12-05","title":"IKE Travel Tracker 1.4","titleEn":"IKE Travel Tracker 1.4","description":"Nowa wersja wprowadza 6 wyzwań, katalog 399 zamków i twierdz, 1177 krasnali, 66 ikon architektury, tryb ciemny, personalizację map, skróty klawiszowe i podgląd dziennika PDF.","descriptionEn":"The new release introduces 6 challenges, 399 castles and fortresses, 1,177 dwarfs, 66 architectural icons, dark mode, map customization, keyboard shortcuts and journal PDF preview.","url":"https://github.com/IgorPieper/IKE-Travel-Tracker/releases/tag/v1.4"},
     {"date":"2026-12-05","title":"Uruchomiłem stronę osobistą","titleEn":"I launched my personal website","description":"Opublikowałem portfolio z aktualnymi projektami i opracowaniami książek.","descriptionEn":"I published my portfolio with current projects and book takeaways.","url":"https://igorpieper.github.io/"}
   ],
   projects: [
