@@ -139,25 +139,23 @@ body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
 .news-date{font-size:12px;color:var(--accent);margin-bottom:8px}
 @media(max-width:600px){.news-panel{padding:16px}.news-track .project{padding:14px}}
 .contact-action[aria-pressed=true]{background:var(--active);border-color:var(--active-line);color:#e8d8ff}
-.donation-note{grid-column:1/-1;min-height:0;padding:18px 22px;gap:8px}
-.donation-note h2,.donation-card h2{margin:0;font-size:19px;line-height:1.35}
-.donation-note p{margin:0;font-size:14px}
-.donation-copy{border:1px solid var(--line);border-radius:7px;background:var(--panel-soft);padding:5px 10px;color:var(--accent);font-size:12px}
-.donation-copy:hover:not(:disabled){border-color:var(--active-line)}
-.donation-copy:disabled{opacity:.45;cursor:default}
-.donation-card{min-height:0;padding:18px 22px;box-shadow:none}
-.donation-card h2{display:flex;align-items:baseline;gap:10px}
-.donation-card h2 span{color:var(--muted);font-size:13px;font-weight:400}
-.donation-fields{display:grid;gap:8px;margin:14px 0 0}
-.donation-field{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:8px;min-width:0}
-.donation-field dt{font-size:12px;color:var(--muted);flex:0 0 auto}
-.donation-field dd{margin:0;display:flex;align-items:center;justify-content:flex-end;gap:8px;min-width:0;text-align:right;overflow-wrap:anywhere}
-.donation-field dd span{min-width:0}
-.donation-card .donation-unavailable{font-size:12px;color:var(--muted);margin:12px 0 0}
+.donation-note{grid-column:1/-1;min-height:0;padding:24px;gap:12px}
+.donation-note h2{margin:0;font-size:21px;line-height:1.35}
+.donation-fields{display:grid;gap:10px;margin:0}
+.donation-field{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:10px;min-width:0}
+.donation-field dt{color:var(--muted)}
+.donation-field dd{margin:0;font-weight:600;overflow-wrap:anywhere;text-align:right}
+.donation-iban-label{margin:6px 0 0;font-size:14px;color:var(--muted);font-weight:500}
+.donation-currencies{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.donation-currency{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:14px 8px;min-height:76px;border:1px solid var(--line-soft);border-radius:10px;background:var(--panel-soft);color:var(--accent)}
+.donation-currency strong{font-size:18px;padding:0}
+.donation-currency span{font-size:12px;color:var(--muted)}
+.donation-currency:not(:disabled):hover{background:var(--active);border-color:var(--active-line)}
+.donation-currency:disabled{opacity:.55;cursor:default}
 .donation-sponsor{grid-column:1/-1;min-height:110px}
-.donation-feedback{font-size:12px;color:var(--accent)}
+.donation-feedback{font-size:12px;color:var(--accent);overflow-wrap:anywhere}
 .donation-feedback:empty{display:none}
-@media(max-width:600px){.donation-note,.donation-card{padding:16px}.donation-field{flex-wrap:wrap}.donation-field dd{margin-left:auto}}
+@media(max-width:600px){.donation-note{padding:16px}.donation-currencies{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -211,7 +209,7 @@ body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
   </section>
 </div>
 
-<script src="content.js?v=e3d26ca22ca9"></script>
+<script src="content.js?v=150e69fe5fe0"></script>
 <script src="books-data.js"></script>
 <script>
 'use strict';
@@ -496,45 +494,35 @@ function renderNews(){
 }
 function renderSupport(){
   const data=SITE.donations||{};
-  const note=document.createElement('section');note.className='project donation-note';
-  const heading=document.createElement('h2');heading.textContent=text('Tytuł przelewu','Transfer reference');note.append(heading);
-  const p=document.createElement('p');p.textContent=text('W tytule przelewu wpisz słowo „Dotacja”.','Please use the word “Donation” as the transfer reference.');note.append(p);
+  const card=document.createElement('section');card.className='project donation-note';
+  const heading=document.createElement('h2');heading.textContent=text('Przelew','Bank transfer');card.append(heading);
+  const fields=document.createElement('dl');fields.className='donation-fields';
+  for(const [label,value] of [
+    [text('Odbiorca','Recipient'),data.recipient],
+    [text('Tytuł','Reference'),language==='en'?data.transferTitleEn:data.transferTitle],
+    ['SWIFT',data.bic]
+  ]){
+    const row=document.createElement('div');row.className='donation-field';
+    const dt=document.createElement('dt');dt.textContent=label+':';
+    const dd=document.createElement('dd');dd.textContent=value||'–';
+    row.append(dt,dd);fields.append(row);
+  }
+  card.append(fields);
+  const label=document.createElement('h3');label.className='donation-iban-label';label.textContent='IBAN:';card.append(label);
+  const grid=document.createElement('div');grid.className='donation-currencies';
   const feedback=document.createElement('div');feedback.className='donation-feedback';feedback.setAttribute('role','status');
-  function copyButton(value){
-    const button=document.createElement('button');button.type='button';button.className='donation-copy';button.textContent=text('Kopiuj','Copy');
-    button.disabled=!value;
-    button.addEventListener('click',async()=>{
-      try{await navigator.clipboard.writeText(value);feedback.textContent=text('Skopiowano.','Copied.');}
-      catch{feedback.textContent=text('Skopiuj tekst ręcznie.','Please copy the text manually.');}
-    });
-    return button;
-  }
-  const recipient=document.createElement('div');recipient.className='donation-field';
-  const recipientLabel=document.createElement('span');recipientLabel.textContent=text('Odbiorca','Recipient');
-  const recipientValue=document.createElement('span');recipientValue.textContent=data.recipient||'–';
-  const recipientDetails=document.createElement('div');recipientDetails.style.cssText='display:flex;align-items:center;gap:8px;overflow-wrap:anywhere';
-  recipientDetails.append(recipientValue,copyButton(data.recipient));recipient.append(recipientLabel,recipientDetails);
-  const swift=document.createElement('div');swift.className='donation-field';
-  const swiftLabel=document.createElement('span');swiftLabel.textContent='SWIFT / BIC';
-  const swiftValue=document.createElement('span');swiftValue.textContent=data.bic||'–';
-  const swiftDetails=document.createElement('div');swiftDetails.style.cssText='display:flex;align-items:center;gap:8px;overflow-wrap:anywhere';
-  swiftDetails.append(swiftValue,copyButton(data.bic));swift.append(swiftLabel,swiftDetails);
-  note.append(recipient,swift,feedback);content.append(note);
   for(const account of data.accounts||[]){
-    const card=document.createElement('section');card.className='project donation-card';
-    const h=document.createElement('h2');h.textContent=account.currency;
-    const name=document.createElement('span');name.textContent=language==='en'?account.nameEn:account.name;h.append(name);card.append(h);
-    const list=document.createElement('dl');list.className='donation-fields';
-    for(const [label,value] of [[text('Numer konta / IBAN','Account number / IBAN'),account.iban]]){
-      const row=document.createElement('div');row.className='donation-field';
-      const dt=document.createElement('dt');dt.textContent=label;
-      const dd=document.createElement('dd');const span=document.createElement('span');span.textContent=value||'–';dd.append(span,copyButton(value));
-      row.append(dt,dd);list.append(row);
-    }
-    card.append(list);
-    if(!account.iban){const p=document.createElement('p');p.className='donation-unavailable';p.textContent=text('Dane rachunku zostaną uzupełnione.','Bank details will be added later.');card.append(p);}
-    content.append(card);
+    const button=document.createElement('button');button.type='button';button.className='donation-currency';
+    const currency=document.createElement('strong');currency.textContent=account.currency;
+    const hint=document.createElement('span');hint.textContent=account.iban?text('Kopiuj IBAN','Copy IBAN'):text('Brak numeru','Not available');
+    button.append(currency,hint);button.disabled=!account.iban;
+    button.addEventListener('click',async()=>{
+      try{await navigator.clipboard.writeText(account.iban);feedback.textContent=text('Skopiowano IBAN: ','IBAN copied: ')+account.currency;}
+      catch{feedback.textContent=text('Skopiuj numer ręcznie: ','Copy the number manually: ')+account.iban;}
+    });
+    grid.append(button);
   }
+  card.append(grid,feedback);content.append(card);
   const sponsor=makeCard({title:'GitHub Sponsors',description:text('Wymaga konta GitHub','Requires a GitHub account'),url:data.githubSponsors});
   sponsor.classList.add('donation-sponsor');content.append(sponsor);
 }
