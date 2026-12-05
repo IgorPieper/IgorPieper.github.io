@@ -139,28 +139,25 @@ body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
 .news-date{font-size:12px;color:var(--accent);margin-bottom:8px}
 @media(max-width:600px){.news-panel{padding:16px}.news-track .project{padding:14px}}
 .contact-action[aria-pressed=true]{background:var(--active);border-color:var(--active-line);color:#e8d8ff}
-.support-list{grid-column:1/-1;width:100%;max-width:760px;margin:0 auto;display:grid;gap:12px;min-width:0;align-content:start}
-.support-card{background:var(--tile);border:1px solid var(--line-soft);border-radius:12px;padding:16px 20px;min-width:0}
-.support-card h2{margin:0 0 12px;font-size:17px;line-height:1.35;font-weight:700}
-.support-card h2 small{font-size:12px;color:var(--muted);font-weight:500;margin-left:8px}
-.support-details{display:grid;grid-template-columns: minmax(86px,125px) minmax(0,1fr);gap:7px 12px;margin:0;font-size:14px;align-items:center}
-.support-details dt{color:var(--muted);margin:0}
-.support-details dd{margin:0;min-width:0;font-weight:500;overflow-wrap:anywhere}
-.support-common{display:flex;flex-wrap:wrap;gap:6px 24px;padding:0 4px;font-size:13px;color:var(--muted)}
-.support-common b{color:var(--text);font-weight:600}
-.support-account{display:flex;align-items:center;gap:8px;text-align:left;width:fit-content;max-width:100%;min-width:0;background:var(--panel-soft);border:1px solid var(--line-soft);border-radius:7px;padding:8px 10px;color:var(--text);font:500 13px/1.4 system-ui,sans-serif}
-.support-account:not(:disabled):hover,.support-sponsor:hover{background:var(--active);border-color:var(--active-line)}
-.support-account:disabled{color:var(--muted);cursor:default}
-.support-account .account-value{overflow-wrap:anywhere;min-width:0;user-select:all;font-variant-numeric:tabular-nums}
-.support-account svg{flex:none;color:var(--accent)}
+.support-list{grid-column:1/-1;width:100%;margin:0;display:grid;gap:12px;min-width:0;align-content:start}
+.support-card{background:var(--tile);border:1px solid var(--line-soft);border-radius:12px;padding:18px 22px;min-width:0}
+.support-card h2{margin:0 0 12px;font-size:18px;line-height:1.35;font-weight:700}
+.support-details{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 24px;margin:0;font-size:14px;align-items:start}
+.support-details dt{color:var(--muted);margin:0;line-height:22px}
+.support-details dd{margin:0;min-width:0;font-weight:500;overflow-wrap:anywhere;line-height:22px}
+.support-value{display:inline;max-width:100%;background:none;border:0;padding:0;color:var(--text);font:inherit;text-align:left;overflow-wrap:anywhere;cursor:pointer;line-height:22px}
+.support-value:not(:disabled):hover{color:var(--accent)}
+.support-value:disabled{color:var(--muted);cursor:default}
+.support-value svg{display:inline-block;vertical-align:-3px;margin-left:8px;color:var(--accent)}
 .support-feedback{color:var(--accent);font-size:12px;margin-top:8px}
 .support-feedback:empty{display:none}
-.support-sponsor{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid var(--line-soft);border-radius:8px;background:var(--panel-soft);min-width:0;text-decoration:none}
+.support-sponsor{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0;min-width:0;text-decoration:none}
+.support-sponsor:hover strong{color:var(--accent)}
 .support-sponsor strong{font-size:14px;color:var(--text)}
 .support-sponsor span{display:block;color:var(--muted);font-size:12px;margin-top:2px}
 .support-sponsor .support-arrow{color:var(--accent);font-size:18px;flex:none}
-@media(max-width:600px){.support-card{padding:14px}.support-details{grid-template-columns:minmax(74px,98px) minmax(0,1fr);gap:7px 8px;font-size:13px}.support-account{padding:7px 8px;font-size:12px}.support-common{gap:4px 16px}.support-list{gap:10px}}
-@media(max-width:360px){.support-details{grid-template-columns:minmax(0,1fr);gap:4px}.support-details dd{margin-bottom:5px}}
+@media(max-width:600px){.support-card{padding:14px}.support-details{gap:8px 12px;font-size:13px}.support-list{gap:10px}}
+@media(max-width:360px){.support-details{grid-template-columns:minmax(0,1fr);gap:3px}.support-details dd{margin-bottom:5px}}
 </style>
 </head>
 <body>
@@ -508,59 +505,57 @@ function renderSupport(){
     const node=document.createElement(tag);if(className)node.className=className;
     if(value!==undefined)node.textContent=value;return node;
   }
-  function card(title,subtitle){
+  function card(title){
     const node=element('section','support-card');
-    const heading=element('h2','',title);
-    if(subtitle)heading.append(element('small','',subtitle));
-    node.append(heading);return node;
+    node.append(element('h2','',title));return node;
   }
-  function row(dl,label,value){
-    const dt=element('dt','',label);
-    const dd=element('dd');
-    if(typeof value==='string')dd.textContent=value;else dd.append(value);
-    dl.append(dt,dd);
+  function copyIcon(){
+    const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    icon.setAttribute('width','16');icon.setAttribute('height','16');icon.setAttribute('viewBox','0 0 24 24');icon.setAttribute('fill','none');icon.setAttribute('stroke','currentColor');icon.setAttribute('stroke-width','1.7');icon.setAttribute('aria-hidden','true');
+    const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d','M8 8h12v12H8z M16 8V4H4v12h4');p.setAttribute('stroke-linejoin','round');icon.append(p);return icon;
   }
-  function bankCard(title,subtitle,number,international,includeCommon){
-    const node=card(title,subtitle);
+  function bankCard(title,number,international){
+    const node=card(title);
     const dl=element('dl','support-details');
-    if(includeCommon){
-      row(dl,text('Odbiorca','Recipient'),data.recipient||'');
-      row(dl,text('Tytuł','Reference'),reference||'');
-    }
-    if(international)row(dl,'SWIFT',data.bic||'');
-    const button=element('button','support-account');button.type='button';button.disabled=!number;
-    button.append(element('span','account-value',number||text('Numer nieuzupełniony','Account number not added')));
-    if(number){
-      const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');
-      icon.setAttribute('width','16');icon.setAttribute('height','16');icon.setAttribute('viewBox','0 0 24 24');icon.setAttribute('fill','none');icon.setAttribute('stroke','currentColor');icon.setAttribute('stroke-width','1.7');icon.setAttribute('aria-hidden','true');
-      const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d','M8 8h12v12H8z M16 8V4H4v12h4');p.setAttribute('stroke-linejoin','round');icon.append(p);button.append(icon);
-      button.title=text('Skopiuj numer rachunku','Copy account number');
-      button.setAttribute('aria-label',button.title+': '+number);
-    }
-    row(dl,international?'IBAN':text('Numer konta','Account no.'),button);
     const feedback=element('div','support-feedback');feedback.setAttribute('role','status');
-    button.addEventListener('click',async()=>{
-      try{await navigator.clipboard.writeText(number);feedback.textContent=text('Skopiowano numer rachunku.','Account number copied.');}
-      catch{feedback.textContent=text('Skopiuj numer ręcznie.','Please copy the number manually.');}
-    });
+    function row(label,value){
+      const dt=element('dt','',label+':');
+      const dd=element('dd');
+      const button=element('button','support-value');button.type='button';button.disabled=!value;
+      button.append(element('span','',value||text('Numer nieuzupełniony','Account number not added')));
+      if(value){
+        button.append(copyIcon());
+        button.title=text('Kopiuj','Copy')+' '+label;
+        button.setAttribute('aria-label',button.title+': '+value);
+        button.addEventListener('click',async()=>{
+          try{await navigator.clipboard.writeText(value);feedback.textContent=text('Skopiowano: ','Copied: ')+label;}
+          catch{
+            const field=document.createElement('textarea');field.value=value;field.style.cssText='position:fixed;left:0;top:0;opacity:0;pointer-events:none';
+            document.body.append(field);field.select();
+            let copied=false;try{copied=document.execCommand('copy');}catch{}finally{field.remove();button.focus();}
+            feedback.textContent=copied?text('Skopiowano: ','Copied: ')+label:text('Skopiuj ręcznie: ','Copy manually: ')+value;
+          }
+        });
+      }
+      dd.append(button);dl.append(dt,dd);
+    }
+    row(text('Odbiorca','Recipient'),data.recipient);
+    row(text('Tytuł','Reference'),reference);
+    if(international)row('SWIFT',data.bic);
+    row(international?'IBAN':text('Numer konta','Account number'),number);
     node.append(dl,feedback);return node;
   }
   for(const region of supportRegions(language)){
     if(region==='US'){
-      const node=card('United States','USD');
+      const node=card('Payments from the USA');
       const link=element('a','support-sponsor');link.href=data.githubSponsors;link.target='_blank';link.rel='noopener noreferrer';
       const label=element('div');label.append(element('strong','','GitHub Sponsors'),element('span','','Requires a GitHub account'));
       link.append(label,element('span','support-arrow','↗'));node.append(link);list.append(node);
-      const common=element('div','support-common');
-      for(const [label,value] of [['Recipient',data.recipient],['Reference',reference]]){
-        const line=element('span','',label+': ');line.append(element('b','',value||''));common.append(line);
-      }
-      list.append(common);
     }else if(region==='EU'){
       const eur=(data.accounts||[]).find(account=>account.currency==='EUR');
-      list.append(bankCard('Europe','EUR · SEPA',eur?.iban||data.iban||'',true,false));
+      list.append(bankCard('Payments within Europe',eur?.iban||data.iban||'',true));
     }else{
-      list.append(bankCard(text('Przelew krajowy','Poland'),text('PLN','PLN · Domestic bank transfer'),data.domesticPln||'',false,language==='pl'));
+      list.append(bankCard(text('Przelew krajowy (PLN)','Domestic payments in Poland (PLN)'),data.domesticPln||'',false));
     }
   }
   content.replaceChildren(list);
