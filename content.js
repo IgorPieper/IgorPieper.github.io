@@ -27,6 +27,11 @@ const SITE = {
   currentWork: [
     {"title":"IKE Travel Tracker","description":"Aplikacja do oznaczania odwiedzonych i planowanych miejsc na mapie świata, prowadzenia dziennika podróży oraz zdobywania osiągnięć i realizowania wyzwań tematycznych.","descriptionEn":"An application for marking visited and planned places on a world map, keeping a travel journal, unlocking achievements and completing themed challenges.","url":"https://github.com/IgorPieper/IKE-Travel-Tracker"}
   ],
+  // Newsy: dodawaj nowe wpisy na początku. Data w formacie RRRR-MM-DD.
+  // W widoku strony pozostaje maksymalnie 10 najnowszych wpisów.
+  news: [
+    {"date":"2026-12-05","title":"Uruchomiłem stronę osobistą","titleEn":"I launched my personal website","description":"Opublikowałem portfolio z aktualnymi projektami i opracowaniami książek.","descriptionEn":"I published my portfolio with current projects and book takeaways.","url":"https://igorpieper.github.io/"}
+  ],
   projects: [
     { category: 'programy', title: 'Dawne Nazwy Miejscowości', description: 'Projekt poświęcony historycznym nazwom miejscowości.', url: 'https://github.com/IgorPieper/Dawne_Nazwy_Miejscowosci' }
   ]
