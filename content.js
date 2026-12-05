@@ -51,6 +51,7 @@ const SITE = {
     {"date":"2026-12-05","title":"Uruchomiłem stronę osobistą","titleEn":"I launched my personal website","description":"Opublikowałem portfolio z aktualnymi projektami i opracowaniami książek.","descriptionEn":"I published my portfolio with current projects and book takeaways.","url":"https://igorpieper.github.io/"}
   ],
   projects: [
+    {"category":"gry","title":"World of Myths","description":"Modyfikacja Minecrafta wzbogacająca świat gry o elementy mitologii, głównie greckiej i japońskiej. Stworzona wspólnie ze znajomymi w ramach zaliczenia na studiach.","descriptionEn":"A Minecraft mod enriching the game world with elements of mythology, mainly Greek and Japanese. Developed with friends as a university course project.","type":"Modyfikacja Minecrafta","typeEn":"Minecraft mod","status":"Projekt zakończony","statusEn":"Project completed","statusKind":"completed","image":"https://media.forgecdn.net/avatars/thumbnails/976/148/64/64/638480039455171416.png","imageKind":"logo","url":"https://www.curseforge.com/minecraft/mc-mods/minecraft-mythological-mod-mmm"},
     { category: 'programy', title: 'Dawne Nazwy Miejscowości', description: 'Projekt poświęcony historycznym nazwom miejscowości.', url: 'https://github.com/IgorPieper/Dawne_Nazwy_Miejscowosci' }
   ]
 };
