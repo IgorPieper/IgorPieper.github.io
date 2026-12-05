@@ -139,24 +139,28 @@ body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
 .news-date{font-size:12px;color:var(--accent);margin-bottom:8px}
 @media(max-width:600px){.news-panel{padding:16px}.news-track .project{padding:14px}}
 .contact-action[aria-pressed=true]{background:var(--active);border-color:var(--active-line);color:#e8d8ff}
-.donation-note{grid-column:1/-1;min-height:0;padding:24px;gap:12px}
-.donation-note h2{margin:0;font-size:21px;line-height:1.35}
-.donation-fields{display:grid;gap:10px;margin:0}
-.donation-field{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:10px;min-width:0}
-.donation-field dt{color:var(--muted)}
-.donation-field dd{margin:0;font-weight:600;overflow-wrap:anywhere;text-align:right}
-.donation-iban-label{margin:6px 0 0;font-size:14px;color:var(--muted);font-weight:500}
-.donation-currencies{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.donation-currency{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:14px 8px;min-height:76px;border:1px solid var(--line-soft);border-radius:10px;background:var(--panel-soft);color:var(--accent)}
-.donation-currency strong{font-size:18px;padding:0}
-.donation-currency span{font-size:12px;color:var(--muted)}
-.donation-currency:not(:disabled):hover{background:var(--active);border-color:var(--active-line)}
-.donation-currency:disabled{opacity:.55;cursor:default}
-.donation-sponsor{grid-column:1/-1;min-height:110px}
-.donation-feedback{font-size:12px;color:var(--accent);overflow-wrap:anywhere}
-.donation-feedback:empty{display:none}
-@media(max-width:600px){.donation-note{padding:16px}.donation-currencies{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.donation-account-copy{width:100%;min-width:0}.donation-account-copy strong{overflow-wrap:anywhere;max-width:100%;font-size:16px}.donation-note .donation-sponsor{box-shadow:none}
+.support-list{grid-column:1/-1;width:100%;max-width:760px;margin:0 auto;display:grid;gap:12px;min-width:0;align-content:start}
+.support-card{background:var(--tile);border:1px solid var(--line-soft);border-radius:12px;padding:16px 20px;min-width:0}
+.support-card h2{margin:0 0 12px;font-size:17px;line-height:1.35;font-weight:700}
+.support-card h2 small{font-size:12px;color:var(--muted);font-weight:500;margin-left:8px}
+.support-details{display:grid;grid-template-columns: minmax(86px,125px) minmax(0,1fr);gap:7px 12px;margin:0;font-size:14px;align-items:center}
+.support-details dt{color:var(--muted);margin:0}
+.support-details dd{margin:0;min-width:0;font-weight:500;overflow-wrap:anywhere}
+.support-common{display:flex;flex-wrap:wrap;gap:6px 24px;padding:0 4px;font-size:13px;color:var(--muted)}
+.support-common b{color:var(--text);font-weight:600}
+.support-account{display:flex;align-items:center;gap:8px;text-align:left;width:fit-content;max-width:100%;min-width:0;background:var(--panel-soft);border:1px solid var(--line-soft);border-radius:7px;padding:8px 10px;color:var(--text);font:500 13px/1.4 system-ui,sans-serif}
+.support-account:not(:disabled):hover,.support-sponsor:hover{background:var(--active);border-color:var(--active-line)}
+.support-account:disabled{color:var(--muted);cursor:default}
+.support-account .account-value{overflow-wrap:anywhere;min-width:0;user-select:all;font-variant-numeric:tabular-nums}
+.support-account svg{flex:none;color:var(--accent)}
+.support-feedback{color:var(--accent);font-size:12px;margin-top:8px}
+.support-feedback:empty{display:none}
+.support-sponsor{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid var(--line-soft);border-radius:8px;background:var(--panel-soft);min-width:0;text-decoration:none}
+.support-sponsor strong{font-size:14px;color:var(--text)}
+.support-sponsor span{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.support-sponsor .support-arrow{color:var(--accent);font-size:18px;flex:none}
+@media(max-width:600px){.support-card{padding:14px}.support-details{grid-template-columns:minmax(74px,98px) minmax(0,1fr);gap:7px 8px;font-size:13px}.support-account{padding:7px 8px;font-size:12px}.support-common{gap:4px 16px}.support-list{gap:10px}}
+@media(max-width:360px){.support-details{grid-template-columns:minmax(0,1fr);gap:4px}.support-details dd{margin-bottom:5px}}
 </style>
 </head>
 <body>
@@ -498,48 +502,68 @@ function supportRegions(lang){
 }
 function renderSupport(){
   const data=SITE.donations||{};
-  function bankCard(headingText,currency,number,international){
-    const card=document.createElement('section');card.className='project donation-note';
-    const heading=document.createElement('h2');heading.textContent=headingText;card.append(heading);
-    const fields=document.createElement('dl');fields.className='donation-fields';
-    const rows=[
-      [text('Odbiorca','Recipient'),data.recipient],
-      [text('Tytuł','Reference'),language==='en'?data.transferTitleEn:data.transferTitle],
-      [text('Waluta','Currency'),currency]
-    ];
-    if(international)rows.push(['SWIFT',data.bic]);
-    for(const [label,value] of rows){
-      const row=document.createElement('div');row.className='donation-field';
-      const dt=document.createElement('dt');dt.textContent=label+':';
-      const dd=document.createElement('dd');dd.textContent=value||'–';
-      row.append(dt,dd);fields.append(row);
+  const list=document.createElement('div');list.className='support-list';
+  const reference=language==='en'?data.transferTitleEn:data.transferTitle;
+  function element(tag,className,value){
+    const node=document.createElement(tag);if(className)node.className=className;
+    if(value!==undefined)node.textContent=value;return node;
+  }
+  function card(title,subtitle){
+    const node=element('section','support-card');
+    const heading=element('h2','',title);
+    if(subtitle)heading.append(element('small','',subtitle));
+    node.append(heading);return node;
+  }
+  function row(dl,label,value){
+    const dt=element('dt','',label);
+    const dd=element('dd');
+    if(typeof value==='string')dd.textContent=value;else dd.append(value);
+    dl.append(dt,dd);
+  }
+  function bankCard(title,subtitle,number,international,includeCommon){
+    const node=card(title,subtitle);
+    const dl=element('dl','support-details');
+    if(includeCommon){
+      row(dl,text('Odbiorca','Recipient'),data.recipient||'');
+      row(dl,text('Tytuł','Reference'),reference||'');
     }
-    card.append(fields);
-    const label=document.createElement('h3');label.className='donation-iban-label';label.textContent=international?'IBAN:':text('Numer rachunku:','Account number:');card.append(label);
-    const button=document.createElement('button');button.type='button';button.className='donation-currency donation-account-copy';
-    const value=document.createElement('strong');value.textContent=number||text('Brak numeru','Not available');
-    const hint=document.createElement('span');hint.textContent=number?text('Kliknij, aby skopiować','Click to copy'):text('Numer zostanie uzupełniony','Account details coming later');
-    button.append(value,hint);button.disabled=!number;
-    const feedback=document.createElement('div');feedback.className='donation-feedback';feedback.setAttribute('role','status');
+    if(international)row(dl,'SWIFT',data.bic||'');
+    const button=element('button','support-account');button.type='button';button.disabled=!number;
+    button.append(element('span','account-value',number||text('Numer nieuzupełniony','Account number not added')));
+    if(number){
+      const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');
+      icon.setAttribute('width','16');icon.setAttribute('height','16');icon.setAttribute('viewBox','0 0 24 24');icon.setAttribute('fill','none');icon.setAttribute('stroke','currentColor');icon.setAttribute('stroke-width','1.7');icon.setAttribute('aria-hidden','true');
+      const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d','M8 8h12v12H8z M16 8V4H4v12h4');p.setAttribute('stroke-linejoin','round');icon.append(p);button.append(icon);
+      button.title=text('Skopiuj numer rachunku','Copy account number');
+      button.setAttribute('aria-label',button.title+': '+number);
+    }
+    row(dl,international?'IBAN':text('Numer konta','Account no.'),button);
+    const feedback=element('div','support-feedback');feedback.setAttribute('role','status');
     button.addEventListener('click',async()=>{
       try{await navigator.clipboard.writeText(number);feedback.textContent=text('Skopiowano numer rachunku.','Account number copied.');}
       catch{feedback.textContent=text('Skopiuj numer ręcznie.','Please copy the number manually.');}
     });
-    card.append(button,feedback);return card;
+    node.append(dl,feedback);return node;
   }
   for(const region of supportRegions(language)){
     if(region==='US'){
-      const card=document.createElement('section');card.className='project donation-note';
-      const heading=document.createElement('h2');heading.textContent='United States (USD)';card.append(heading);
-      const sponsor=makeCard({title:'GitHub Sponsors',description:'Requires a GitHub account',url:data.githubSponsors});
-      sponsor.classList.add('donation-sponsor');card.append(sponsor);content.append(card);
+      const node=card('United States','USD');
+      const link=element('a','support-sponsor');link.href=data.githubSponsors;link.target='_blank';link.rel='noopener noreferrer';
+      const label=element('div');label.append(element('strong','','GitHub Sponsors'),element('span','','Requires a GitHub account'));
+      link.append(label,element('span','support-arrow','↗'));node.append(link);list.append(node);
+      const common=element('div','support-common');
+      for(const [label,value] of [['Recipient',data.recipient],['Reference',reference]]){
+        const line=element('span','',label+': ');line.append(element('b','',value||''));common.append(line);
+      }
+      list.append(common);
     }else if(region==='EU'){
       const eur=(data.accounts||[]).find(account=>account.currency==='EUR');
-      content.append(bankCard('Europe (EUR) · SEPA','EUR',eur?.iban||data.iban||'',true));
+      list.append(bankCard('Europe','EUR · SEPA',eur?.iban||data.iban||'',true,false));
     }else{
-      content.append(bankCard(text('Przelew krajowy (PLN)','Poland (PLN) · Domestic bank transfer'),'PLN',data.domesticPln||'',false));
+      list.append(bankCard(text('Przelew krajowy','Poland'),text('PLN','PLN · Domestic bank transfer'),data.domesticPln||'',false,language==='pl'));
     }
   }
+  content.replaceChildren(list);
 }
 function renderHome(){
   const card=document.createElement('section');card.className='project current-work';
