@@ -6,11 +6,12 @@ const SITE = {
   donations: {
     transferTitle: 'Dotacja',
     recipient: '',
+    bic: 'REVOLT21',
     accounts: [
-      { currency: 'USD', name: 'Dolar amerykański', nameEn: 'US dollar', iban: '', bic: '' },
-      { currency: 'EUR', name: 'Euro', nameEn: 'Euro', iban: '', bic: '' },
-      { currency: 'PLN', name: 'Polski złoty', nameEn: 'Polish zloty', iban: '', bic: '' },
-      { currency: 'GBP', name: 'Funt brytyjski', nameEn: 'British pound', iban: '', bic: '' }
+      { currency: 'USD', name: 'Dolar amerykański', nameEn: 'US dollar', iban: '' },
+      { currency: 'EUR', name: 'Euro', nameEn: 'Euro', iban: '' },
+      { currency: 'PLN', name: 'Polski złoty', nameEn: 'Polish zloty', iban: '' },
+      { currency: 'GBP', name: 'Funt brytyjski', nameEn: 'British pound', iban: '' }
     ],
     githubSponsors: 'https://github.com/sponsors/IgorPieper'
   },
