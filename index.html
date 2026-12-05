@@ -211,7 +211,7 @@ body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
   </section>
 </div>
 
-<script src="content.js?v=e212088c92f6"></script>
+<script src="content.js?v=e3d26ca22ca9"></script>
 <script src="books-data.js"></script>
 <script>
 'use strict';
@@ -514,13 +514,18 @@ function renderSupport(){
   const recipientValue=document.createElement('span');recipientValue.textContent=data.recipient||'–';
   const recipientDetails=document.createElement('div');recipientDetails.style.cssText='display:flex;align-items:center;gap:8px;overflow-wrap:anywhere';
   recipientDetails.append(recipientValue,copyButton(data.recipient));recipient.append(recipientLabel,recipientDetails);
-  note.append(recipient,feedback);content.append(note);
+  const swift=document.createElement('div');swift.className='donation-field';
+  const swiftLabel=document.createElement('span');swiftLabel.textContent='SWIFT / BIC';
+  const swiftValue=document.createElement('span');swiftValue.textContent=data.bic||'–';
+  const swiftDetails=document.createElement('div');swiftDetails.style.cssText='display:flex;align-items:center;gap:8px;overflow-wrap:anywhere';
+  swiftDetails.append(swiftValue,copyButton(data.bic));swift.append(swiftLabel,swiftDetails);
+  note.append(recipient,swift,feedback);content.append(note);
   for(const account of data.accounts||[]){
     const card=document.createElement('section');card.className='project donation-card';
     const h=document.createElement('h2');h.textContent=account.currency;
     const name=document.createElement('span');name.textContent=language==='en'?account.nameEn:account.name;h.append(name);card.append(h);
     const list=document.createElement('dl');list.className='donation-fields';
-    for(const [label,value] of [[text('Numer konta / IBAN','Account number / IBAN'),account.iban],['SWIFT / BIC',account.bic]]){
+    for(const [label,value] of [[text('Numer konta / IBAN','Account number / IBAN'),account.iban]]){
       const row=document.createElement('div');row.className='donation-field';
       const dt=document.createElement('dt');dt.textContent=label;
       const dd=document.createElement('dd');const span=document.createElement('span');span.textContent=value||'–';dd.append(span,copyButton(value));
