@@ -142,8 +142,6 @@ body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
 .donation-note{grid-column:1/-1;min-height:0;padding:18px 22px;gap:8px}
 .donation-note h2,.donation-card h2{margin:0;font-size:19px;line-height:1.35}
 .donation-note p{margin:0;font-size:14px}
-.donation-title{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.donation-title code{font:600 16px system-ui,sans-serif;color:var(--accent)}
 .donation-copy{border:1px solid var(--line);border-radius:7px;background:var(--panel-soft);padding:5px 10px;color:var(--accent);font-size:12px}
 .donation-copy:hover:not(:disabled){border-color:var(--active-line)}
 .donation-copy:disabled{opacity:.45;cursor:default}
@@ -157,7 +155,8 @@ body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
 .donation-field dd span{min-width:0}
 .donation-card .donation-unavailable{font-size:12px;color:var(--muted);margin:12px 0 0}
 .donation-sponsor{grid-column:1/-1;min-height:110px}
-.donation-feedback{font-size:12px;color:var(--accent);min-height:18px}
+.donation-feedback{font-size:12px;color:var(--accent)}
+.donation-feedback:empty{display:none}
 @media(max-width:600px){.donation-note,.donation-card{padding:16px}.donation-field{flex-wrap:wrap}.donation-field dd{margin-left:auto}}
 </style>
 </head>
@@ -499,9 +498,7 @@ function renderSupport(){
   const data=SITE.donations||{};
   const note=document.createElement('section');note.className='project donation-note';
   const heading=document.createElement('h2');heading.textContent=text('Tytuł przelewu','Transfer reference');note.append(heading);
-  const p=document.createElement('p');p.textContent=text('W tytule przelewu wpisz słowo „Dotacja”.','Please use the word “Dotacja” as the transfer reference.');note.append(p);
-  const titleRow=document.createElement('div');titleRow.className='donation-title';
-  const title=document.createElement('code');title.textContent=data.transferTitle||'Dotacja';titleRow.append(title);
+  const p=document.createElement('p');p.textContent=text('W tytule przelewu wpisz słowo „Dotacja”.','Please use the word “Donation” as the transfer reference.');note.append(p);
   const feedback=document.createElement('div');feedback.className='donation-feedback';feedback.setAttribute('role','status');
   function copyButton(value){
     const button=document.createElement('button');button.type='button';button.className='donation-copy';button.textContent=text('Kopiuj','Copy');
@@ -512,7 +509,7 @@ function renderSupport(){
     });
     return button;
   }
-  titleRow.append(copyButton(title.textContent));note.append(titleRow,feedback);content.append(note);
+  note.append(feedback);content.append(note);
   for(const account of data.accounts||[]){
     const card=document.createElement('section');card.className='project donation-card';
     const h=document.createElement('h2');h.textContent=account.currency;
@@ -528,7 +525,7 @@ function renderSupport(){
     if(!account.iban){const p=document.createElement('p');p.className='donation-unavailable';p.textContent=text('Dane rachunku zostaną uzupełnione.','Bank details will be added later.');card.append(p);}
     content.append(card);
   }
-  const sponsor=makeCard({title:'GitHub Sponsors',description:text('Wesprzyj moje projekty za pośrednictwem GitHuba.','Support my projects through GitHub.'),url:data.githubSponsors});
+  const sponsor=makeCard({title:'GitHub Sponsors',description:text('Wymaga konta GitHub','Requires a GitHub account'),url:data.githubSponsors});
   sponsor.classList.add('donation-sponsor');content.append(sponsor);
 }
 function renderHome(){
