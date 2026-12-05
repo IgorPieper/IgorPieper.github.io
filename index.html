@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pl">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -144,16 +144,16 @@ body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
 <header class="topbar">
   <div class="shell top-inner">
     <a class="brand" href="#home"><span class="brand-icon">IP</span><span>Igor Pieper</span></a>
-    <nav class="social" aria-label="Media społecznościowe" id="social"></nav>
+    <nav class="social" aria-label="Social media" id="social"></nav>
   </div>
 </header>
 
 <div class="shell workspace">
   <div class="side-column">
-    <aside class="panel sidebar" aria-label="Kategorie" id="categories"></aside>
-    <section class="panel contact-panel" id="contactPanel" aria-label="Kontakt i wsparcie">
-      <button type="button" class="contact-action" id="supportButton">Wesprzyj</button>
-      <button type="button" class="contact-action" id="contactButton">Napisz do mnie</button>
+    <aside class="panel sidebar" aria-label="Categories" id="categories"></aside>
+    <section class="panel contact-panel" id="contactPanel" aria-label="Contact and support">
+      <button type="button" class="contact-action" id="supportButton">Support me</button>
+      <button type="button" class="contact-action" id="contactButton">Contact me</button>
       <p class="copy-status" id="copyStatus" role="status" aria-live="polite"></p>
     </section>
   </div>
@@ -161,21 +161,21 @@ body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
   <section class="panel viewer" aria-live="polite">
     <div class="viewer-header">
       <div>
-        <h1 id="panelTitle">Strona główna</h1>
-        <p id="panelDescription">Moje aktualne projekty.</p>
+        <h1 id="panelTitle">Home</h1>
+        <p id="panelDescription">My current projects.</p>
       </div>
       <div class="header-actions">
       <label id="bookSearchControl" class="book-search" hidden>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
-        <input id="bookSearch" type="search" placeholder="Szukaj tytułu lub autora" aria-label="Szukaj tytułu lub autora" autocomplete="off">
+        <input id="bookSearch" type="search" placeholder="Search title or author" aria-label="Search title or author" autocomplete="off">
       </label>
       <label id="sortControl" class="sort-control" hidden>
-        <span id="sortLabel">Sortuj:</span>
+        <span id="sortLabel">Sort:</span>
         <select id="bookSort">
-          <option value="github">Kolejność oryginalna</option>
-          <option value="github-reverse">Kolejność oryginalna (odwrotnie)</option>
-          <option value="az">Alfabetycznie A–Z</option>
-          <option value="za">Alfabetycznie Z–A</option>
+          <option value="github">Original order</option>
+          <option value="github-reverse">Original order (reverse)</option>
+          <option value="az">Alphabetical A–Z</option>
+          <option value="za">Alphabetical Z–A</option>
         </select>
       </label>
 
@@ -184,8 +184,8 @@ body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
     <main class="viewer-content" id="content"></main>
     <div class="viewer-footer">
       <div class="language" role="group" aria-label="Język / Language">
-        <button type="button" data-lang="pl" aria-pressed="true">PL</button>
-        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-lang="pl" aria-pressed="false">PL</button>
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
       </div>
     </div>
   </section>
@@ -201,7 +201,7 @@ const content=document.getElementById('content');
 const panelTitle=document.getElementById('panelTitle');
 const panelDescription=document.getElementById('panelDescription');
 const langButtons=[...document.querySelectorAll('[data-lang]')];
-let language='pl'; try { if(localStorage.getItem('portfolio-language')==='en') language='en'; } catch {}
+let language='en'; try { const saved=localStorage.getItem('portfolio-language-v2'); if(saved==='pl'||saved==='en') language=saved; } catch {}
 const HOME="home";
 let active=HOME, renderVersion=0, bookRequests=new Map();
 const sortControl=document.getElementById('sortControl');
@@ -527,7 +527,7 @@ function setLanguage(lang){
   language=lang; document.documentElement.lang=lang;
   updateSortLabels();
   updateContactLabels();
-  try{ localStorage.setItem('portfolio-language',lang); }catch{}
+  try{ localStorage.setItem('portfolio-language-v2',lang); }catch{}
   for(const b of langButtons) b.setAttribute('aria-pressed', String(b.dataset.lang===lang));
   for(const b of categories.children){
     const c=SITE.categories.find(c=>c.id===b.dataset.category);
