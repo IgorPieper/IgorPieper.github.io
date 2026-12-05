@@ -2,7 +2,17 @@
 const SITE = {
   bookTakeaways: { repository: "IgorPieper/Book_Takeaways" },
   contactEmail: 'mailbiznesowypike@gmail.com',
-  supportUrl: '',
+  // Dane do dobrowolnych przelewów. Puste pola nie są aktywne.
+  donations: {
+    transferTitle: 'Dotacja',
+    accounts: [
+      { currency: 'USD', name: 'Dolar amerykański', nameEn: 'US dollar', recipient: '', iban: '', bic: '', bank: '' },
+      { currency: 'EUR', name: 'Euro', nameEn: 'Euro', recipient: '', iban: '', bic: '', bank: '' },
+      { currency: 'PLN', name: 'Polski złoty', nameEn: 'Polish zloty', recipient: '', iban: '', bic: '', bank: '' },
+      { currency: 'GBP', name: 'Funt brytyjski', nameEn: 'British pound', recipient: '', iban: '', bic: '', bank: '' }
+    ],
+    githubSponsors: 'https://github.com/sponsors/IgorPieper'
+  },
   socials: [
     { name: 'GitHub', url: 'https://github.com/IgorPieper' },
     { name: 'YouTube', url: "https://www.youtube.com/@igorpieper6835" },
