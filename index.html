@@ -209,7 +209,7 @@ body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
   </section>
 </div>
 
-<script src="content.js?v=150e69fe5fe0"></script>
+<script src="content.js?v=07f1001ff616"></script>
 <script src="books-data.js"></script>
 <script>
 'use strict';
@@ -263,7 +263,7 @@ bookSort.addEventListener('change',()=>{
   try{localStorage.setItem('portfolio-book-sort',sortMode);}catch{}
   if(active==='opracowania'&&displayedBooks)renderBookCards(displayedBooks);
 });
-const EN={doswiadczenie:'Experience',opracowania:'Book takeaways',gry:'Games I created',programy:'Software I created',ksiazki:'Books I wrote',inne:'Other'};
+const EN={doswiadczenie:'Experience',opracowania:'Book takeaways',gry:'My Games',programy:'My Software',ksiazki:'My Books',inne:'Other'};
 const DESCRIPTIONS={
   pl:{
     doswiadczenie:'Moje doświadczenie i najważniejsze obszary działalności.',
@@ -512,13 +512,14 @@ function renderSupport(){
   const grid=document.createElement('div');grid.className='donation-currencies';
   const feedback=document.createElement('div');feedback.className='donation-feedback';feedback.setAttribute('role','status');
   for(const account of data.accounts||[]){
+    const iban=account.iban||data.iban||'';
     const button=document.createElement('button');button.type='button';button.className='donation-currency';
     const currency=document.createElement('strong');currency.textContent=account.currency;
-    const hint=document.createElement('span');hint.textContent=account.iban?text('Kopiuj IBAN','Copy IBAN'):text('Brak numeru','Not available');
-    button.append(currency,hint);button.disabled=!account.iban;
+    const hint=document.createElement('span');hint.textContent=iban?text('Kopiuj IBAN','Copy IBAN'):text('Brak numeru','Not available');
+    button.append(currency,hint);button.disabled=!iban;
     button.addEventListener('click',async()=>{
-      try{await navigator.clipboard.writeText(account.iban);feedback.textContent=text('Skopiowano IBAN: ','IBAN copied: ')+account.currency;}
-      catch{feedback.textContent=text('Skopiuj numer ręcznie: ','Copy the number manually: ')+account.iban;}
+      try{await navigator.clipboard.writeText(iban);feedback.textContent=text('Skopiowano IBAN: ','IBAN copied: ')+account.currency;}
+      catch{feedback.textContent=text('Skopiuj numer ręcznie: ','Copy the number manually: ')+iban;}
     });
     grid.append(button);
   }
