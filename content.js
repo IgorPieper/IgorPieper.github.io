@@ -51,12 +51,12 @@ const SITE = {
     {"date":"2026-12-05","title":"Uruchomiłem stronę osobistą","titleEn":"I launched my personal website","description":"Opublikowałem portfolio z aktualnymi projektami i opracowaniami książek.","descriptionEn":"I published my portfolio with current projects and book takeaways.","url":"https://igorpieper.github.io/"}
   ],
   // Dozwolone wyłącznie trzy statusy projektów (statusKind):
-  // published = Projekt opublikowany (zielony), pending = Czeka na publikację (żółty),
+  // published = Projekt opublikowany (zielony), pending = W trakcie rozwoju (żółty),
   // unavailable = Projekt niedostępny (czerwony).
   // Opublikowane projekty mogą nadal być rozwijane.
   projectStatuses: {
     published: { pl: 'Projekt opublikowany', en: 'Project published', rank: 0 },
-    pending: { pl: 'Czeka na publikację', en: 'Awaiting publication', rank: 1 },
+    pending: { pl: 'W trakcie rozwoju', en: 'Work in progress', rank: 1 },
     unavailable: { pl: 'Projekt niedostępny', en: 'Project unavailable', rank: 2 }
   },
   projects: [
