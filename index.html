@@ -51,7 +51,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .category[aria-pressed=true]{background:var(--active);border-color:var(--active-line);color:#e8d8ff}
 .category,.contact-action{display:flex;align-items:center;gap:10px;min-width:0}
 .sidebar-icon{width:16px;height:16px;flex:0 0 16px;color:var(--accent)}
-.category .sidebar-icon{color:currentColor}
+.category .sidebar-icon,.contact-action .sidebar-icon{color:currentColor}
 .category[aria-pressed=true] .sidebar-icon,.contact-action[aria-pressed=true] .sidebar-icon{color:#e8d8ff}
 .sidebar-label{min-width:0;overflow-wrap:anywhere}
 @media(max-width:600px){.category,.contact-action{gap:7px}.sidebar-icon{width:15px;height:15px;flex-basis:15px}}
