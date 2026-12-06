@@ -85,6 +85,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .project-state-label{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600}
 .project-state-label.completed{color:#f18a8a}
 .project-state-label.wip{color:#85d5a5}
+.project-state-label.released{color:#85d5a5}
+.project-state-label.released::before{content:'';width:7px;height:7px;border-radius:50%;background:#85d5a5}
 .project-state-label.pending{color:#e8c477}
 .project-state-label.pending::before{content:'';width:7px;height:7px;border-radius:50%;background:#e8c477}
 .project-state-label.wip::before{content:'';width:7px;height:7px;border-radius:50%;background:#85d5a5}
@@ -245,7 +247,7 @@ body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
   </section>
 </div>
 
-<script src="content.js?v=731a9d7c6781"></script>
+<script src="content.js?v=5f940a492d42"></script>
 <script src="books-data.js"></script>
 <script>
 'use strict';
@@ -392,7 +394,7 @@ function makeCard(p){
   const description=language==='en'?(p.descriptionEn||p.description):p.description;
   if(description){ const desc=document.createElement('p'); desc.textContent=description; card.append(desc); }
   if(p.format){ const format=document.createElement('span'); format.className='format'; format.textContent=p.format.toUpperCase(); card.append(format); }
-  if(p.status){ const footer=document.createElement('div'); footer.className='project-state'; const state=document.createElement('span'); state.className='project-state-label'+(p.statusKind==='completed'?' completed':p.statusKind==='wip'?' wip':p.statusKind==='pending'?' pending':''); state.textContent=language==='en'?(p.statusEn||p.status):p.status; footer.append(state); card.append(footer); }
+  if(p.status){ const footer=document.createElement('div'); footer.className='project-state'; const state=document.createElement('span'); state.className='project-state-label'+(p.statusKind==='completed'?' completed':p.statusKind==='wip'?' wip':p.statusKind==='pending'?' pending':p.statusKind==='released'?' released':''); state.textContent=language==='en'?(p.statusEn||p.status):p.status; footer.append(state); card.append(footer); }
   return card;
 }
 
