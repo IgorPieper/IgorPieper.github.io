@@ -26,6 +26,7 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html content.js favicon.svg _site/
+          if [ -d assets ]; then cp -R assets _site/; fi
           python3 scripts/build_books.py "$RUNNER_TEMP/book-takeaways" _site/books-data.js
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
