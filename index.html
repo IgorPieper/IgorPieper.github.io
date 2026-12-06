@@ -79,7 +79,18 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .project p{color:var(--muted);font-size:15px;line-height:1.6;margin:12px 0 0;overflow-wrap:anywhere}
 .project[href]::after{content:"↗";position:absolute;top:24px;right:24px;color:var(--accent);font-size:20px;line-height:1}
 .project img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;margin-bottom:8px}
-.project img.project-cover{width:min(180px,100%);height:auto;aspect-ratio:auto;object-fit:contain;align-self:flex-start;border-radius:4px;margin:0 0 14px}
+.project.project-book{grid-column:1/-1;display:grid;grid-template-columns:128px minmax(0,1fr);grid-template-areas:"cover title" "cover type" "cover description" "cover state";column-gap:22px;row-gap:6px;align-content:start;align-items:start;min-height:0}
+.project.project-book img.project-cover{grid-area:cover;display:block;width:128px;max-width:100%;height:auto;aspect-ratio:5/8;object-fit:contain;align-self:start;border-radius:5px;margin:0;image-rendering:auto;box-shadow:0 4px 12px rgba(0,0,0,.24)}
+.project-book>strong{grid-area:title;font-size:21px}
+.project-book>.project-type{grid-area:type;margin-top:0}
+.project-book>p{grid-area:description;margin:4px 0 0}
+.project-book>.project-state{grid-area:state;padding-top:8px;margin:0}
+@media(max-width:600px){
+  .project.project-book{grid-template-columns:88px minmax(0,1fr);grid-template-areas:"cover title" "cover type" "description description" "state state";padding:16px;column-gap:14px;row-gap:8px}
+  .project.project-book img.project-cover{width:88px}
+  .project-book>strong{font-size:17px}
+  .project-book>p{font-size:14px;margin-top:4px}
+}
 .project img.project-logo{width:64px;height:64px;aspect-ratio:1;object-fit:contain;align-self:flex-start;margin:0 0 12px;border-radius:8px}
 .project-type{font-size:12px;color:var(--accent);margin-top:5px}
 .project-state{margin-top:auto;padding-top:16px}
@@ -247,7 +258,7 @@ body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
   </section>
 </div>
 
-<script src="content.js?v=2674961b0869"></script>
+<script src="content.js?v=1d5c4ac7593f"></script>
 <script src="books-data.js"></script>
 <script>
 'use strict';
@@ -386,7 +397,7 @@ function makeCard(p){
   const card=document.createElement(p.url?'a':'article');
   card.className='project';
   if(p.url){ card.href=p.url; card.target='_blank'; card.rel='noopener noreferrer'; }
-  if(p.image){ const img=document.createElement('img'); img.src=p.image; img.alt=p.title||''; img.loading='lazy'; if(p.imageKind==='logo'){img.className='project-logo'; img.addEventListener('error',()=>img.remove());}else if(p.imageKind==='cover'){img.className='project-cover'; img.addEventListener('error',()=>img.remove());} card.append(img); }
+  if(p.image){ const img=document.createElement('img'); img.src=p.image; img.alt=p.title||''; img.loading='lazy'; if(p.imageKind==='logo'){img.className='project-logo'; img.addEventListener('error',()=>img.remove());}else if(p.imageKind==='cover'){card.classList.add('project-book');img.className='project-cover';img.width=360;img.height=576;img.addEventListener('error',()=>{img.remove();card.classList.remove('project-book');});} card.append(img); }
   const title=document.createElement('strong');
   title.textContent=language==='en'?(p.titleEn||p.title):p.title;
   card.append(title);
