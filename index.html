@@ -209,6 +209,43 @@ body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
 .support-sponsor .support-arrow{color:var(--accent);font-size:18px;flex:none}
 @media(max-width:600px){.support-card{padding:14px}.support-details{gap:8px 12px;font-size:13px}.support-list{gap:10px}}
 @media(max-width:360px){.support-details{grid-template-columns:minmax(0,1fr);gap:3px}.support-details dd{margin-bottom:5px}}
+
+/* Experience only: full-width profile, grouped timeline, supporting credentials. */
+.experience-page{grid-column:1/-1;min-width:0;display:grid;gap:20px;align-content:start}
+.experience-page h2,.experience-page h3,.experience-page p{margin:0;overflow-wrap:anywhere}
+.experience-hero{padding:26px;border:1px solid var(--line-soft);border-radius:12px;background:var(--tile);box-shadow:0 10px 24px rgba(0,0,0,.12)}
+.experience-kicker{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.experience-hero h2{font-size:clamp(23px,3vw,32px);line-height:1.3;margin:8px 0 14px}
+.experience-hero p{color:var(--muted);font-size:15px;line-height:1.7;margin-top:8px;max-width:90ch}
+.experience-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+.experience-tag{font-size:12px;line-height:1.4;padding:5px 10px;border:1px solid var(--line-soft);background:var(--panel-soft);border-radius:6px;color:var(--muted)}
+.experience-section{min-width:0;display:grid;gap:12px}
+.experience-section>h2{font-size:20px;line-height:1.4;padding:0 2px}
+.experience-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(350px,100%),1fr));gap:12px;align-items:start}
+.experience-tile{min-width:0;border:1px solid var(--line-soft);border-radius:12px;background:var(--tile);padding:20px;box-shadow:0 8px 20px rgba(0,0,0,.10)}
+.experience-tile h3{font-size:17px;line-height:1.4;margin-bottom:12px}
+.experience-roles{border-left:1px solid var(--line-soft);padding-left:17px;margin-left:4px;display:grid;gap:0}
+.experience-role{position:relative;min-width:0;padding:0 0 16px}
+.experience-role:last-child{padding-bottom:0}
+.experience-role::before{content:'';position:absolute;left:-21px;top:7px;width:7px;height:7px;border-radius:50%;background:var(--muted);box-shadow:0 0 0 3px var(--tile)}
+.experience-role.is-current::before{background:var(--accent)}
+.experience-role-title{font-size:14px;line-height:1.45;font-weight:650}
+.experience-date{display:block;color:var(--accent);font-size:12px;line-height:1.5;margin:3px 0}
+.experience-location,.experience-subject{font-size:13px;color:var(--muted);line-height:1.55}
+.experience-details{margin-top:7px;color:var(--muted);font-size:13px;line-height:1.6}
+.experience-details summary{cursor:pointer;color:var(--accent);font-weight:600;list-style-position:inside}
+.experience-details summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.experience-details ul{margin:8px 0 0;padding-left:17px;display:grid;gap:6px}
+.experience-education .experience-tile h3{margin-bottom:5px}
+.experience-columns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px;align-items:start}
+.experience-list{list-style:none;padding:0;margin:0;display:grid}
+.experience-list li{padding:10px 0;border-bottom:1px solid var(--line-soft);font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.experience-list li:first-child{padding-top:0}
+.experience-list li:last-child{padding-bottom:0;border-bottom:0}
+.experience-award-level{display:block;color:var(--accent);font-size:12px;font-weight:650;margin-bottom:3px}
+.experience-language-level{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+@media(max-width:600px){.experience-page{gap:16px}.experience-hero,.experience-tile{padding:16px}.experience-hero h2{font-size:22px}.experience-section>h2{font-size:18px}.experience-grid,.experience-columns{gap:10px}}
+
 </style>
 </head>
 <body>
@@ -262,7 +299,7 @@ body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
   </section>
 </div>
 
-<script src="content.js?v=a2a9d36894c5"></script>
+<script src="content.js?v=3ebf85bc0c0d"></script>
 <script src="books-data.js"></script>
 <script>
 'use strict';
@@ -676,6 +713,84 @@ function sortProjects(items){
   const rank=kind=>Object.hasOwn(SITE.projectStatuses||{},kind)?SITE.projectStatuses[kind].rank:3;
   return [...items].sort((a,b)=>rank(a.statusKind)-rank(b.statusKind));
 }
+
+function renderExperience(){
+  const profile=SITE.experience;
+  if(!profile){emptyState();return;}
+  const loc=pair=>pair?.[language==='en'?1:0]||pair?.[0]||'';
+  const node=(tag,cls,value)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(value!==undefined)el.textContent=value;return el;};
+  const date=value=>{
+    if(!value)return '';
+    if(/^\d{4}$/.test(value))return value;
+    const parsed=new Date(value+'-01T00:00:00Z');
+    return Number.isNaN(parsed.getTime())?value:new Intl.DateTimeFormat(language==='en'?'en-GB':'pl-PL',{month:'short',year:'numeric',timeZone:'UTC'}).format(parsed);
+  };
+  const period=(start,end,current=false)=>start===end?date(start):[date(start),end?date(end):current?text('obecnie','present'):''].filter(Boolean).join(' - ');
+  const page=node('div','experience-page');
+  const hero=node('section','experience-hero');
+  hero.append(node('div','experience-kicker','Igor Pieper'),node('h2','',loc(profile.headline)));
+  for(const para of profile.intro)hero.append(node('p','',loc(para)));
+  const tags=node('div','experience-tags');
+  for(const tag of profile.strengths)tags.append(node('span','experience-tag',loc(tag)));
+  hero.append(tags);page.append(hero);
+  const section=(pl,en,cls='')=>{
+    const panel=node('section','experience-section'+(cls?' '+cls:''));
+    panel.append(node('h2','',text(pl,en)));return panel;
+  };
+  const career=section('Doświadczenie zawodowe i organizacyjne','Professional and organizational experience');
+  const timeline=node('div','experience-grid');
+  for(const group of profile.groups){
+    const tile=node('article','experience-tile');
+    tile.append(node('h3','',loc(group.name)));
+    const roles=node('div','experience-roles');
+    for(const role of group.roles){
+      const entry=node('div','experience-role'+(role.end===null?' is-current':''));
+      entry.append(node('div','experience-role-title',loc(role.title)),node('span','experience-date',period(role.start,role.end,role.end===null)));
+      if(role.location)entry.append(node('div','experience-location',loc(role.location)));
+      if(role.details?.length){
+        const details=node('details','experience-details');
+        details.append(node('summary','',text('Zakres obowiązków','Responsibilities')));
+        const list=node('ul','');
+        for(const item of role.details)list.append(node('li','',loc(item)));
+        details.append(list);entry.append(details);
+      }
+      roles.append(entry);
+    }
+    tile.append(roles);timeline.append(tile);
+  }
+  career.append(timeline);page.append(career);
+  const edu=section('Wykształcenie i szkolenia','Education and training','experience-education');
+  const education=node('div','experience-grid');
+  for(const item of profile.education){
+    const tile=node('article','experience-tile');
+    tile.append(node('h3','',loc(item.name)),node('div','experience-subject',loc(item.subject)),node('span','experience-date',period(item.start,item.end)));
+    education.append(tile);
+  }
+  edu.append(education);page.append(edu);
+  const columns=node('div','experience-columns');
+  const credentials=section('Certyfikaty','Certifications');
+  const certTile=node('div','experience-tile'),certList=node('ul','experience-list');
+  for(const item of profile.certifications)certList.append(node('li','',loc(item)));
+  certTile.append(certList);credentials.append(certTile);
+  const honors=section('Osiągnięcia','Honors and awards');
+  const awardTile=node('div','experience-tile'),awardList=node('ul','experience-list');
+  for(const item of profile.awards){
+    const li=node('li','');
+    li.append(node('span','experience-award-level',loc(item.level)),node('span','',loc(item.title)));
+    awardList.append(li);
+  }
+  awardTile.append(awardList);honors.append(awardTile);
+  const languages=section('Języki','Languages');
+  const langTile=node('div','experience-tile'),langList=node('ul','experience-list');
+  for(const item of profile.languages){
+    const li=node('li','');
+    li.append(node('span','',loc(item.name)),node('span','experience-language-level',loc(item.level)));langList.append(li);
+  }
+  langTile.append(langList);languages.append(langTile);
+  columns.append(credentials,honors,languages);page.append(columns);
+  content.replaceChildren(page);
+}
+
 async function show(id){
   if(id===SUPPORT && location.hash!=='#support')history.pushState(null,'','#support');
   else if(id!==SUPPORT && location.hash==='#support')history.pushState(null,'',location.pathname+location.search);
@@ -691,6 +806,7 @@ async function show(id){
   content.replaceChildren();
   if(id===HOME){renderHome();return;}
   if(id===SUPPORT){renderSupport();return;}
+  if(id==='doswiadczenie'){renderExperience();return;}
   if(id!=='opracowania'){
     const items=sortProjects(SITE.projects.filter(x=>x.category===id));
     if(!items.length && !SITE.placeholders?.[id]){ emptyState(); return; }
