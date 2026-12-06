@@ -166,6 +166,10 @@ body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
 .news-track .project strong{font-size:18px}
 .news-track .project p{font-size:14px;margin-top:8px}
 .news-date{font-size:12px;color:var(--accent);margin-bottom:8px}
+.news-links{display:flex;flex-direction:column;align-items:flex-start;gap:7px;margin-top:auto;padding-top:16px}
+.news-links a{color:var(--accent);font-size:13px;font-weight:600;line-height:1.4;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.news-links a:hover{text-decoration:none}
+.news-links a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 @media(max-width:600px){.news-panel{padding:16px}.news-track .project{padding:14px;min-height:250px}}
 .news-archive{display:block;grid-column:1/-1;min-height:0;min-width:0;padding:0}
 .archive-summary{display:flex;align-items:center;gap:12px;padding:18px 24px;cursor:pointer;list-style:none;border-radius:12px}
@@ -258,7 +262,7 @@ body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
   </section>
 </div>
 
-<script src="content.js?v=06c2a2813ab4"></script>
+<script src="content.js?v=f55360209a80"></script>
 <script src="books-data.js"></script>
 <script>
 'use strict';
@@ -523,7 +527,17 @@ function splitNews(entries){
   return {latest:sorted.slice(0,10),archive:sorted.slice(10)};
 }
 function newsCard(item){
-  const card=makeCard(item);
+  const hasLinks=Array.isArray(item.links)&&item.links.length>0;
+  const card=makeCard(hasLinks?{...item,url:null}:item);
+  if(hasLinks){
+    const links=document.createElement('div');links.className='news-links';
+    for(const entry of item.links){
+      const link=document.createElement('a');link.href=entry.url;link.target='_blank';link.rel='noopener noreferrer';
+      link.textContent=language==='en'?(entry.labelEn||entry.label):entry.label;
+      links.append(link);
+    }
+    card.append(links);
+  }
   if(item.date){
     const date=document.createElement('time');date.className='news-date';date.dateTime=item.date;
     const parsed=new Date(item.date+'T00:00:00Z');
