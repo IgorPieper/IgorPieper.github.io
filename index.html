@@ -262,7 +262,7 @@ body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
   </section>
 </div>
 
-<script src="content.js?v=a905cf74c1b1"></script>
+<script src="content.js?v=a2a9d36894c5"></script>
 <script src="books-data.js"></script>
 <script>
 'use strict';
@@ -532,7 +532,7 @@ function newsCard(item){
   if(hasLinks){
     const links=document.createElement('div');links.className='news-links';
     for(const entry of item.links){
-      const link=document.createElement('a');link.href=entry.url;link.target='_blank';link.rel='noopener noreferrer';
+      const link=document.createElement('a');link.href=language==='en'?(entry.urlEn||entry.url):entry.url;link.target='_blank';link.rel='noopener noreferrer';
       link.textContent=language==='en'?(entry.labelEn||entry.label):entry.label;
       links.append(link);
     }
