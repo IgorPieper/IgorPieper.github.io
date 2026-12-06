@@ -646,6 +646,10 @@ function renderHome(){
   const archivePanel=renderNewsArchive(archive);
   if(archivePanel)content.append(archivePanel);
 }
+function sortProjects(items){
+  const rank={wip:0,pending:1,completed:2};
+  return [...items].sort((a,b)=>(rank[a.statusKind]??3)-(rank[b.statusKind]??3));
+}
 async function show(id){
   if(id===SUPPORT && location.hash!=='#support')history.pushState(null,'','#support');
   else if(id!==SUPPORT && location.hash==='#support')history.pushState(null,'',location.pathname+location.search);
@@ -662,7 +666,7 @@ async function show(id){
   if(id===HOME){renderHome();return;}
   if(id===SUPPORT){renderSupport();return;}
   if(id!=='opracowania'){
-    const items=SITE.projects.filter(x=>x.category===id);
+    const items=sortProjects(SITE.projects.filter(x=>x.category===id));
     if(!items.length && !SITE.placeholders?.[id]){ emptyState(); return; }
     for(const p of items) content.append(makeCard(p));
     appendPlaceholder(id);
