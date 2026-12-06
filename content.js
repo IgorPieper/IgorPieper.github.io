@@ -35,8 +35,530 @@ const SITE = {
     { id: 'inne', name: 'Pozostałe' }
   ],
   placeholders: {
-    doswiadczenie: { title: 'Nazwa stanowiska lub doświadczenia', titleEn: 'Role or experience', description: 'Miejsce na opis doświadczenia, organizacji i okresu pracy.', descriptionEn: 'Space for experience, organization and dates.' },
     inne: { title: 'Nazwa projektu', titleEn: 'Project title', description: 'Miejsce na opis pozostałego projektu.', descriptionEn: 'Space for a description of another project.' }
+  },
+  // Doświadczenie zawodowe i organizacyjne (PL / EN).
+  experience: {
+    "headline": [
+      "Mówca publiczny • Programista • Genealog • Pisarz",
+      "Public speaker • Software developer • Genealogist • Writer"
+    ],
+    "intro": [
+      [
+        "Pomagam ludziom rozumieć, wyjaśniać i z pewnością siebie komunikować złożone idee, zarówno na scenie, jak i w środowisku technicznym. Łączę doświadczenie w wystąpieniach publicznych, mentoringu i szkoleniach z programowaniem, specjalizując się w Pythonie.",
+        "I help people understand, explain, and confidently communicate complex ideas both on stage and in technical environments. I combine my experience in public speaking, mentoring and training with software development, specializing in Python."
+      ],
+      [
+        "Stawiam na praktyczne umiejętności, konstruktywną informację zwrotną oraz świadomą pracę z głosem, mową ciała i strukturą wystąpienia. Tłumaczę zagadnienia techniczne odbiorcom nietechnicznym, prowadzę szkolenia i jasno komunikuję decyzje techniczne. Jestem otwarty na współpracę w zakresie programowania, szkoleń technicznych i wystąpień publicznych.",
+        "I focus on practical skills, actionable feedback, and conscious work with voice, body language and speech structure. I explain technical concepts to non-technical audiences, deliver training and communicate technical decisions clearly. I am open to collaboration in software development, technical training and public speaking."
+      ]
+    ],
+    "strengths": [
+      [
+        "Programowanie w Pythonie",
+        "Python development"
+      ],
+      [
+        "Wystąpienia publiczne",
+        "Public speaking"
+      ],
+      [
+        "Mentoring i szkolenia",
+        "Mentoring and training"
+      ],
+      [
+        "Przywództwo",
+        "Leadership"
+      ],
+      [
+        "Zwiększenie produktywności",
+        "Productivity"
+      ],
+      [
+        "Kontrola emocji",
+        "Emotional control"
+      ],
+      [
+        "Skupienie",
+        "Focus"
+      ]
+    ],
+    "groups": [
+      {
+        "name": [
+          "Toastmasters International",
+          "Toastmasters International"
+        ],
+        "roles": [
+          {
+            "title": [
+              "Dyrektor obszaru",
+              "Area Director"
+            ],
+            "start": "2026-07",
+            "end": null,
+            "location": [
+              "Dystrykt 231, Region E4 (Pomorze)",
+              "District 231, Region E4 (Pomerania)"
+            ]
+          },
+          {
+            "title": [
+              "Mówca publiczny",
+              "Public Speaker"
+            ],
+            "start": "2021-12",
+            "end": null
+          }
+        ]
+      },
+      {
+        "name": [
+          "Toastmasters Sopot Leaders",
+          "Toastmasters Sopot Leaders"
+        ],
+        "roles": [
+          {
+            "title": [
+              "Mentor sztuki przemawiania",
+              "Public Speaking Mentor"
+            ],
+            "start": "2024-11",
+            "end": null,
+            "location": [
+              "Gdańsk, Polska",
+              "Gdańsk, Poland"
+            ]
+          },
+          {
+            "title": [
+              "Toastmaster",
+              "Toastmaster"
+            ],
+            "start": "2024-06",
+            "end": null,
+            "location": [
+              "Gdańsk, Polska",
+              "Gdańsk, Poland"
+            ]
+          },
+          {
+            "title": [
+              "Wiceprezes ds. edukacji",
+              "Vice President Education"
+            ],
+            "start": "2025-01",
+            "end": "2025-06",
+            "location": [
+              "Gdańsk, Polska",
+              "Gdańsk, Poland"
+            ],
+            "details": [
+              [
+                "Zarządzanie kalendarzem klubu, monitorowanie postępów w Pathways, aktualizowanie informacji i przestrzeganie standardów organizacji.",
+                "Managed the club calendar, tracked Pathways progress, kept information up to date and ensured compliance with organizational standards."
+              ],
+              [
+                "Organizacja mentoringu, motywowanie członków, wspieranie ich celów i ocena postępów.",
+                "Organized mentoring, motivated members, supported their goals and assessed their progress."
+              ],
+              [
+                "Planowanie strategiczne, rozwiązywanie problemów, współpraca z liderami i odpowiedzialność za działania zespołu.",
+                "Strategic planning, problem solving, collaboration with leaders and responsibility for team activities."
+              ],
+              [
+                "Konstruktywna ocena przemówień, analiza wyników i wprowadzanie usprawnień.",
+                "Provided constructive speech evaluations, reviewed results and introduced improvements."
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "name": [
+          "Tricity Toastmasters",
+          "Tricity Toastmasters"
+        ],
+        "roles": [
+          {
+            "title": [
+              "Toastmaster",
+              "Toastmaster"
+            ],
+            "start": "2024-06",
+            "end": null,
+            "location": [
+              "Gdańsk, Polska",
+              "Gdańsk, Poland"
+            ]
+          },
+          {
+            "title": [
+              "Coach klubu",
+              "Club Coach"
+            ],
+            "start": "2025-07",
+            "end": "2026-07"
+          }
+        ]
+      },
+      {
+        "name": [
+          "Toastmasters Gdańsk",
+          "Toastmasters Gdańsk"
+        ],
+        "roles": [
+          {
+            "title": [
+              "Sekretarz",
+              "Secretary"
+            ],
+            "start": "2025-07",
+            "end": "2025-12",
+            "location": [
+              "Gdańsk, Polska",
+              "Gdańsk, Poland"
+            ]
+          },
+          {
+            "title": [
+              "Opiekun programu mentoringowego",
+              "Mentoring Program Coordinator"
+            ],
+            "start": "2025-07",
+            "end": "2025-12",
+            "location": [
+              "Gdańsk, Polska",
+              "Gdańsk, Poland"
+            ]
+          },
+          {
+            "title": [
+              "Toastmaster",
+              "Toastmaster"
+            ],
+            "start": "2021-12",
+            "end": "2025-12",
+            "location": [
+              "Gdańsk, Polska",
+              "Gdańsk, Poland"
+            ]
+          },
+          {
+            "title": [
+              "Wiceprezes ds. PR",
+              "Vice President Public Relations"
+            ],
+            "start": "2023-01",
+            "end": "2023-12",
+            "location": [
+              "Gdańsk, Polska",
+              "Gdańsk, Poland"
+            ],
+            "details": [
+              [
+                "Zarządzanie Facebookiem klubu: tworzenie postów i wydarzeń oraz komunikacja z członkami i sympatykami.",
+                "Managed the club's Facebook presence: created posts and events, and communicated with members and supporters."
+              ],
+              [
+                "Zarządzanie YouTube: montaż i edycja filmów, moderowanie komentarzy oraz projektowanie miniaturek.",
+                "Managed YouTube: edited videos, moderated comments and designed thumbnails."
+              ],
+              [
+                "Tworzenie newsletterów, zarządzanie bazą mailingową i współpraca z zarządem klubu.",
+                "Produced newsletters, maintained the mailing list and collaborated with the club's board."
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "name": [
+          "Odyssey Project: mentoring and networking",
+          "Odyssey Project: mentoring and networking"
+        ],
+        "roles": [
+          {
+            "title": [
+              "Uczestnik",
+              "Participant"
+            ],
+            "start": "2024-08",
+            "end": "2024-12"
+          }
+        ]
+      },
+      {
+        "name": [
+          "Polsko-Japońska Akademia Technik Komputerowych w Gdańsku",
+          "Polish-Japanese Academy of Information Technology in Gdańsk"
+        ],
+        "roles": [
+          {
+            "title": [
+              "Przewodniczący Samorządu Studenckiego",
+              "Student Council Chair"
+            ],
+            "start": "2022-10",
+            "end": "2024-06",
+            "location": [
+              "Gdańsk, Polska",
+              "Gdańsk, Poland"
+            ],
+            "details": [
+              [
+                "Zarządzanie samorządem i reprezentowanie interesów studentów przed władzami uczelni.",
+                "Managed the student council and represented students' interests to university authorities."
+              ],
+              [
+                "Koordynowanie wspólnych projektów z samorządem i administracją uczelni w celu poprawy jakości życia studenckiego.",
+                "Coordinated joint projects with the council and university administration to improve student life."
+              ],
+              [
+                "Tworzenie inicjatyw wspierających rozwój osobisty i akademicki, integrację studentów oraz poprawę warunków studiowania.",
+                "Developed initiatives supporting personal and academic growth, student integration and better study conditions."
+              ],
+              [
+                "Organizacja wydarzeń, warsztatów i spotkań oraz wdrażanie usprawnień w działalności samorządu.",
+                "Organized events, workshops and meetings, and introduced improvements to council operations."
+              ],
+              [
+                "Mediacja między studentami a administracją i wsparcie w rozwiązywaniu problemów związanych z życiem studenckim.",
+                "Mediated between students and the administration and helped resolve student-life issues."
+              ]
+            ]
+          },
+          {
+            "title": [
+              "Wiceprzewodniczący Samorządu Studenckiego",
+              "Student Council Vice Chair"
+            ],
+            "start": "2022-02",
+            "end": "2022-09",
+            "location": [
+              "Gdańsk, Polska",
+              "Gdańsk, Poland"
+            ]
+          },
+          {
+            "title": [
+              "Członek samorządu studenckiego",
+              "Student Council Member"
+            ],
+            "start": "2021-10",
+            "end": "2024-07",
+            "location": [
+              "Gdańsk, Polska",
+              "Gdańsk, Poland"
+            ]
+          }
+        ]
+      },
+      {
+        "name": [
+          "EXON Computer Systems",
+          "EXON Computer Systems"
+        ],
+        "roles": [
+          {
+            "title": [
+              "Stażysta ds. cyberbezpieczeństwa i technologii informatycznych",
+              "Cybersecurity and Information Technology Intern"
+            ],
+            "start": "2023-07",
+            "end": "2023-07",
+            "location": [
+              "Toruń, Polska",
+              "Toruń, Poland"
+            ]
+          }
+        ]
+      },
+      {
+        "name": [
+          "P.P.U. ROBEX Sp. z o.o.",
+          "P.P.U. ROBEX Sp. z o.o."
+        ],
+        "roles": [
+          {
+            "title": [
+              "Informatyk",
+              "IT Specialist"
+            ],
+            "start": "2019-05",
+            "end": "2019-06",
+            "location": [
+              "Lębork, Polska",
+              "Lębork, Poland"
+            ]
+          }
+        ]
+      },
+      {
+        "name": [
+          "Starostwo Powiatowe",
+          "County Office"
+        ],
+        "roles": [
+          {
+            "title": [
+              "Informatyk",
+              "IT Specialist"
+            ],
+            "start": "2018-05",
+            "end": "2018-06",
+            "location": [
+              "Lębork, Polska",
+              "Lębork, Poland"
+            ]
+          }
+        ]
+      }
+    ],
+    "education": [
+      {
+        "name": [
+          "Polsko-Japońska Akademia Technik Komputerowych w Gdańsku",
+          "Polish-Japanese Academy of Information Technology in Gdańsk"
+        ],
+        "subject": [
+          "Student, informatyka, cyberbezpieczeństwo",
+          "Student, Computer Science, Cybersecurity"
+        ],
+        "start": "2021-09"
+      },
+      {
+        "name": [
+          "Zero To Mastery Academy",
+          "Zero To Mastery Academy"
+        ],
+        "subject": [
+          "Kursant, technologie informatyczne",
+          "Course participant, Information Technology"
+        ],
+        "start": "2025-11",
+        "end": "2026-02"
+      },
+      {
+        "name": [
+          "Toastmasters International, Nashville",
+          "Toastmasters International, Nashville"
+        ],
+        "subject": [
+          "Kursant, coach, mentor, PR, wiceprezes ds. edukacji, sekretarz, zarządzanie wizerunkiem",
+          "Course participant, coach, mentor, PR, Vice President Education, Secretary, public relations"
+        ],
+        "start": "2021-12"
+      },
+      {
+        "name": [
+          "Zespół Szkół Mechaniczno-Informatycznych w Lęborku",
+          "Mechanical and IT School Complex in Lębork"
+        ],
+        "subject": [
+          "Technik informatyk, informatyka",
+          "IT Technician, Information Technology"
+        ],
+        "start": "2017",
+        "end": "2021"
+      }
+    ],
+    "certifications": [
+      [
+        "Kryminalistyka cyfrowa",
+        "Digital Forensics"
+      ],
+      [
+        "Zaawansowane ataki na aplikacje WWW",
+        "Advanced Web Application Attacks"
+      ],
+      [
+        "Toastmasters Dynamic Leadership",
+        "Toastmasters Dynamic Leadership"
+      ],
+      [
+        "Technik informatyk",
+        "IT Technician"
+      ],
+      [
+        "Ukończenie Spring Boot Development Bootcamp",
+        "Spring Boot Development Bootcamp completion"
+      ]
+    ],
+    "awards": [
+      {
+        "level": [
+          "Półfinalista",
+          "Semifinalist"
+        ],
+        "title": [
+          "Mistrzostwa Polski w mowach improwizowanych",
+          "Polish Impromptu Speech Championship"
+        ]
+      },
+      {
+        "level": [
+          "Ćwierćfinalista",
+          "Quarterfinalist"
+        ],
+        "title": [
+          "Mistrzostwa Polski w mowach improwizowanych po angielsku",
+          "Polish Impromptu Speech Championship in English"
+        ]
+      },
+      {
+        "level": [
+          "Ćwierćfinalista",
+          "Quarterfinalist"
+        ],
+        "title": [
+          "Mistrzostwa Polski w mowach humorystycznych",
+          "Polish Humorous Speech Championship"
+        ]
+      },
+      {
+        "level": [
+          "Ćwierćfinalista",
+          "Quarterfinalist"
+        ],
+        "title": [
+          "Mistrzostwa Polski w mowach humorystycznych po angielsku",
+          "Polish Humorous Speech Championship in English"
+        ]
+      },
+      {
+        "level": [
+          "Weteran 2023",
+          "Veteran 2023"
+        ],
+        "title": [
+          "Runmageddon",
+          "Runmageddon"
+        ]
+      }
+    ],
+    "languages": [
+      {
+        "name": [
+          "Polski",
+          "Polish"
+        ],
+        "level": [
+          "Ojczysty lub dwujęzyczny",
+          "Native or bilingual proficiency"
+        ]
+      },
+      {
+        "name": [
+          "Angielski",
+          "English"
+        ],
+        "level": [
+          "Biegłość zawodowa",
+          "Professional working proficiency"
+        ]
+      }
+    ]
   },
   currentWork: [
     {"title":"IKE Travel Tracker","description":"Aplikacja do oznaczania odwiedzonych i planowanych miejsc na mapie świata, prowadzenia dziennika podróży oraz zdobywania osiągnięć i realizowania wyzwań tematycznych.","descriptionEn":"An application for marking visited and planned places on a world map, keeping a travel journal, unlocking achievements and completing themed challenges.","url":"https://github.com/IgorPieper/IKE-Travel-Tracker"}
