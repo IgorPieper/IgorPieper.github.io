@@ -154,6 +154,22 @@ body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
 .news-track .project p{font-size:14px;margin-top:8px}
 .news-date{font-size:12px;color:var(--accent);margin-bottom:8px}
 @media(max-width:600px){.news-panel{padding:16px}.news-track .project{padding:14px}}
+.news-archive{display:block;grid-column:1/-1;min-height:0;min-width:0;padding:0}
+.archive-summary{display:flex;align-items:center;gap:12px;padding:18px 24px;cursor:pointer;list-style:none;border-radius:12px}
+.archive-summary::-webkit-details-marker{display:none}
+.archive-summary::marker{content:''}
+.archive-summary:hover{background:#262a3b}
+.archive-summary:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+.archive-summary h2{margin:0;font-size:21px;line-height:1.35;flex:1}
+.archive-count{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.archive-chevron{width:18px;height:18px;flex:none;color:var(--accent)}
+.news-archive[open] .archive-chevron{transform:rotate(180deg)}
+.archive-list{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding:0 24px 24px}
+.archive-list .project{min-height:0;box-shadow:none;padding:18px}
+.archive-list .project[href]:hover{transform:none}
+.archive-list .project strong{font-size:18px}
+.archive-list .project p{font-size:14px;margin-top:8px}
+@media(max-width:600px){.archive-summary{padding:16px}.archive-summary h2{font-size:18px}.archive-list{padding:0 16px 16px}.archive-list .project{padding:14px}}
 .contact-action[aria-pressed=true]{background:var(--active);border-color:var(--active-line);color:#e8d8ff}
 .support-list{grid-column:1/-1;width:100%;margin:0;display:grid;gap:12px;min-width:0;align-content:start}
 .support-card{background:var(--tile);border:1px solid var(--line-soft);border-radius:12px;padding:18px 22px;min-width:0}
@@ -396,7 +412,7 @@ function setHeader(id){
   }
   if(id===HOME){
     panelTitle.textContent=text('Strona główna','Home');
-    panelDescription.textContent=text('Moje aktualne projekty.','My current projects.');
+    panelDescription.textContent=text('Najnowsze wiadomości o moich projektach.','Latest news about my projects.');
     return;
   }
   const category=SITE.categories.find(c=>c.id===id) || SITE.categories[0];
@@ -488,14 +504,38 @@ function renderBookCards({books,partial}){
     content.append(p);
   }
 }
-function latestNews(entries){
-  return [...(entries||[])].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))).slice(0,10);
+function splitNews(entries){
+  const sorted=[...(entries||[])].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
+  return {latest:sorted.slice(0,10),archive:sorted.slice(10)};
 }
-function renderNews(){
+function newsCard(item){
+  const card=makeCard(item);
+  if(item.date){
+    const date=document.createElement('time');date.className='news-date';date.dateTime=item.date;
+    const parsed=new Date(item.date+'T00:00:00Z');
+    date.textContent=Number.isNaN(parsed.getTime())?item.date:new Intl.DateTimeFormat(language==='pl'?'pl-PL':'en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(parsed);
+    card.prepend(date);
+  }
+  return card;
+}
+function renderNewsArchive(items){
+  if(!items.length)return null;
+  const section=document.createElement('details');section.className='project news-archive';
+  const summary=document.createElement('summary');summary.className='archive-summary';
+  const heading=document.createElement('h2');heading.textContent=text('Wiadomości archiwalne','Archived news');
+  const count=document.createElement('span');count.className='archive-count';count.textContent=String(items.length);
+  const arrow=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  arrow.setAttribute('class','archive-chevron');arrow.setAttribute('viewBox','0 0 24 24');arrow.setAttribute('fill','none');arrow.setAttribute('stroke','currentColor');arrow.setAttribute('stroke-width','2');arrow.setAttribute('stroke-linecap','round');arrow.setAttribute('stroke-linejoin','round');arrow.setAttribute('aria-hidden','true');
+  const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d','m6 9 6 6 6-6');arrow.append(path);
+  summary.append(heading,count,arrow);section.append(summary);
+  const list=document.createElement('div');list.className='archive-list';
+  for(const item of items)list.append(newsCard(item));
+  section.append(list);return section;
+}
+function renderNews(items){
   const section=document.createElement('section');section.className='project news-panel';
   const header=document.createElement('div');header.className='news-head';
   const heading=document.createElement('h2');heading.textContent=text('Newsy','News');header.append(heading);section.append(header);
-  const items=latestNews(SITE.news);
   if(!items.length){
     const p=document.createElement('p');p.className='status';p.textContent=text('Brak aktualności.','No news yet.');section.append(p);return section;
   }
@@ -506,16 +546,7 @@ function renderNews(){
   nav.append(prev,count,next);header.append(nav);
   const track=document.createElement('div');track.className='news-track';track.tabIndex=0;
   track.setAttribute('role','region');track.setAttribute('aria-label',text('Przewijane aktualności','Scrollable news'));
-  for(const item of items){
-    const card=makeCard(item);
-    if(item.date){
-      const date=document.createElement('time');date.className='news-date';date.dateTime=item.date;
-      const parsed=new Date(item.date+'T00:00:00Z');
-      date.textContent=Number.isNaN(parsed.getTime())?item.date:new Intl.DateTimeFormat(language==='pl'?'pl-PL':'en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(parsed);
-      card.prepend(date);
-    }
-    track.append(card);
-  }
+  for(const item of items)track.append(newsCard(item));
   section.append(track);
   let index=0;
   const update=()=>{count.textContent=(index+1)+' / '+items.length;prev.disabled=index===0;next.disabled=index===items.length-1;};
@@ -608,16 +639,10 @@ function renderSupport(){
   content.replaceChildren(list);
 }
 function renderHome(){
-  const card=document.createElement('section');card.className='project current-work';
-  const heading=document.createElement('h2');heading.textContent=text('Pracuję teraz nad','Currently working on');card.append(heading);
-  const items=SITE.currentWork||[];
-  if(items.length || SITE.placeholders?.home){
-    const grid=document.createElement('div');grid.className='work-items';
-    for(const item of items)grid.append(makeCard(item));
-    appendPlaceholder('home',grid);
-    card.append(grid);
-  }
-  content.replaceChildren(card,renderNews());
+  const {latest,archive}=splitNews(SITE.news);
+  content.replaceChildren(renderNews(latest));
+  const archivePanel=renderNewsArchive(archive);
+  if(archivePanel)content.append(archivePanel);
 }
 async function show(id){
   if(id===SUPPORT && location.hash!=='#support')history.pushState(null,'','#support');
