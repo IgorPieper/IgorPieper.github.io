@@ -45,42 +45,50 @@ const SITE = {
     ],
     "intro": [
       [
-        "Pomagam ludziom rozumieć, wyjaśniać i z pewnością siebie komunikować złożone idee, zarówno na scenie, jak i w środowisku technicznym. Łączę doświadczenie w wystąpieniach publicznych, mentoringu i szkoleniach z programowaniem, specjalizując się w Pythonie.",
-        "I help people understand, explain, and confidently communicate complex ideas both on stage and in technical environments. I combine my experience in public speaking, mentoring and training with software development, specializing in Python."
+        "Tworzę oprogramowanie, gry i treści, które łączą moje zainteresowania technologią, genealogią, podróżami i rozwojem osobistym. Specjalizuję się w Pythonie, ale pracuję również z innymi technologiami. Stworzyłem IKE Travel Tracker oraz wyszukiwarkę dawnych nazw miejscowości obejmującą ponad 30 tys. lokalizacji. Wydałem grę The_Gra, a współtworzona przeze mnie modyfikacja Minecrafta World of Myths przekroczyła 3 tys. pobrań.",
+        "I create software, games and content that bring together my interests in technology, genealogy, travel and personal development. I specialize in Python and also work with other technologies. I created IKE Travel Tracker and Historical Place Names, a search tool covering over 30,000 localities. I released The_Gra, and World of Myths, a Minecraft mod I co-developed, has surpassed 3,000 downloads."
       ],
       [
-        "Stawiam na praktyczne umiejętności, konstruktywną informację zwrotną oraz świadomą pracę z głosem, mową ciała i strukturą wystąpienia. Tłumaczę zagadnienia techniczne odbiorcom nietechnicznym, prowadzę szkolenia i jasno komunikuję decyzje techniczne. Jestem otwarty na współpracę w zakresie programowania, szkoleń technicznych i wystąpień publicznych.",
-        "I focus on practical skills, actionable feedback, and conscious work with voice, body language and speech structure. I explain technical concepts to non-technical audiences, deliver training and communicate technical decisions clearly. I am open to collaboration in software development, technical training and public speaking."
+        "Od 2021 roku rozwijam się jako mówca publiczny w Toastmasters. Obecnie pełnię funkcję dyrektora obszaru i zajmuję się mentoringiem. Byłem również przewodniczącym samorządu studenckiego oraz półfinalistą Mistrzostw Polski w mowach improwizowanych. Łączę kompetencje techniczne z doświadczeniem w komunikacji i przywództwie.",
+        "Since 2021, I have been developing my public speaking skills through Toastmasters. I currently serve as an Area Director and mentor. I have also served as Student Council Chair and reached the semifinals of the Polish Impromptu Speech Championship. I combine technical skills with experience in communication and leadership."
+      ],
+      [
+        "Publikuję opracowania przeczytanych książek, skupiając się na wiedzy, którą można wykorzystać w praktyce. Wydałem także dwujęzyczny zbiór eksperymentalnej poezji Poetry to Overanalyze: Pandemic-Era Cascade of Colors. Na tej stronie gromadzę swoje projekty, publikacje oraz doświadczenie.",
+        "I publish takeaways from books I read, focusing on knowledge that can be put into practice. I have also published a bilingual collection of experimental poetry, Poetry to Overanalyze: Pandemic-Era Cascade of Colors. This website brings together my projects, publications and experience."
       ]
     ],
     "strengths": [
       [
-        "Programowanie w Pythonie",
-        "Python development"
+        "Python",
+        "Python"
+      ],
+      [
+        "C++",
+        "C++"
+      ],
+      [
+        "Tworzenie oprogramowania",
+        "Software development"
       ],
       [
         "Wystąpienia publiczne",
         "Public speaking"
       ],
       [
-        "Mentoring i szkolenia",
-        "Mentoring and training"
+        "Mentoring",
+        "Mentoring"
       ],
       [
         "Przywództwo",
         "Leadership"
       ],
       [
-        "Zwiększenie produktywności",
-        "Productivity"
+        "Genealogia",
+        "Genealogy"
       ],
       [
-        "Kontrola emocji",
-        "Emotional control"
-      ],
-      [
-        "Skupienie",
-        "Focus"
+        "Pisanie",
+        "Writing"
       ]
     ],
     "groups": [
@@ -422,10 +430,11 @@ const SITE = {
           "Polish-Japanese Academy of Information Technology in Gdańsk"
         ],
         "subject": [
-          "Student, informatyka, cyberbezpieczeństwo",
-          "Student, Computer Science, Cybersecurity"
+          "Informatyka, cyberbezpieczeństwo",
+          "Computer Science, Cybersecurity"
         ],
-        "start": "2021-09"
+        "start": "2021-09",
+        "end": "2024"
       },
       {
         "name": [
@@ -453,7 +462,7 @@ const SITE = {
       {
         "name": [
           "Zespół Szkół Mechaniczno-Informatycznych w Lęborku",
-          "Mechanical and IT School Complex in Lębork"
+          "Zespół Szkół Mechaniczno-Informatycznych w Lęborku"
         ],
         "subject": [
           "Technik informatyk, informatyka",
@@ -544,8 +553,8 @@ const SITE = {
           "Polish"
         ],
         "level": [
-          "Ojczysty lub dwujęzyczny",
-          "Native or bilingual proficiency"
+          "Ojczysty",
+          "Native"
         ]
       },
       {
