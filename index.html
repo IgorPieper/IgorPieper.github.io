@@ -95,12 +95,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .project-type{font-size:12px;color:var(--accent);margin-top:5px}
 .project-state{margin-top:auto;padding-top:16px}
 .project-state-label{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600}
-.project-state-label.completed{color:#f18a8a}
-.project-state-label.wip{color:#85d5a5}
+.project-state-label.unavailable{color:#f18a8a}
+.project-state-label.published{color:#85d5a5}
 .project-state-label.pending{color:#e8c477}
 .project-state-label.pending::before{content:'';width:7px;height:7px;border-radius:50%;background:#e8c477}
-.project-state-label.wip::before{content:'';width:7px;height:7px;border-radius:50%;background:#85d5a5}
-.project-state-label.completed::before{content:'';width:7px;height:7px;border-radius:50%;background:#f18a8a}
+.project-state-label.published::before{content:'';width:7px;height:7px;border-radius:50%;background:#85d5a5}
+.project-state-label.unavailable::before{content:'';width:7px;height:7px;border-radius:50%;background:#f18a8a}
 .project .format{font-size:12px;color:var(--accent);margin-top:auto;padding-top:14px;letter-spacing:.03em}
 .viewer-footer{display:flex;align-items:center;justify-content:flex-end;gap:12px;padding:8px 12px;border-top:1px solid var(--line);background:var(--panel);min-height:48px}
 .language{display:flex;gap:4px;align-items:center}
@@ -258,7 +258,7 @@ body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
   </section>
 </div>
 
-<script src="content.js?v=1d5c4ac7593f"></script>
+<script src="content.js?v=06c2a2813ab4"></script>
 <script src="books-data.js"></script>
 <script>
 'use strict';
@@ -405,7 +405,8 @@ function makeCard(p){
   const description=language==='en'?(p.descriptionEn||p.description):p.description;
   if(description){ const desc=document.createElement('p'); desc.textContent=description; card.append(desc); }
   if(p.format){ const format=document.createElement('span'); format.className='format'; format.textContent=p.format.toUpperCase(); card.append(format); }
-  if(p.status){ const footer=document.createElement('div'); footer.className='project-state'; const state=document.createElement('span'); state.className='project-state-label'+(p.statusKind==='completed'?' completed':p.statusKind==='wip'?' wip':p.statusKind==='pending'?' pending':''); state.textContent=language==='en'?(p.statusEn||p.status):p.status; footer.append(state); card.append(footer); }
+  const projectStatus=Object.hasOwn(SITE.projectStatuses||{},p.statusKind)?SITE.projectStatuses[p.statusKind]:null;
+  if(projectStatus){ const footer=document.createElement('div'); footer.className='project-state'; const state=document.createElement('span'); state.className='project-state-label '+p.statusKind; state.textContent=projectStatus[language==='en'?'en':'pl']; footer.append(state); card.append(footer); }
   return card;
 }
 
@@ -658,8 +659,8 @@ function renderHome(){
   if(archivePanel)content.append(archivePanel);
 }
 function sortProjects(items){
-  const rank={wip:0,pending:1,completed:2};
-  return [...items].sort((a,b)=>(rank[a.statusKind]??3)-(rank[b.statusKind]??3));
+  const rank=kind=>Object.hasOwn(SITE.projectStatuses||{},kind)?SITE.projectStatuses[kind].rank:3;
+  return [...items].sort((a,b)=>rank(a.statusKind)-rank(b.statusKind));
 }
 async function show(id){
   if(id===SUPPORT && location.hash!=='#support')history.pushState(null,'','#support');
