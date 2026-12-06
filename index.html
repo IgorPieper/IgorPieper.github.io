@@ -218,7 +218,9 @@ body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
 .experience-summary::-webkit-details-marker{display:none}
 .experience-summary:hover{background:var(--panel-soft)}
 .experience-summary:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
-.experience-summary h2{flex:1;min-width:0;font-size:17px;font-weight:650;line-height:1.45}
+.experience-summary-label{flex:1;min-width:0;display:grid;gap:3px}
+.experience-summary-date{font-size:12px;line-height:1.4;color:var(--muted)}
+.experience-summary h2{min-width:0;font-size:17px;font-weight:650;line-height:1.45}
 .experience-count{font-size:12px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
 .experience-chevron{width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin:0 3px 4px 5px;flex-shrink:0;transition:transform .15s}
 details[open]>.experience-summary .experience-chevron{transform:rotate(225deg);margin-bottom:-4px}
@@ -307,7 +309,7 @@ details[open]>.experience-summary .experience-chevron{transform:rotate(225deg);m
   </section>
 </div>
 
-<script src="content.js?v=3ebf85bc0c0d"></script>
+<script src="content.js?v=490397a5c006"></script>
 <script src="books-data.js"></script>
 <script>
 'use strict';
@@ -735,9 +737,11 @@ function renderExperience(){
   };
   const period=(start,end,current=false)=>start===end?date(start):[date(start),end?date(end):current?text('obecnie','present'):''].filter(Boolean).join(' - ');
   const page=node('div','experience-page');
-  const summary=(heading,count,tag='h2')=>{
+  const summary=(heading,count,tag='h2',dates='')=>{
     const bar=node('summary','experience-summary');
-    bar.append(node(tag,'',heading));
+    const label=node('div','experience-summary-label');label.append(node(tag,'',heading));
+    if(dates)label.append(node('span','experience-summary-date',dates));
+    bar.append(label);
     if(count!==undefined)bar.append(node('span','experience-count',String(count)));
     const chevron=node('span','experience-chevron');chevron.setAttribute('aria-hidden','true');bar.append(chevron);return bar;
   };
@@ -755,7 +759,10 @@ function renderExperience(){
   const career=section('Doświadczenie','Experience',profile.groups.flatMap(g=>g.roles).length);
   for(const group of profile.groups){
     const tile=node('details','experience-organization');
-    tile.append(summary(loc(group.name),group.roles.length,'h3'));
+    const first=group.roles.map(r=>r.start).sort()[0];
+    const current=group.roles.some(r=>r.end===null);
+    const last=current?null:group.roles.map(r=>r.end).filter(Boolean).sort().at(-1);
+    tile.append(summary(loc(group.name),group.roles.length,'h3',period(first,last,current)));
     const roles=node('div','experience-roles');
     for(const role of group.roles){
       const entry=node('div','experience-role'+(role.end===null?' is-current':''));
@@ -775,7 +782,7 @@ function renderExperience(){
   const edu=section('Wykształcenie','Education',profile.education.length);
   for(const item of profile.education){
     const row=node('article','experience-education-row');
-    row.append(node('h3','',loc(item.name)),node('div','experience-subject',loc(item.subject)),node('span','experience-date',period(item.start,item.end)));
+    row.append(node('h3','',loc(item.name)),node('span','experience-date',period(item.start,item.end)),node('div','experience-subject',loc(item.subject)));
     edu.append(row);
   }
   const credentials=section('Dyplomy i certyfikaty','Diplomas and certificates',profile.certifications.length);
