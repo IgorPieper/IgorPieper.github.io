@@ -100,7 +100,7 @@ const SITE = {
       "The Empath's Survival Guide"
     ],
     "25": [
-      "Speed Wealth. Jak zarobić milion w swojej własnej firmie w trzy lata lub mniej",
+      "Szybkie bogactwo. Jak zarobić milion w swojej własnej firmie w trzy lata lub mniej",
       "SpeedWealth: How to Make a Million in Your Own Business in 3 Years or Less"
     ],
     "26": [
@@ -138,7 +138,15 @@ const SITE = {
     "34": [
       "Impuls. Jak podejmować właściwe decyzje dotyczące zdrowia, dobrobytu i szczęścia",
       "Nudge: Improving Decisions About Health, Wealth, and Happiness"
+    ],
+    "35": [
+      "Twoje pierwsze 100 milionów",
+      "Your First 100 Million"
     ]
+  },
+  // Własne polskie tłumaczenia tytułów, które w źródle zachowują angielską nazwę główną.
+  bookTitleOverrides: {
+    25: 'Szybkie bogactwo. Jak zarobić milion w swojej własnej firmie w trzy lata lub mniej'
   },
   contactEmail: 'mailbiznesowypike@gmail.com',
   // Dane do dobrowolnych przelewów. Puste pola nie są aktywne.
