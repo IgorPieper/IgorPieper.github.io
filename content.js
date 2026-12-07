@@ -623,15 +623,15 @@ const SITE = {
       },
       {
         "name": [
-          "Zespół Szkół Mechaniczno-Informatycznych w Lęborku",
-          "Zespół Szkół Mechaniczno-Informatycznych w Lęborku"
+          "Zero To Mastery Academy",
+          "Zero To Mastery Academy"
         ],
         "subject": [
-          "Technik informatyk, informatyka",
-          "IT Technician, Information Technology"
+          "Kursant, technologie informatyczne",
+          "Course participant, Information Technology"
         ],
-        "start": "2017",
-        "end": "2021"
+        "start": "2025-11",
+        "end": "2026-02"
       },
       {
         "name": [
@@ -647,15 +647,15 @@ const SITE = {
       },
       {
         "name": [
-          "Zero To Mastery Academy",
-          "Zero To Mastery Academy"
+          "Zespół Szkół Mechaniczno-Informatycznych w Lęborku",
+          "Zespół Szkół Mechaniczno-Informatycznych w Lęborku"
         ],
         "subject": [
-          "Kursant, technologie informatyczne",
-          "Course participant, Information Technology"
+          "Technik informatyk, informatyka",
+          "IT Technician, Information Technology"
         ],
-        "start": "2025-11",
-        "end": "2026-02"
+        "start": "2017",
+        "end": "2021"
       }
     ],
     "certifications": [
