@@ -93,6 +93,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 }
 .project img.project-logo{width:64px;height:64px;aspect-ratio:1;object-fit:contain;align-self:flex-start;margin:0 0 12px;border-radius:8px}
 .project-type{font-size:12px;color:var(--accent);margin-top:5px}
+.book-original-title{display:block;color:var(--muted);font-size:14px;line-height:1.45;margin-top:6px;overflow-wrap:anywhere;padding-right:24px}
 .project-state{margin-top:auto;padding-top:16px}
 .project-state-label{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600}
 .project-state-label.unavailable{color:#f18a8a}
@@ -309,7 +310,7 @@ details[open]>.experience-summary .experience-chevron{transform:rotate(225deg);m
   </section>
 </div>
 
-<script src="content.js?v=af9348f6eb25"></script>
+<script src="content.js?v=75e6146c39ed"></script>
 <script src="books-data.js"></script>
 <script>
 'use strict';
@@ -332,7 +333,7 @@ function normalizeBookSearch(value){
 function filterBooks(books,query){
   const words=normalizeBookSearch(query).trim().split(/\s+/).filter(Boolean);
   return books.filter(book=>{
-    const haystack=normalizeBookSearch([book.title,book.titleEn,book.description,book.descriptionEn].filter(Boolean).join(' '));
+    const haystack=normalizeBookSearch([book.title,book.titleEn,book.originalTitle,book.description,book.descriptionEn].filter(Boolean).join(' '));
     return words.every(word=>haystack.includes(word));
   });
 }
@@ -452,6 +453,7 @@ function makeCard(p){
   const title=document.createElement('strong');
   title.textContent=language==='en'?(p.titleEn||p.title):p.title;
   card.append(title);
+  if(p.subtitle){const subtitle=document.createElement('span');subtitle.className='book-original-title';subtitle.textContent=p.subtitle;card.append(subtitle);}
   if(p.type){ const kind=document.createElement('span'); kind.className='project-type'; kind.textContent=language==='en'?(p.typeEn||p.type):p.type; card.append(kind); }
   const description=language==='en'?(p.descriptionEn||p.description):p.description;
   if(description){ const desc=document.createElement('p'); desc.textContent=description; card.append(desc); }
@@ -525,9 +527,15 @@ function parseBook(item, lang){
   const parts=match[2].split(/_By_/i);
   const clean=value=>value.replace(/_+/g,' ').trim();
   const author=parts.length>1 ? clean(parts.pop()) : '';
-  const title=clean(parts.join('_By_'));
+  const filenameTitle=clean(parts.join('_By_'));
+  const order=Number(match[1]);
+  const fallback=SITE.bookTitleFallback?.[order];
+  const original=item.title_original||fallback?.[1]||filenameTitle;
+  const title=lang==='pl'?(item.title_pl||fallback?.[0]||original):filenameTitle;
+  const subtitle=lang==='pl'&&title.toLocaleLowerCase('pl')!==original.toLocaleLowerCase('pl')?original:'';
+  const displayAuthor=lang==='pl'?(item.author||author):author;
   const folder=lang.toUpperCase();
-  return {order:Number(match[1]), title, description:author, descriptionEn:author,
+  return {order, title, originalTitle:original, subtitle, description:displayAuthor, descriptionEn:displayAuthor,
     url:item.html_url || repoURL+'/blob/main/'+folder+'/'+encodeURIComponent(item.name)};
 }
 async function fetchBooks(lang){
