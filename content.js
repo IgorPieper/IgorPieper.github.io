@@ -635,8 +635,8 @@ const SITE = {
       },
       {
         "name": [
-          "Toastmasters International, Nashville",
-          "Toastmasters International, Nashville"
+          "Toastmasters International",
+          "Toastmasters International"
         ],
         "subject": [
           "Kursant, coach, mentor, PR, wiceprezes ds. edukacji, sekretarz, zarządzanie wizerunkiem",
