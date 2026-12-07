@@ -658,26 +658,438 @@ const SITE = {
       }
     ],
     "certifications": [
-      [
-        "Kryminalistyka cyfrowa",
-        "Digital Forensics"
-      ],
-      [
-        "Zaawansowane ataki na aplikacje WWW",
-        "Advanced Web Application Attacks"
-      ],
-      [
-        "Toastmasters Dynamic Leadership",
-        "Toastmasters Dynamic Leadership"
-      ],
-      [
-        "Technik informatyk",
-        "IT Technician"
-      ],
-      [
-        "Ukończenie Spring Boot Development Bootcamp",
-        "Spring Boot Development Bootcamp completion"
-      ]
+      {
+        "title": [
+          "Dyplom potwierdzający kwalifikacje zawodowe: technik informatyk",
+          "Vocational qualification diploma: IT Technician"
+        ],
+        "issuer": [
+          "Okręgowa Komisja Egzaminacyjna w Gdańsku",
+          "Regional Examination Board in Gdańsk"
+        ],
+        "date": "2021-05-28",
+        "group": "qualification"
+      },
+      {
+        "title": [
+          "100 Days of Code: The Complete Python Pro Bootcamp",
+          "100 Days of Code: The Complete Python Pro Bootcamp"
+        ],
+        "issuer": [
+          "Udemy",
+          "Udemy"
+        ],
+        "date": "2025-12-03",
+        "group": "software"
+      },
+      {
+        "title": [
+          "Complete A.I. & Machine Learning, Data Science Bootcamp",
+          "Complete A.I. & Machine Learning, Data Science Bootcamp"
+        ],
+        "issuer": [
+          "Udemy",
+          "Udemy"
+        ],
+        "date": "2025-12-04",
+        "group": "software"
+      },
+      {
+        "title": [
+          "The Complete Spring Boot Development Bootcamp",
+          "The Complete Spring Boot Development Bootcamp"
+        ],
+        "issuer": [
+          "Udemy",
+          "Udemy"
+        ],
+        "date": "2023-01-06",
+        "group": "software"
+      },
+      {
+        "title": [
+          "Complete SQL + Databases Bootcamp: Zero to Mastery",
+          "Complete SQL + Databases Bootcamp: Zero to Mastery"
+        ],
+        "issuer": [
+          "Zero To Mastery Academy",
+          "Zero To Mastery Academy"
+        ],
+        "date": "2026-01-04",
+        "group": "software"
+      },
+      {
+        "title": [
+          "The Vibe Coding Bootcamp: Become an AI-Augmented Developer",
+          "The Vibe Coding Bootcamp: Become an AI-Augmented Developer"
+        ],
+        "issuer": [
+          "Zero To Mastery Academy",
+          "Zero To Mastery Academy"
+        ],
+        "date": "2025-12-16",
+        "group": "software"
+      },
+      {
+        "title": [
+          "AWS Certified Cloud Practitioner: Zero to Mastery (ukończenie kursu)",
+          "AWS Certified Cloud Practitioner: Zero to Mastery (course completion)"
+        ],
+        "issuer": [
+          "Zero To Mastery Academy",
+          "Zero To Mastery Academy"
+        ],
+        "date": "2025-12-23",
+        "group": "software"
+      },
+      {
+        "title": [
+          "Introduction to FastAPI",
+          "Introduction to FastAPI"
+        ],
+        "issuer": [
+          "Zero To Mastery Academy",
+          "Zero To Mastery Academy"
+        ],
+        "date": "2026-01-28",
+        "group": "software"
+      },
+      {
+        "title": [
+          "Build an End-to-End Web App from Scratch in AWS",
+          "Build an End-to-End Web App from Scratch in AWS"
+        ],
+        "issuer": [
+          "Zero To Mastery Academy",
+          "Zero To Mastery Academy"
+        ],
+        "date": "2026-01-28",
+        "group": "software"
+      },
+      {
+        "title": [
+          "Conduct a Choice-Based Conjoint Analysis for Netflix with Python",
+          "Conduct a Choice-Based Conjoint Analysis for Netflix with Python"
+        ],
+        "issuer": [
+          "Zero To Mastery Academy",
+          "Zero To Mastery Academy"
+        ],
+        "date": "2026-01-27",
+        "group": "software"
+      },
+      {
+        "title": [
+          "Master the Coding Interview: System Design + Architecture",
+          "Master the Coding Interview: System Design + Architecture"
+        ],
+        "issuer": [
+          "Zero To Mastery Academy",
+          "Zero To Mastery Academy"
+        ],
+        "date": "2026-01-09",
+        "group": "software"
+      },
+      {
+        "title": [
+          "Future of A.I. & How To Use ChatGPT",
+          "Future of A.I. & How To Use ChatGPT"
+        ],
+        "issuer": [
+          "Zero To Mastery Academy",
+          "Zero To Mastery Academy"
+        ],
+        "date": "2025-12-14",
+        "group": "software"
+      },
+      {
+        "title": [
+          "Stwórz swoją pierwszą grę 2D w Unity",
+          "Create Your First 2D Game in Unity"
+        ],
+        "issuer": [
+          "Videopoint / Udemy",
+          "Videopoint / Udemy"
+        ],
+        "date": "2020-10-07",
+        "group": "software"
+      },
+      {
+        "title": [
+          "CCNAv7: Introduction to Networks (ukończenie kursu)",
+          "CCNAv7: Introduction to Networks (course completion)"
+        ],
+        "issuer": [
+          "Cisco Networking Academy",
+          "Cisco Networking Academy"
+        ],
+        "date": "2023-07-03",
+        "group": "security"
+      },
+      {
+        "title": [
+          "Cyberodporność na start",
+          "Cyber Resilience for Beginners"
+        ],
+        "issuer": [
+          "CyberSkiller",
+          "CyberSkiller"
+        ],
+        "date": "2025-08-10",
+        "group": "security"
+      },
+      {
+        "title": [
+          "Bezpieczeństwo Systemów Informatycznych (BSI Gdańsk, 30 h)",
+          "Information Systems Security (BSI Gdańsk, 30 h)"
+        ],
+        "issuer": [
+          "CyberSkiller",
+          "CyberSkiller"
+        ],
+        "date": "2025-01-17",
+        "group": "security"
+      },
+      {
+        "title": [
+          "Kryminalistyka cyfrowa",
+          "Digital Forensics"
+        ],
+        "issuer": [
+          "CyberSkiller",
+          "CyberSkiller"
+        ],
+        "date": "2024-06-12",
+        "group": "security"
+      },
+      {
+        "title": [
+          "Zaawansowane ataki na aplikacje WWW",
+          "Advanced Web Application Attacks"
+        ],
+        "issuer": [
+          "CyberSkiller",
+          "CyberSkiller"
+        ],
+        "date": "2024-06-12",
+        "group": "security"
+      },
+      {
+        "title": [
+          "Zaawansowane ataki na aplikacje WWW (dodatkowa praktyka)",
+          "Advanced Web Application Attacks (additional practice)"
+        ],
+        "issuer": [
+          "CyberSkiller",
+          "CyberSkiller"
+        ],
+        "date": "2024-06-12",
+        "group": "security"
+      },
+      {
+        "title": [
+          "Podstawy bezpieczeństwa aplikacji WWW",
+          "Web Application Security Fundamentals"
+        ],
+        "issuer": [
+          "CyberSkiller",
+          "CyberSkiller"
+        ],
+        "date": "2024-06-12",
+        "group": "security"
+      },
+      {
+        "title": [
+          "Podstawy bezpieczeństwa aplikacji WWW (dodatkowa praktyka)",
+          "Web Application Security Fundamentals (additional practice)"
+        ],
+        "issuer": [
+          "CyberSkiller",
+          "CyberSkiller"
+        ],
+        "date": "2024-06-12",
+        "group": "security"
+      },
+      {
+        "title": [
+          "Dynamiczne przywództwo: ukończenie ścieżki",
+          "Dynamic Leadership: Path Completion"
+        ],
+        "issuer": [
+          "Toastmasters International",
+          "Toastmasters International"
+        ],
+        "date": "2025-04-16",
+        "group": "leadership"
+      },
+      {
+        "title": [
+          "Strategie motywacyjne: poziom 5",
+          "Motivational Strategies: Level 5"
+        ],
+        "issuer": [
+          "Toastmasters International",
+          "Toastmasters International"
+        ],
+        "date": "2024-10-08",
+        "group": "leadership"
+      },
+      {
+        "title": [
+          "Persuasive Influence: poziom 2",
+          "Persuasive Influence: Level 2"
+        ],
+        "issuer": [
+          "Toastmasters International",
+          "Toastmasters International"
+        ],
+        "date": "2026-03-31",
+        "group": "leadership"
+      },
+      {
+        "title": [
+          "Certyfikat coacha klubu Tricity Toastmasters",
+          "Tricity Toastmasters Club Coach Certificate"
+        ],
+        "issuer": [
+          "Toastmasters International",
+          "Toastmasters International"
+        ],
+        "date": "2026-06-30",
+        "group": "leadership"
+      },
+      {
+        "title": [
+          "Prowadzenie szkolenia Club Officer Training, Dywizja E",
+          "Club Officer Training Trainer, Division E"
+        ],
+        "issuer": [
+          "Toastmasters International",
+          "Toastmasters International"
+        ],
+        "date": "2026-08-23",
+        "group": "leadership"
+      },
+      {
+        "title": [
+          "Prowadzenie szkolenia Club Officer Training, obszary C4 i D3",
+          "Club Officer Training Trainer, Areas C4 and D3"
+        ],
+        "issuer": [
+          "Toastmasters International",
+          "Toastmasters International"
+        ],
+        "date": "2025-07-05",
+        "group": "leadership"
+      },
+      {
+        "title": [
+          "Uczestnictwo w Club Officer Training, obszary C4 i D3",
+          "Club Officer Training Participation, Areas C4 and D3"
+        ],
+        "issuer": [
+          "Toastmasters International",
+          "Toastmasters International"
+        ],
+        "date": "2025-07-05",
+        "group": "leadership"
+      },
+      {
+        "title": [
+          "Głos i dykcja dla lektora",
+          "Voice and Diction for Voice-over Artists"
+        ],
+        "issuer": [
+          "Akademia Lektorska Krzysztofa Buratyńskiego",
+          "Krzysztof Buratyński's Voice-over Academy"
+        ],
+        "date": "2024-08-08",
+        "group": "leadership"
+      },
+      {
+        "title": [
+          "Warsztaty Lego4Scrum",
+          "Lego4Scrum Workshop"
+        ],
+        "issuer": [
+          "Silky Coders",
+          "Silky Coders"
+        ],
+        "date": "2023-03-28",
+        "group": "leadership"
+      },
+      {
+        "title": [
+          "Learning to Learn [Efficient Learning]: Zero to Mastery Blueprint",
+          "Learning to Learn [Efficient Learning]: Zero to Mastery Blueprint"
+        ],
+        "issuer": [
+          "Zero To Mastery Academy",
+          "Zero To Mastery Academy"
+        ],
+        "date": "2025-12-21",
+        "group": "development"
+      },
+      {
+        "title": [
+          "Career Guide to Your Dream Job: Resumes, Interviews & Promotions",
+          "Career Guide to Your Dream Job: Resumes, Interviews & Promotions"
+        ],
+        "issuer": [
+          "Zero To Mastery Academy",
+          "Zero To Mastery Academy"
+        ],
+        "date": "2025-12-16",
+        "group": "development"
+      },
+      {
+        "title": [
+          "Learning to Meditate [Productivity & Focus]",
+          "Learning to Meditate [Productivity & Focus]"
+        ],
+        "issuer": [
+          "Zero To Mastery Academy",
+          "Zero To Mastery Academy"
+        ],
+        "date": "2026-01-08",
+        "group": "development"
+      },
+      {
+        "title": [
+          "Podstawy medytacji. Warsztat techniczny",
+          "Meditation Fundamentals: Technical Workshop"
+        ],
+        "issuer": [
+          "Udemy",
+          "Udemy"
+        ],
+        "date": "2021-09-02",
+        "group": "development"
+      },
+      {
+        "title": [
+          "Warsztat medytacyjny: praca z myślami i emocjami",
+          "Meditation Workshop: Working with Thoughts and Emotions"
+        ],
+        "issuer": [
+          "Udemy",
+          "Udemy"
+        ],
+        "date": "2021-09-01",
+        "group": "development"
+      },
+      {
+        "title": [
+          "Mindfulness: techniki i narzędzia poprawy jakości życia",
+          "Mindfulness: Techniques and Tools to Improve Quality of Life"
+        ],
+        "issuer": [
+          "Udemy",
+          "Udemy"
+        ],
+        "date": "2020-08-24",
+        "group": "development"
+      }
     ],
     "awards": [
       {
@@ -688,7 +1100,8 @@ const SITE = {
         "title": [
           "Mistrzostwa Polski w mowach improwizowanych",
           "Polish Impromptu Speech Championship"
-        ]
+        ],
+        "date": "2024-12-07"
       },
       {
         "level": [
@@ -702,23 +1115,25 @@ const SITE = {
       },
       {
         "level": [
-          "Ćwierćfinalista",
-          "Quarterfinalist"
+          "Ćwierćfinalista, 3. miejsce w etapie obszaru",
+          "Quarterfinalist, 3rd place at Area level"
         ],
         "title": [
           "Mistrzostwa Polski w mowach humorystycznych",
           "Polish Humorous Speech Championship"
-        ]
+        ],
+        "date": "2025-10-18"
       },
       {
         "level": [
-          "Ćwierćfinalista",
-          "Quarterfinalist"
+          "Ćwierćfinalista, 3. miejsce w etapie obszaru",
+          "Quarterfinalist, 3rd place at Area level"
         ],
         "title": [
           "Mistrzostwa Polski w mowach humorystycznych po angielsku",
           "Polish Humorous Speech Championship in English"
-        ]
+        ],
+        "date": "2025-10-18"
       },
       {
         "level": [
@@ -728,6 +1143,80 @@ const SITE = {
         "title": [
           "Runmageddon",
           "Runmageddon"
+        ],
+        "date": "2023"
+      },
+      {
+        "level": [
+          "1. miejsce",
+          "1st place"
+        ],
+        "title": [
+          "Konkurs mów improwizowanych po angielsku, etap klubowy",
+          "English Table Topics Contest, Club level"
+        ],
+        "date": "2024-09-24",
+        "issuer": [
+          "Toastmasters International",
+          "Toastmasters International"
+        ]
+      },
+      {
+        "level": [
+          "2. miejsce",
+          "2nd place"
+        ],
+        "title": [
+          "Konkurs mów improwizowanych po polsku, obszar E2",
+          "Polish Table Topics Contest, Area E2"
+        ],
+        "date": "2024-10-13",
+        "issuer": [
+          "Toastmasters International",
+          "Toastmasters International"
+        ]
+      },
+      {
+        "level": [
+          "Wyróżnienie",
+          "Recognition"
+        ],
+        "title": [
+          "Przywództwo, współpraca i zaangażowanie obszaru E4",
+          "Leadership, teamwork and commitment in Area E4"
+        ],
+        "date": "2026-08-15",
+        "issuer": [
+          "Toastmasters International",
+          "Toastmasters International"
+        ]
+      },
+      {
+        "level": [
+          "Dyplom rektora",
+          "Rector's diploma"
+        ],
+        "title": [
+          "Wysokie wyniki w nauce i nieprzeciętne zaangażowanie",
+          "High academic achievement and exceptional commitment"
+        ],
+        "issuer": [
+          "PJATK",
+          "PJATK"
+        ]
+      },
+      {
+        "level": [
+          "100 projektów",
+          "100 projects"
+        ],
+        "title": [
+          "Osiągnięcie w Canva",
+          "Canva design milestone"
+        ],
+        "issuer": [
+          "Canva",
+          "Canva"
         ]
       }
     ],
