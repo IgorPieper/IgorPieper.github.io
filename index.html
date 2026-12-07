@@ -862,7 +862,7 @@ function renderExperience(){
   }
   const honors=section('Osiągnięcia','Honors and awards',profile.awards.length);
   const awardList=node('ul','experience-list');
-  for(const item of profile.awards){
+  for(const item of [...profile.awards].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')))){
     const li=node('li','');
     li.append(node('span','experience-award-level',loc(item.level)),node('span','',loc(item.title)));
     const meta=[loc(item.issuer),date(item.date)].filter(Boolean).join(' · ');
