@@ -65,6 +65,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .current-work .project{min-height:130px;box-shadow:none}
 .sort-control{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);max-width:100%}
 .sort-control[hidden]{display:none}
+.short-titles-control{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text);cursor:pointer;white-space:nowrap;min-height:32px}
+.short-titles-control[hidden]{display:none}
+.short-titles-control input{width:15px;height:15px;margin:0;accent-color:var(--accent);cursor:pointer;flex:none}
+.short-titles-control input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .sort-control select{font:inherit;color:var(--text);background:var(--tile);border:1px solid var(--line);border-radius:8px;padding:7px 10px;max-width:100%;cursor:pointer}
 .sort-control select:hover{border-color:var(--active-line)}
 .sort-control select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -288,6 +292,10 @@ details[open]>.experience-summary .experience-chevron{transform:rotate(225deg);m
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
         <input id="bookSearch" type="search" placeholder="Search title or author" aria-label="Search title or author" autocomplete="off">
       </label>
+      <label id="shortTitlesControl" class="short-titles-control" hidden>
+        <input id="shortTitles" type="checkbox" checked>
+        <span id="shortTitlesLabel">Short titles</span>
+      </label>
       <label id="sortControl" class="sort-control" hidden>
         <span id="sortLabel">Sort:</span>
         <select id="bookSort">
@@ -327,6 +335,29 @@ const sortControl=document.getElementById('sortControl');
 const bookSort=document.getElementById('bookSort');
 const bookSearch=document.getElementById('bookSearch');
 const bookSearchControl=document.getElementById('bookSearchControl');
+const shortTitlesControl=document.getElementById('shortTitlesControl');
+const shortTitles=document.getElementById('shortTitles');
+function shortBookTitle(value){
+  const title=String(value||'').trim();
+  // Remove subtitles after a colon or sentence-ending punctuation, preserving initials and numeric abbreviations.
+  const colon=title.indexOf(':');
+  let end=colon>0?colon:title.length;
+  for(const match of title.matchAll(/[.?!]\s+/g)){
+    const before=title.slice(0,match.index);
+    if(match[0][0]==='.'&&/(?:^|\s)[\p{L}\d]$/u.test(before))continue;
+    if(match.index>0){end=Math.min(end,match.index+(match[0][0]==='.'?0:1));break;}
+  }
+  return title.slice(0,end).trim()||title;
+}
+function bookForDisplay(book,short){
+  const title=short?shortBookTitle(book.title):book.title;
+  const original=short?shortBookTitle(book.originalTitle):book.originalTitle;
+  const subtitle=book.subtitle&&title.toLocaleLowerCase()!==original.toLocaleLowerCase()?original:'';
+  return {...book,title,subtitle};
+}
+shortTitles.addEventListener('change',()=>{
+  if(active==='opracowania'&&displayedBooks)renderBookCards(displayedBooks);
+});
 function normalizeBookSearch(value){
   return String(value??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ł/g,'l');
 }
@@ -353,6 +384,7 @@ function sortBooks(books, mode, lang){
   return sorted;
 }
 function updateSortLabels(){
+  document.getElementById('shortTitlesLabel').textContent=text('Skrócone tytuły','Short titles');
   bookSearch.placeholder=text('Szukaj tytułu lub autora','Search title or author');
   bookSearch.setAttribute('aria-label',bookSearch.placeholder);
   document.getElementById('sortLabel').textContent=text('Sortuj:','Sort:');
@@ -531,7 +563,7 @@ function parseBook(item, lang){
   const order=Number(match[1]);
   const fallback=SITE.bookTitleFallback?.[order];
   const original=item.title_original||fallback?.[1]||filenameTitle;
-  const title=lang==='pl'?(item.title_pl||fallback?.[0]||original):filenameTitle;
+  const title=lang==='pl'?(item.title_pl||fallback?.[0]||original):original;
   const subtitle=lang==='pl'&&title.toLocaleLowerCase('pl')!==original.toLocaleLowerCase('pl')?original:'';
   const displayAuthor=lang==='pl'?(item.author||author):author;
   const folder=lang.toUpperCase();
@@ -565,7 +597,7 @@ function loadBooks(lang){
 function renderBookCards({books,partial}){
   content.replaceChildren();
   const filtered=filterBooks(books,bookSearch.value);
-  for(const book of sortBooks(filtered,sortMode,language))content.append(makeCard(book));
+  for(const book of sortBooks(filtered,sortMode,language))content.append(makeCard(bookForDisplay(book,shortTitles.checked)));
   if(!filtered.length){
     const p=document.createElement('p');p.className='status';
     p.textContent=text('Nie znaleziono pasujących opracowań.','No matching book takeaways.');
@@ -824,6 +856,7 @@ async function show(id){
   displayedBooks=null;
   sortControl.hidden=id!=='opracowania';
   bookSearchControl.hidden=id!=='opracowania';
+  shortTitlesControl.hidden=id!=='opracowania';
   const version=++renderVersion;
   setHeader(id);
   for(const b of categories.children) b.setAttribute('aria-pressed', String(b.dataset.category===id));
