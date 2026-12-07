@@ -49,8 +49,8 @@ const SITE = {
         "I create software, games and content that bring together my interests in technology, genealogy, travel and personal development. I specialize in Python and also work with other technologies. I created IKE Travel Tracker and Historical Place Names, a search tool covering over 30,000 localities. I released The_Gra, and World of Myths, a Minecraft mod I co-developed, has surpassed 3,000 downloads."
       ],
       [
-        "Od 2021 roku rozwijam się jako mówca publiczny w Toastmasters. Obecnie pełnię funkcję dyrektora obszaru i zajmuję się mentoringiem. Byłem również przewodniczącym samorządu studenckiego oraz półfinalistą Mistrzostw Polski w mowach improwizowanych. Łączę kompetencje techniczne z doświadczeniem w komunikacji i przywództwie.",
-        "Since 2021, I have been developing my public speaking skills through Toastmasters. I currently serve as an Area Director and mentor. I have also served as Student Council Chair and reached the semifinals of the Polish Impromptu Speech Championship. I combine technical skills with experience in communication and leadership."
+        "Od 2021 roku rozwijam się jako mówca publiczny w Toastmasters. Obecnie pełnię funkcję dyrektora obszaru. Mam doświadczenie w mentoringu i szkoleniu mówców. Byłem również przewodniczącym samorządu studenckiego oraz półfinalistą Mistrzostw Polski w mowach improwizowanych. Łączę kompetencje techniczne z doświadczeniem w komunikacji i przywództwie.",
+        "Since 2021, I have been developing my public speaking skills through Toastmasters. I currently serve as an Area Director. I have experience in mentoring and training public speakers. I have also served as Student Council Chair and reached the semifinals of the Polish Impromptu Speech Championship. I combine technical skills with experience in communication and leadership."
       ],
       [
         "Publikuję opracowania przeczytanych książek, skupiając się na wiedzy, którą można wykorzystać w praktyce. Wydałem także dwujęzyczny zbiór eksperymentalnej poezji Poetry to Overanalyze: Pandemic-Era Cascade of Colors. Na tej stronie gromadzę swoje projekty, publikacje oraz doświadczenie.",
@@ -94,6 +94,28 @@ const SITE = {
     "groups": [
       {
         "name": [
+          "Działalność indywidualna",
+          "Independent activity"
+        ],
+        "roles": [
+          {
+            "title": [
+              "Niezależny twórca",
+              "Independent creator"
+            ],
+            "start": "2026-11",
+            "end": null,
+            "details": [
+              [
+                "Tworzenie i publikowanie własnego oprogramowania, gier i treści.",
+                "Creating and publishing my own software, games and content."
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "name": [
           "Toastmasters International",
           "Toastmasters International"
         ],
@@ -132,7 +154,7 @@ const SITE = {
               "Public Speaking Mentor"
             ],
             "start": "2024-11",
-            "end": null,
+            "end": "2026-12",
             "location": [
               "Gdańsk, Polska",
               "Gdańsk, Poland"
@@ -144,7 +166,7 @@ const SITE = {
               "Toastmaster"
             ],
             "start": "2024-06",
-            "end": null,
+            "end": "2026-12",
             "location": [
               "Gdańsk, Polska",
               "Gdańsk, Poland"
@@ -207,6 +229,22 @@ const SITE = {
             ],
             "start": "2025-07",
             "end": "2026-07"
+          }
+        ]
+      },
+      {
+        "name": [
+          "Fundacja Rozwoju Przedsiębiorczości „Twój StartUp”",
+          "Fundacja Rozwoju Przedsiębiorczości „Twój StartUp”"
+        ],
+        "roles": [
+          {
+            "title": [
+              "Działalność w ramach inkubatora przedsiębiorczości",
+              "Business activity within a business incubator"
+            ],
+            "start": "2026-03",
+            "end": "2026-11"
           }
         ]
       },
