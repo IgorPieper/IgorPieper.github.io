@@ -1,6 +1,145 @@
 // Uzupełnij adresy profili i dodawaj projekty w tym pliku.
 const SITE = {
   bookTakeaways: { repository: "IgorPieper/Book_Takeaways" },
+  // Tytuły awaryjne dla dotychczasowych opracowań; metadane z Markdown mają pierwszeństwo.
+  bookTitleFallback: {
+    "1": [
+      "Ikigai: Japoński sekret długiego i szczęśliwego życia",
+      "Ikigai: The Japanese secret to a long and happy life"
+    ],
+    "2": [
+      "Włam się do mózgu",
+      "Włam się do mózgu"
+    ],
+    "3": [
+      "Elon Musk",
+      "Elon Musk"
+    ],
+    "4": [
+      "Niewolnicy dopaminy. Jak odnaleźć równowagę w epoce obfitości",
+      "Dopamine Nation"
+    ],
+    "5": [
+      "Potęga teraźniejszości",
+      "The Power of Now"
+    ],
+    "6": [
+      "Atomowe nawyki. Drobne zmiany, niezwykłe efekty",
+      "Atomic Habits"
+    ],
+    "7": [
+      "Cyfrowy minimalizm. Jak zachować skupienie w hałaśliwym świecie",
+      "Digital Minimalism"
+    ],
+    "8": [
+      "Magia sprzątania. Japońska sztuka porządkowania i organizacji",
+      "The Life-Changing Magic of Tidying Up: The Japanese Art of Decluttering and Organizing"
+    ],
+    "9": [
+      "Odporny na odrzucenie",
+      "Rejection Proof"
+    ],
+    "10": [
+      "Biznes Ci Ucieka",
+      "Biznes Ci Ucieka"
+    ],
+    "11": [
+      "Jak zacząć",
+      "Jak zacząć"
+    ],
+    "12": [
+      "Moc w gębie",
+      "Moc w gębie"
+    ],
+    "13": [
+      "Dlaczego śpimy",
+      "Why We Sleep"
+    ],
+    "14": [
+      "Esencjalista. Mniej, ale lepiej",
+      "Essentialism"
+    ],
+    "15": [
+      "Reguła 80/20. Zasada, która odmienia świat",
+      "The 80/20 Principle"
+    ],
+    "16": [
+      "Metoda Wima Hofa",
+      "Metoda Wima Hofa"
+    ],
+    "17": [
+      "Czarny łabędź",
+      "The Black Swan"
+    ],
+    "18": [
+      "Jak zdobyć przyjaciół i zjednać sobie ludzi",
+      "How to Win Friends and Influence People"
+    ],
+    "19": [
+      "Technika Pomodoro",
+      "The Pomodoro Technique"
+    ],
+    "20": [
+      "Dawid i Goliat",
+      "David and Goliath"
+    ],
+    "21": [
+      "Jak rozmawiać z nieznajomymi",
+      "Talking to Strangers"
+    ],
+    "22": [
+      "Poza schematem. Sekrety ludzi sukcesu",
+      "Outliers: The Story of Success"
+    ],
+    "23": [
+      "Śpij mądrzej",
+      "Sleep Smarter"
+    ],
+    "24": [
+      "Empatia. Poradnik dla wrażliwych",
+      "The Empath's Survival Guide"
+    ],
+    "25": [
+      "Speed Wealth. Jak zarobić milion w swojej własnej firmie w trzy lata lub mniej",
+      "SpeedWealth: How to Make a Million in Your Own Business in 3 Years or Less"
+    ],
+    "26": [
+      "Paradoks produktywności. Jak czerpać przyjemność z pracy, aby się chciało chcieć",
+      "Feel-Good Productivity"
+    ],
+    "27": [
+      "Jak przestać się martwić i zacząć żyć",
+      "How to Stop Worrying and Start Living"
+    ],
+    "28": [
+      "Jak przestać się bać. Dla introwertyków, nieśmiałych i tych, którzy odczuwają lęki społeczne",
+      "How to Be Yourself: Quiet Your Inner Critic and Rise Above Social Anxiety"
+    ],
+    "29": [
+      "Praca głęboka",
+      "Deep Work"
+    ],
+    "30": [
+      "4-godzinny tydzień pracy",
+      "The 4-Hour Workweek"
+    ],
+    "31": [
+      "Nowa Ziemia. Przebudzenie świadomości sensu życia",
+      "A New Earth: Awakening to Your Life's Purpose"
+    ],
+    "32": [
+      "Poza własnymi ograniczeniami. Naukowy sposób na osiągnięcie więcej niż myślisz",
+      "Beyond Belief: The Science-Backed Way to Stop Limiting Yourself and Achieve Breakthrough Results"
+    ],
+    "33": [
+      "Nawyki milionerów. Droga do bogactwa i sukcesu",
+      "Millionaire Success Habits: The Gateway to Wealth & Prosperity"
+    ],
+    "34": [
+      "Impuls. Jak podejmować właściwe decyzje dotyczące zdrowia, dobrobytu i szczęścia",
+      "Nudge: Improving Decisions About Health, Wealth, and Happiness"
+    ]
+  },
   contactEmail: 'mailbiznesowypike@gmail.com',
   // Dane do dobrowolnych przelewów. Puste pola nie są aktywne.
   donations: {
@@ -613,6 +752,7 @@ const SITE = {
   // Newsy: dodawaj nowe wpisy na początku. Data w formacie RRRR-MM-DD.
   // W widoku strony pozostaje maksymalnie 10 najnowszych wpisów.
   news: [
+    {"date":"2026-12-07","title":"Dwa nowe opracowania książek","titleEn":"Two new book takeaways","description":"Dodałem opracowania książek „Nawyki milionerów” Deana Graziosiego oraz „Impuls” Richarda H. Thalera i Cassa R. Sunsteina. Poruszają temat nawyków prowadzących do sukcesu, architektury wyboru i podejmowania decyzji. Kolekcja liczy już 34 opracowania.","descriptionEn":"I added takeaways from Millionaire Success Habits by Dean Graziosi and Nudge by Richard H. Thaler and Cass R. Sunstein. They cover habits for success, choice architecture and decision-making. The collection now contains 34 book takeaways.","links":[{"label":"033. Nawyki prowadzące do sukcesu","labelEn":"033. Habits for Success","url":"https://github.com/IgorPieper/Book_Takeaways/blob/main/PL/033_Millionaire_Success_Habits_By_Dean_Graziosi.md","urlEn":"https://github.com/IgorPieper/Book_Takeaways/blob/main/EN/033_Millionaire_Success_Habits_By_Dean_Graziosi.md"},{"label":"034. Architektura wyboru i podejmowanie decyzji","labelEn":"034. Choice Architecture and Decision-Making","url":"https://github.com/IgorPieper/Book_Takeaways/blob/main/PL/034_Nudge_By_Richard_H_Thaler_and_Cass_R_Sunstein.md","urlEn":"https://github.com/IgorPieper/Book_Takeaways/blob/main/EN/034_Nudge_By_Richard_H_Thaler_and_Cass_R_Sunstein.md"}]},
     {"date":"2026-12-07","title":"Dwa nowe opracowania książek","titleEn":"Two new book takeaways","description":"Dodałem opracowania dwóch kolejnych książek: „A New Earth” Eckharta Tolle'a oraz „Beyond Belief” Nira Eyala i Julie Li. Dotyczą samoświadomości, kontroli emocji i przełamywania ograniczających przekonań. Kolekcja liczy już 32 opracowania.","descriptionEn":"I added takeaways from two more books: A New Earth by Eckhart Tolle and Beyond Belief by Nir Eyal and Julie Li. They cover self-awareness, emotional control, and overcoming limiting beliefs. The collection now contains 32 book takeaways.","links":[{"label":"031. Samoświadomość i kontrola emocji","labelEn":"031. Self-Awareness and Emotional Control","url":"https://github.com/IgorPieper/Book_Takeaways/blob/main/PL/031_A_New_Earth_By_Eckhart_Tolle.md","urlEn":"https://github.com/IgorPieper/Book_Takeaways/blob/main/EN/031_A_New_Earth_By_Eckhart_Tolle.md"},{"label":"032. Przełamywanie ograniczających przekonań","labelEn":"032. Overcoming Limiting Beliefs","url":"https://github.com/IgorPieper/Book_Takeaways/blob/main/PL/032_Beyond_Belief_By_Nir_Eyal.md","urlEn":"https://github.com/IgorPieper/Book_Takeaways/blob/main/EN/032_Beyond_Belief_By_Nir_Eyal.md"}]},
     {"date":"2026-12-06","title":"IKE Travel Tracker 1.4.2","titleEn":"IKE Travel Tracker 1.4.2","description":"Wydałem wersję 1.4.2 IKE Travel Tracker, udostępniłem aplikację na itch.io oraz opublikowałem nagranie prezentujące jej działanie.","descriptionEn":"I released version 1.4.2 of IKE Travel Tracker, made the application available on itch.io, and published a video demonstrating how it works.","links":[{"label":"Pobierz na itch.io","labelEn":"Download on itch.io","url":"https://igor-pieper.itch.io/ike-travel-tracker"},{"label":"Zobacz prezentację","labelEn":"Watch the demonstration","url":"https://youtu.be/lDN0jwNvvI8"}]},
     {"date":"2026-12-06","title":"Premiera The_Gra 2.0","titleEn":"The_Gra 2.0 released","description":"Wydałem na itch.io remake mojej tekstowej gry przygodowej z 2021/2022. Wersja 2.0 oferuje dziewięć zakończeń, obsługę myszy i klawiatury, polską i angielską wersję językową oraz prostsze uruchamianie na Windows.","descriptionEn":"I released a remake of my 2021/2022 text-style adventure game on itch.io. Version 2.0 features nine endings, mouse and keyboard controls, Polish and English language support, and a simpler setup on Windows.","url":"https://igor-pieper.itch.io/the-gra"},
