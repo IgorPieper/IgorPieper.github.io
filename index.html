@@ -267,6 +267,9 @@ details[open]>.experience-summary .experience-chevron{transform:rotate(225deg);m
 .experience-list li:last-child{padding-bottom:0;border-bottom:0}
 .experience-award-level{display:block;color:var(--accent);font-size:12px;font-weight:650;margin-bottom:3px}
 .experience-language-level{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.experience-certificate-list{padding:14px 16px 16px}
+.experience-credential-title{display:block;font-weight:600;line-height:1.45}
+.experience-credential-meta{display:block;color:var(--muted);font-size:12px;line-height:1.5;margin-top:5px}
 @media(max-width:600px){.experience-summary{padding:15px 14px;gap:9px}.experience-summary h2{font-size:16px}.experience-body{padding:14px}.experience-organization>.experience-summary{padding:12px}.experience-roles{margin:14px 16px}.experience-count{font-size:11px}}
 </style>
 </head>
@@ -326,7 +329,7 @@ details[open]>.experience-summary .experience-chevron{transform:rotate(225deg);m
   </section>
 </div>
 
-<script src="content.js?v=96fc66535f8a"></script>
+<script src="content.js?v=cc2cabf1044f"></script>
 <script src="books-data.js?v=ffada0b3dacb"></script>
 <script>
 'use strict';
@@ -780,8 +783,9 @@ function renderExperience(){
   const date=value=>{
     if(!value)return '';
     if(/^\d{4}$/.test(value))return value;
-    const parsed=new Date(value+'-01T00:00:00Z');
-    return Number.isNaN(parsed.getTime())?value:new Intl.DateTimeFormat(language==='en'?'en-GB':'pl-PL',{month:'short',year:'numeric',timeZone:'UTC'}).format(parsed);
+    const full=/^\d{4}-\d{2}-\d{2}$/.test(value);
+    const parsed=new Date(value+(full?'T00:00:00Z':'-01T00:00:00Z'));
+    return Number.isNaN(parsed.getTime())?value:new Intl.DateTimeFormat(language==='en'?'en-GB':'pl-PL',{...(full?{day:'numeric'}:{}),month:'short',year:'numeric',timeZone:'UTC'}).format(parsed);
   };
   const period=(start,end,current=false)=>start===end?date(start):[date(start),end?date(end):current?text('obecnie','present'):''].filter(Boolean).join(' - ');
   const page=node('div','experience-page');
@@ -834,14 +838,35 @@ function renderExperience(){
     edu.append(row);
   }
   const credentials=section('Dyplomy i certyfikaty','Diplomas and certificates',profile.certifications.length);
-  const certList=node('ul','experience-list');
-  for(const item of profile.certifications)certList.append(node('li','',loc(item)));
-  credentials.append(certList);
+  const certificateGroups=[
+    ['qualification','Kwalifikacje zawodowe','Vocational qualifications'],
+    ['software','Programowanie, AI i chmura','Software development, AI and cloud'],
+    ['security','Cyberbezpieczeństwo i sieci','Cybersecurity and networking'],
+    ['leadership','Przywództwo i komunikacja','Leadership and communication'],
+    ['development','Rozwój osobisty','Personal development']
+  ];
+  for(const [key,pl,en] of certificateGroups){
+    const items=profile.certifications.filter(item=>item.group===key).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
+    if(!items.length)continue;
+    const panel=node('details','experience-organization experience-certificate-group');
+    panel.append(summary(text(pl,en),items.length,'h3'));
+    const list=node('ul','experience-list experience-certificate-list');
+    for(const item of items){
+      const li=node('li','');
+      li.append(node('span','experience-credential-title',loc(item.title)));
+      const meta=[loc(item.issuer),date(item.date)].filter(Boolean).join(' · ');
+      if(meta)li.append(node('span','experience-credential-meta',meta));
+      list.append(li);
+    }
+    panel.append(list);credentials.append(panel);
+  }
   const honors=section('Osiągnięcia','Honors and awards',profile.awards.length);
   const awardList=node('ul','experience-list');
   for(const item of profile.awards){
     const li=node('li','');
     li.append(node('span','experience-award-level',loc(item.level)),node('span','',loc(item.title)));
+    const meta=[loc(item.issuer),date(item.date)].filter(Boolean).join(' · ');
+    if(meta)li.append(node('span','experience-credential-meta',meta));
     awardList.append(li);
   }
   honors.append(awardList);
