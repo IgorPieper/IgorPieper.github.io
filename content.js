@@ -611,6 +611,30 @@ const SITE = {
     "education": [
       {
         "name": [
+          "Toastmasters International",
+          "Toastmasters International"
+        ],
+        "subject": [
+          "Kursant, coach, mentor, PR, wiceprezes ds. edukacji, sekretarz, zarządzanie wizerunkiem",
+          "Course participant, coach, mentor, PR, Vice President Education, Secretary, public relations"
+        ],
+        "start": "2021-12",
+        "end": null
+      },
+      {
+        "name": [
+          "Zespół Szkół Mechaniczno-Informatycznych w Lęborku",
+          "Zespół Szkół Mechaniczno-Informatycznych w Lęborku"
+        ],
+        "subject": [
+          "Technik informatyk, informatyka",
+          "IT Technician, Information Technology"
+        ],
+        "start": "2017",
+        "end": "2021"
+      },
+      {
+        "name": [
           "Polsko-Japońska Akademia Technik Komputerowych w Gdańsku",
           "Polish-Japanese Academy of Information Technology in Gdańsk"
         ],
@@ -632,29 +656,6 @@ const SITE = {
         ],
         "start": "2025-11",
         "end": "2026-02"
-      },
-      {
-        "name": [
-          "Toastmasters International",
-          "Toastmasters International"
-        ],
-        "subject": [
-          "Kursant, coach, mentor, PR, wiceprezes ds. edukacji, sekretarz, zarządzanie wizerunkiem",
-          "Course participant, coach, mentor, PR, Vice President Education, Secretary, public relations"
-        ],
-        "start": "2021-12"
-      },
-      {
-        "name": [
-          "Zespół Szkół Mechaniczno-Informatycznych w Lęborku",
-          "Zespół Szkół Mechaniczno-Informatycznych w Lęborku"
-        ],
-        "subject": [
-          "Technik informatyk, informatyka",
-          "IT Technician, Information Technology"
-        ],
-        "start": "2017",
-        "end": "2021"
       }
     ],
     "certifications": [
