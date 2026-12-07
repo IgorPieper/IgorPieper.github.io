@@ -244,7 +244,7 @@ const SITE = {
               "Business activity within a business incubator"
             ],
             "start": "2026-03",
-            "end": "2026-11"
+            "end": "2026-12"
           }
         ]
       },
