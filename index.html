@@ -326,8 +326,8 @@ details[open]>.experience-summary .experience-chevron{transform:rotate(225deg);m
   </section>
 </div>
 
-<script src="content.js?v=75e6146c39ed"></script>
-<script src="books-data.js"></script>
+<script src="content.js?v=ffada0b3dacb"></script>
+<script src="books-data.js?v=ffada0b3dacb"></script>
 <script>
 'use strict';
 const social=document.getElementById('social');
@@ -571,7 +571,7 @@ function parseBook(item, lang){
   const order=Number(match[1]);
   const fallback=SITE.bookTitleFallback?.[order];
   const original=item.title_original||fallback?.[1]||filenameTitle;
-  const title=lang==='pl'?(item.title_pl||fallback?.[0]||original):original;
+  const title=lang==='pl'?(SITE.bookTitleOverrides?.[order]||item.title_pl||fallback?.[0]||original):original;
   const subtitle=lang==='pl'&&title.toLocaleLowerCase('pl')!==original.toLocaleLowerCase('pl')?original:'';
   const displayAuthor=lang==='pl'?(item.author||author):author;
   const folder=lang.toUpperCase();
