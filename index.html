@@ -62,7 +62,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .current-work{grid-column:1/-1;min-height:184px}
 .current-work h2{margin:0 0 12px;font-size:21px;line-height:1.35}
 .current-work .work-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:14px}
-.current-work .project{min-height:130px;box-shadow:none}
+.current-work .project{min-height:0;box-shadow:none;padding:16px;background:var(--panel-soft)}
+.current-work .project strong{font-size:17px;padding-right:0}
+.current-work .project p{font-size:14px;line-height:1.55;margin-top:7px}
+@media(max-width:600px){.current-work{padding:16px}.current-work .work-items{gap:10px}.current-work .project{padding:14px}}
 .sort-control{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);max-width:100%}
 .sort-control[hidden]{display:none}
 .short-titles-control{position:relative;display:inline-flex;align-items:center;gap:9px;min-height:34px;padding:6px 10px;box-sizing:border-box;font:inherit;font-size:13px;line-height:20px;color:var(--muted);background:var(--tile);border:1px solid var(--line);border-radius:8px;cursor:pointer;white-space:nowrap;user-select:none;transition:border-color .15s,background .15s,color .15s}
@@ -329,7 +332,7 @@ details[open]>.experience-summary .experience-chevron{transform:rotate(225deg);m
   </section>
 </div>
 
-<script src="content.js?v=24355f2dba48"></script>
+<script src="content.js?v=7560cb34d3a6"></script>
 <script src="books-data.js?v=ffada0b3dacb"></script>
 <script>
 'use strict';
@@ -522,7 +525,7 @@ function setHeader(id){
   }
   if(id===HOME){
     panelTitle.textContent=text('Strona główna','Home');
-    panelDescription.textContent=text('Najnowsze wiadomości o moich projektach.','Latest news about my projects.');
+    panelDescription.textContent=text('Nad czym pracuję i najnowsze wiadomości o moich projektach.','What I am working on and the latest news about my projects.');
     return;
   }
   const category=SITE.categories.find(c=>c.id===id) || SITE.categories[0];
@@ -764,9 +767,25 @@ function renderSupport(){
   }
   content.replaceChildren(list);
 }
+function renderCurrentWork(){
+  const items=SITE.currentWork||[];
+  if(!items.length)return null;
+  const section=document.createElement('section');
+  section.className='project current-work';
+  const heading=document.createElement('h2');
+  heading.textContent=text('Obecnie pracuję nad','Currently working on');
+  const grid=document.createElement('div');
+  grid.className='work-items';
+  for(const item of items)grid.append(makeCard(item));
+  section.append(heading,grid);
+  return section;
+}
 function renderHome(){
   const {latest,archive}=splitNews(SITE.news);
-  content.replaceChildren(renderNews(latest));
+  content.replaceChildren();
+  const work=renderCurrentWork();
+  if(work)content.append(work);
+  content.append(renderNews(latest));
   const archivePanel=renderNewsArchive(archive);
   if(archivePanel)content.append(archivePanel);
 }
