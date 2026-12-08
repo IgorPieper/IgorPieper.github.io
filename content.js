@@ -1244,7 +1244,10 @@ const SITE = {
     ]
   },
   currentWork: [
-    {"title":"IKE Travel Tracker","description":"Aplikacja do oznaczania odwiedzonych i planowanych miejsc na mapie świata, prowadzenia dziennika podróży oraz zdobywania osiągnięć i realizowania wyzwań tematycznych.","descriptionEn":"An application for marking visited and planned places on a world map, keeping a travel journal, unlocking achievements and completing themed challenges.","url":"https://github.com/IgorPieper/IKE-Travel-Tracker"}
+    {"title":"IKE Travel Tracker","description":"Przygotowuję wydanie aplikacji w Microsoft Store.","descriptionEn":"I am preparing the app for release on the Microsoft Store."},
+    {"title":"Alchemy Game","description":"Przygotowuję wersję 3.0 na silniku Godot, przeznaczoną na urządzenia mobilne i komputery.","descriptionEn":"I am preparing version 3.0 using the Godot engine for mobile and desktop platforms."},
+    {"title":"Nowa książka","titleEn":"New book","description":"Piszę książkę o małych zmianach, które możesz wprowadzić, aby żyło Ci się lepiej. Jej struktura opiera się na codziennych wyzwaniach.","descriptionEn":"I am writing a book about small changes you can make to improve your life, structured around daily challenges."},
+    {"title":"Opracowania książek","titleEn":"Book takeaways","description":"Uzupełniam dotychczasowe opracowania i dodaję nowe notatki z przeczytanych książek.","descriptionEn":"I am expanding existing takeaways and adding new notes from the books I read."}
   ],
   // Newsy: dodawaj nowe wpisy na początku. Data w formacie RRRR-MM-DD.
   // W widoku strony pozostaje maksymalnie 10 najnowszych wpisów.
