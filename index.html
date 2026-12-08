@@ -108,6 +108,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .project img.project-logo{width:64px;height:64px;aspect-ratio:1;object-fit:contain;align-self:flex-start;margin:0 0 12px;border-radius:8px}
 .project-type{font-size:12px;color:var(--accent);margin-top:5px}
 .book-original-title{display:block;color:var(--muted);font-size:14px;line-height:1.45;margin-top:6px;overflow-wrap:anywhere;padding-right:24px}
+.project-download-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.project-download-links a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:36px;padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel-soft);color:var(--text);font-size:13px;font-weight:600;line-height:1.4;transition:background .15s,border-color .15s}
+.project-download-links a:hover{border-color:var(--active-line);background:var(--active)}
+.project-download-links a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.project-download-links a span{color:var(--accent);font-size:15px;line-height:1}
 .project-state{margin-top:auto;padding-top:16px}
 .project-state-label{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600}
 .project-state-label.unavailable{color:#f18a8a}
@@ -332,7 +337,7 @@ details[open]>.experience-summary .experience-chevron{transform:rotate(225deg);m
   </section>
 </div>
 
-<script src="content.js?v=7560cb34d3a6"></script>
+<script src="content.js?v=ad534fc6462a"></script>
 <script src="books-data.js?v=ffada0b3dacb"></script>
 <script>
 'use strict';
@@ -504,6 +509,17 @@ function makeCard(p){
   const description=language==='en'?(p.descriptionEn||p.description):p.description;
   if(description){ const desc=document.createElement('p'); desc.textContent=description; card.append(desc); }
   if(p.format){ const format=document.createElement('span'); format.className='format'; format.textContent=p.format.toUpperCase(); card.append(format); }
+  if(Array.isArray(p.projectLinks)&&p.projectLinks.length){
+    const links=document.createElement('div');links.className='project-download-links';
+    links.setAttribute('role','group');links.setAttribute('aria-label',text('Wybierz platformę pobierania','Choose download platform'));
+    for(const entry of p.projectLinks){
+      const link=document.createElement('a');link.href=language==='en'?(entry.urlEn||entry.url):entry.url;link.target='_blank';link.rel='noopener noreferrer';
+      link.textContent=language==='en'?(entry.labelEn||entry.label):entry.label;
+      const arrow=document.createElement('span');arrow.textContent='↗';arrow.setAttribute('aria-hidden','true');link.append(arrow);
+      links.append(link);
+    }
+    card.append(links);
+  }
   const projectStatus=Object.hasOwn(SITE.projectStatuses||{},p.statusKind)?SITE.projectStatuses[p.statusKind]:null;
   if(projectStatus){ const footer=document.createElement('div'); footer.className='project-state'; const state=document.createElement('span'); state.className='project-state-label '+p.statusKind; state.textContent=projectStatus[language==='en'?'en':'pl']; footer.append(state); card.append(footer); }
   return card;
