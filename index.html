@@ -114,6 +114,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .project-download-links a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .project-download-links a span{color:var(--accent);font-size:15px;line-height:1}
 .project-state{margin-top:auto;padding-top:16px}
+.project-status-note{display:block;color:var(--muted);font-size:12px;line-height:1.45;margin-top:4px}
 .project-state-label{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600}
 .project-state-label.unavailable{color:#f18a8a}
 .project-state-label.published{color:#85d5a5}
@@ -341,7 +342,7 @@ details[open]>.experience-summary .experience-chevron{transform:rotate(225deg);m
   </section>
 </div>
 
-<script src="content.js?v=7986fbaf0c56"></script>
+<script src="content.js?v=27564f980d31"></script>
 <script src="books-data.js?v=ffada0b3dacb"></script>
 <script>
 'use strict';
@@ -525,7 +526,7 @@ function makeCard(p){
     card.append(links);
   }
   const projectStatus=Object.hasOwn(SITE.projectStatuses||{},p.statusKind)?SITE.projectStatuses[p.statusKind]:null;
-  if(projectStatus){ const footer=document.createElement('div'); footer.className='project-state'; const state=document.createElement('span'); state.className='project-state-label '+p.statusKind; state.textContent=projectStatus[language==='en'?'en':'pl']; footer.append(state); card.append(footer); }
+  if(projectStatus){ const footer=document.createElement('div'); footer.className='project-state'; const state=document.createElement('span'); state.className='project-state-label '+p.statusKind; state.textContent=language==='en'?(p.statusLabelEn||projectStatus.en):(p.statusLabel||projectStatus.pl); footer.append(state); const note=language==='en'?(p.statusNoteEn||p.statusNote):p.statusNote; if(note){const detail=document.createElement('span');detail.className='project-status-note';detail.textContent=note;footer.append(detail);} card.append(footer); }
   return card;
 }
 
@@ -938,7 +939,8 @@ async function show(id){
   if(id===SUPPORT){renderSupport();return;}
   if(id==='doswiadczenie'){renderExperience();return;}
   if(id!=='opracowania'){
-    const items=sortProjects(SITE.projects.filter(x=>x.category===id));
+    const categoryItems=SITE.projects.filter(x=>x.category===id);
+    const items=id==='gry'?categoryItems:sortProjects(categoryItems);
     if(!items.length && !SITE.placeholders?.[id]){ emptyState(); return; }
     for(const p of items) content.append(makeCard(p));
     appendPlaceholder(id);
