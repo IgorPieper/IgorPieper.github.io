@@ -192,6 +192,10 @@ body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
 .news-links a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 @media(max-width:600px){.news-panel{padding:16px}.news-track .project{padding:14px;min-height:250px}}
 .news-archive{display:block;grid-column:1/-1;min-height:0;min-width:0;padding:0}
+/* Home rows must grow with their content inside the scrolling viewer. */
+.viewer-content.home-view{grid-auto-rows:max-content;align-items:start}
+.home-view>.news-archive{height:auto;min-height:max-content;overflow:visible}
+.home-view>.news-panel{min-height:max-content}
 .archive-summary{display:flex;align-items:center;gap:12px;padding:18px 24px;cursor:pointer;list-style:none;border-radius:12px}
 .archive-summary::-webkit-details-marker{display:none}
 .archive-summary::marker{content:''}
@@ -921,6 +925,7 @@ async function show(id){
   supportButton.setAttribute('aria-pressed',String(id===SUPPORT));
   content.scrollTop=0;
   active=id;
+  content.classList.toggle('home-view',id===HOME);
   displayedBooks=null;
   sortControl.hidden=id!=='opracowania';
   bookSearchControl.hidden=id!=='opracowania';
