@@ -188,6 +188,23 @@ body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
 .news-track .project strong{font-size:18px}
 .news-track .project p{font-size:14px;margin-top:8px}
 .news-date{font-size:12px;color:var(--accent);margin-bottom:8px}
+.news-detail-card{cursor:pointer}
+.news-detail-card:hover{border-color:var(--active-line);background:#262a3b}
+.news-detail-trigger{align-self:flex-start;margin-top:auto;padding:16px 0 0;background:none;border:0;color:var(--accent);font-size:13px;font-weight:600;text-align:left}
+.news-detail-trigger::after{content:'';position:absolute;inset:0;border-radius:12px}
+.news-detail-card:focus-within{outline:2px solid var(--accent);outline-offset:-3px}
+.news-detail-dialog{box-sizing:border-box;width:min(760px,calc(100% - 32px));max-width:none;max-height:calc(100dvh - 40px);margin:auto;padding:0;border:1px solid var(--line-soft);border-radius:15px;background:var(--panel);color:var(--text);box-shadow:0 24px 80px rgba(0,0,0,.5);overflow:hidden}
+.news-detail-dialog[open]{display:flex;flex-direction:column}
+.news-detail-dialog::backdrop{background:rgba(8,10,16,.76)}
+.news-detail-header{flex:none;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:22px 26px;border-bottom:1px solid var(--line)}
+.news-detail-header h2{margin:4px 0 0;font-size:23px;line-height:1.35}
+.news-detail-close{flex:none;width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--line);border-radius:8px;background:var(--tile);color:var(--accent);font-size:24px;line-height:1}
+.news-detail-close:hover{background:var(--active);border-color:var(--active-line)}
+.news-detail-body{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:22px 26px;display:grid;gap:16px}
+.news-detail-body section{padding:18px;border:1px solid var(--line-soft);border-radius:10px;background:var(--tile);min-width:0}
+.news-detail-body h3{margin:0 0 8px;font-size:17px;line-height:1.4;overflow-wrap:anywhere}
+.news-detail-body p{margin:0;color:var(--muted);font-size:14px;line-height:1.7;overflow-wrap:anywhere}
+@media(max-width:600px){.news-detail-dialog{width:calc(100% - 24px);max-height:calc(100dvh - 24px)}.news-detail-header{padding:16px}.news-detail-body{padding:14px;gap:12px}.news-detail-body section{padding:14px}.news-detail-header h2{font-size:20px}}
 .news-links{display:flex;flex-direction:column;align-items:flex-start;gap:7px;margin-top:auto;padding-top:16px}
 .news-links a{color:var(--accent);font-size:13px;font-weight:600;line-height:1.4;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
 .news-links a:hover{text-decoration:none}
@@ -343,7 +360,7 @@ details[open]>.experience-summary .experience-chevron{transform:rotate(225deg);m
   </section>
 </div>
 
-<script src="content.js?v=2af998489d18"></script>
+<script src="content.js?v=e2142adbfdf8"></script>
 <script src="books-data.js?v=ffada0b3dacb"></script>
 <script>
 'use strict';
@@ -649,6 +666,33 @@ function splitNews(entries){
   const sorted=[...(entries||[])].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
   return {latest:sorted.slice(0,10),archive:sorted.slice(10)};
 }
+function openNewsDetails(item){
+  const dialog=document.createElement('dialog');
+  dialog.className='news-detail-dialog';
+  dialog.setAttribute('aria-labelledby','news-detail-title');
+  const header=document.createElement('header');header.className='news-detail-header';
+  const heading=document.createElement('div');
+  const date=document.createElement('time');date.className='news-date';date.dateTime=item.date||'';
+  const parsed=new Date((item.date||'')+'T00:00:00Z');
+  date.textContent=Number.isNaN(parsed.getTime())?(item.date||''):new Intl.DateTimeFormat(language==='pl'?'pl-PL':'en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(parsed);
+  const title=document.createElement('h2');title.id='news-detail-title';title.textContent=language==='en'?(item.titleEn||item.title):item.title;
+  heading.append(date,title);
+  const close=document.createElement('button');close.type='button';close.className='news-detail-close';close.textContent='×';close.setAttribute('aria-label',text('Zamknij szczegóły','Close details'));close.setAttribute('autofocus','');
+  close.addEventListener('click',()=>dialog.close());
+  header.append(heading,close);dialog.append(header);
+  const body=document.createElement('div');body.className='news-detail-body';
+  for(const entry of item.details){
+    const section=document.createElement('section');
+    const label=document.createElement('h3');label.textContent=language==='en'?(entry.titleEn||entry.title):entry.title;
+    const desc=document.createElement('p');desc.textContent=language==='en'?(entry.descriptionEn||entry.description):entry.description;
+    section.append(label,desc);body.append(section);
+  }
+  dialog.append(body);
+  const previous=document.activeElement;
+  dialog.addEventListener('close',()=>{dialog.remove();if(previous&&previous.isConnected)previous.focus();},{once:true});
+  dialog.addEventListener('click',event=>{if(event.target===dialog){const rect=dialog.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)dialog.close();}});
+  document.body.append(dialog);dialog.showModal();
+}
 function newsCard(item){
   const hasLinks=Array.isArray(item.links)&&item.links.length>0;
   const card=makeCard(hasLinks?{...item,url:null}:item);
@@ -660,6 +704,13 @@ function newsCard(item){
       links.append(link);
     }
     card.append(links);
+  }
+  if(Array.isArray(item.details)&&item.details.length){
+    card.classList.add('news-detail-card');
+    const trigger=document.createElement('button');trigger.type='button';trigger.className='news-detail-trigger';
+    trigger.textContent=text('Czytaj więcej','Read more');trigger.setAttribute('aria-haspopup','dialog');
+    trigger.setAttribute('aria-label',text('Czytaj więcej: ','Read more: ')+(language==='en'?(item.titleEn||item.title):item.title));
+    trigger.addEventListener('click',()=>openNewsDetails(item));card.append(trigger);
   }
   if(item.date){
     const date=document.createElement('time');date.className='news-date';date.dateTime=item.date;
