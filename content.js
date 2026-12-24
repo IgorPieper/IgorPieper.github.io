@@ -174,12 +174,12 @@ const SITE = {
     { name: 'LinkedIn', url: "https://www.linkedin.com/in/igor-pieper-22176b231/" }
   ],
   categories: [
-    { id: 'doswiadczenie', name: 'Doświadczenie' },
-    { id: 'opracowania', name: 'Opracowania książek' },
-    { id: 'gry', name: 'Stworzone Gry' },
-    { id: 'programy', name: 'Stworzone Programy' },
-    { id: 'ksiazki', name: 'Napisane Książki' },
-    { id: 'inne', name: 'Pozostałe' }
+    {"id":"doswiadczenie","name":"Doświadczenie"},
+    {"id":"gry","name":"Stworzone Gry"},
+    {"id":"programy","name":"Stworzone Programy"},
+    {"id":"ksiazki","name":"Napisane Książki"},
+    {"id":"opracowania","name":"Opracowania książek"},
+    {"id":"inne","name":"Pozostałe"}
   ],
   placeholders: {
   },
@@ -1244,10 +1244,9 @@ const SITE = {
     ]
   },
   currentWork: [
-    {"title":"Nowa książka","titleEn":"New book","description":"Piszę książkę o małych zmianach, które możesz wprowadzić, aby żyło Ci się lepiej. Jej struktura opiera się na codziennych wyzwaniach.","descriptionEn":"I am writing a book about small changes you can make to improve your life, structured around daily challenges."},
+    {"title":"Nowe książki","titleEn":"New Books","description":"Pracuję nad trzema nowymi książkami.","descriptionEn":"Working on 3 new books"},
     {"title":"IKE Genealogy","description":"Tworzę aplikację do genealogii dostosowaną do polskich realiów.","descriptionEn":"I am developing a genealogy app tailored to Polish genealogy."},
-    {"title":"IKE Ultimate Card Game","description":"Tworzę grę karcianą osadzoną w uniwersum IKE.","descriptionEn":"I am developing a card game set in the IKE universe."},
-    {"title":"IKE Travel Tracker 1.6","description":"Testuję aktualizację 1.6 i przygotowuję ją do premiery.","descriptionEn":"I am testing update 1.6 and preparing it for release."}
+    {"title":"IKE Ultimate Card Game","description":"Tworzę grę karcianą osadzoną w uniwersum IKE.","descriptionEn":"I am developing a card game set in the IKE universe."}
   ],
   // Newsy: dodawaj nowe wpisy na początku. Data w formacie RRRR-MM-DD.
   // W widoku strony pozostaje maksymalnie 10 najnowszych wpisów.
@@ -1283,6 +1282,7 @@ const SITE = {
     unavailable: { pl: 'Projekt niedostępny', en: 'Project unavailable', rank: 2 }
   },
   projects: [
+    {"category":"inne","title":"Punk Poezja","titleEn":"Punk Poetry","description":"Moje autorskie utwory poetyckie.","descriptionEn":"My original poetry.","statusKind":"published","view":"poetry"},
     {"category":"inne","title":"Drzewo Genealogiczne","titleEn":"Family Tree","description":"Razem z członkiem rodziny pracujemy nad własnym drzewem genealogicznym. Nie mogę go niestety opublikować, ale jeżeli jesteśmy spokrewnieni, znajdziesz moją pracę w FamilySearch. Obecnie nasze drzewo liczy ponad 4500 osób!","descriptionEn":"Together with a family member, I am working on our family tree. Unfortunately, I cannot publish it, but if we are related, you can find my work on FamilySearch. Our family tree currently contains more than 4,500 people!","statusKind":"pending"},
     {"category":"inne","title":"Mistrz Mowy Ciała: Zadania Praktyczne dla Mówcy Scenicznego","titleEn":"Body Language Mastery: Practical Exercises for Public Speakers","description":"Mój kurs na Udemy poświęcony praktycznym ćwiczeniom z mowy ciała dla mówców scenicznych. Do kursu dołączyło ponad 180 uczestników. Dostępny wyłącznie w języku polskim.","descriptionEn":"My Udemy course focused on practical body language exercises for public speakers. More than 180 students have enrolled. Available exclusively in Polish.","type":"Kurs Udemy (PL)","typeEn":"Udemy course (Polish only)","url":"https://www.udemy.com/course/mistrz-mowy-ciaa-zadania-praktyczne-dla-mowcy-scenicznego/?referralCode=1AEA36C76C694215E9AE","statusKind":"published"},
     {"category":"ksiazki","title":"Poetry to Overanalyze: Pandemic-Era Cascade of Colors","description":"Mój eksperymentalny zbiór poezji, który określam jako Punk Poetry. Zawarłem w nim 16 utworów napisanych w latach okołopandemicznych oraz 4 dodatkowe, w tym 3 napisane w 2026 roku specjalnie na potrzeby tej publikacji. Cały zbiór dostępny jest po polsku i angielsku. Interpretację utworów pozostawiam czytelnikom.","descriptionEn":"My experimental poetry collection, which I call Punk Poetry. It contains 16 pieces I wrote in the years surrounding the pandemic and 4 additional works, including 3 I wrote in 2026 especially for this publication. The complete collection is available in English and Polish. I leave the interpretation of each piece to the reader.","type":"E-book Kindle (PL / EN)","typeEn":"Kindle e-book (EN / PL)","image":"assets/poetry-to-overanalyze-cover.svg?v=bde99eecf260b","imageKind":"cover","url":"https://www.amazon.com/dp/B0HTKFXFYT","statusKind":"published"},
