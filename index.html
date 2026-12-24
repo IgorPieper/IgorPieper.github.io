@@ -183,7 +183,7 @@ body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
 .news-count{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
 .news-track{--news-card-width:min(100%,340px);display:flex;gap:12px;min-width:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-color:var(--active-line) var(--tile);scrollbar-width:thin;padding-bottom:8px}
 .news-track .project{flex:0 0 var(--news-card-width);min-width:0;min-height:260px;scroll-snap-align:start;box-shadow:none;padding:18px}
-.news-track::after{content:'';flex:0 0 max(0px,calc(100% - var(--news-card-width)));margin-left:-12px;pointer-events:none}
+
 .news-track .project[href]:hover{transform:none}
 .news-track .project strong{font-size:18px}
 .news-track .project p{font-size:14px;margin-top:8px}
@@ -360,7 +360,7 @@ details[open]>.experience-summary .experience-chevron{transform:rotate(225deg);m
   </section>
 </div>
 
-<script src="content.js?v=6466525dc3f1"></script>
+<script src="content.js?v=bbdf84ee5e2b"></script>
 <script src="poetry-data.js"></script>
 <script src="books-data.js?v=ffada0b3dacb"></script>
 <script>
@@ -754,21 +754,29 @@ function renderNews(items){
   for(const item of items)track.append(newsCard(item));
   section.append(track);
   let index=0;
-  const update=()=>{count.textContent=(index+1)+' / '+items.length;prev.disabled=index===0;next.disabled=index===items.length-1;};
+  const maxScroll=()=>Math.max(0,track.scrollWidth-track.clientWidth);
+  const position=i=>Math.min(maxScroll(),Math.max(0,track.children[i].offsetLeft-track.children[0].offsetLeft));
+  const update=()=>{count.textContent=(index+1)+' / '+items.length;prev.disabled=track.scrollLeft<=1;next.disabled=track.scrollLeft>=maxScroll()-1;};
   const go=target=>{
-    index=Math.max(0,Math.min(items.length-1,target));update();
-    const card=track.children[index];
-    track.scrollTo({left:card.offsetLeft-track.children[0].offsetLeft,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+    const current=track.scrollLeft;
+    const direction=target>index?1:-1;
+    let i=Math.max(0,Math.min(items.length-1,target));
+    while(i>0&&i<items.length-1&&Math.abs(position(i)-current)<=1)i+=direction;
+    track.scrollTo({left:position(i),behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
   };
   prev.onclick=()=>go(index-1);next.onclick=()=>go(index+1);
-  track.addEventListener('scroll',()=>{
+  const sync=()=>{
+    if(maxScroll()>1&&track.scrollLeft>=maxScroll()-1){index=items.length-1;update();return;}
     let closest=0,dist=Infinity;
     for(let i=0;i<track.children.length;i++){
-      const d=Math.abs(track.children[i].offsetLeft-track.children[0].offsetLeft-track.scrollLeft);
+      const d=Math.abs(position(i)-track.scrollLeft);
       if(d<dist){dist=d;closest=i;}
     }
     index=closest;update();
-  },{passive:true});
+  };
+  track.addEventListener('scroll',sync,{passive:true});
+  if(typeof ResizeObserver==='function'){const observer=new ResizeObserver(()=>{if(!track.isConnected){observer.disconnect();return;}sync();});observer.observe(track);}
+  requestAnimationFrame(sync);
   track.addEventListener('keydown',e=>{
     if(e.target!==track)return;
     if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(index+(e.key==='ArrowRight'?1:-1));}
