@@ -22,12 +22,30 @@ jobs:
       - uses: actions/checkout@v4
       - name: Fetch public book repository
         run: git clone --depth 1 --branch main https://github.com/IgorPieper/Book_Takeaways.git "$RUNNER_TEMP/book-takeaways"
+      - name: Fetch public poetry repository
+        run: git clone --depth 1 --branch main https://github.com/IgorPieper/Opowiadania.git "$RUNNER_TEMP/poetry"
       - name: Generate static site
         run: |
           mkdir -p _site
           cp index.html content.js favicon.svg _site/
           if [ -d assets ]; then cp -R assets _site/; fi
           python3 scripts/build_books.py "$RUNNER_TEMP/book-takeaways" _site/books-data.js
+          python3 - "$RUNNER_TEMP/poetry" _site/poetry-data.js <<'PY'
+          import json, pathlib, re, sys, urllib.parse
+          root = pathlib.Path(sys.argv[1])
+          data = {}
+          for lang, folder in [('pl', root), ('en', root / 'Translation')]:
+              data[lang] = [{'name': p.name, 'url': 'https://github.com/IgorPieper/Opowiadania/blob/main/' + urllib.parse.quote(p.relative_to(root).as_posix())} for p in sorted(folder.glob('*.txt')) if re.match(r'^\d+_.+\.txt
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
+, p.name, re.I)]
+          pathlib.Path(sys.argv[2]).write_text('window.POETRY_DATA = ' + json.dumps(data, ensure_ascii=False) + ';', encoding='utf-8')
+          PY
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
