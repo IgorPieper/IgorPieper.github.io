@@ -360,7 +360,8 @@ details[open]>.experience-summary .experience-chevron{transform:rotate(225deg);m
   </section>
 </div>
 
-<script src="content.js?v=340ea12db9ad"></script>
+<script src="content.js?v=6466525dc3f1"></script>
+<script src="poetry-data.js"></script>
 <script src="books-data.js?v=ffada0b3dacb"></script>
 <script>
 'use strict';
@@ -545,6 +546,7 @@ function makeCard(p){
   }
   const projectStatus=Object.hasOwn(SITE.projectStatuses||{},p.statusKind)?SITE.projectStatuses[p.statusKind]:null;
   if(projectStatus){ const footer=document.createElement('div'); footer.className='project-state'; const state=document.createElement('span'); state.className='project-state-label '+p.statusKind; state.textContent=language==='en'?(p.statusLabelEn||projectStatus.en):(p.statusLabel||projectStatus.pl); footer.append(state); const note=language==='en'?(p.statusNoteEn||p.statusNote):p.statusNote; if(note){const detail=document.createElement('span');detail.className='project-status-note';detail.textContent=note;footer.append(detail);} card.append(footer); }
+  if(p.view==='poetry'){card.classList.add('news-detail-card');const button=document.createElement('button');button.type='button';button.className='news-detail-trigger';button.textContent=text('Zobacz utwory','Browse poems');button.onclick=()=>show('poetry');card.append(button);}
   return card;
 }
 
@@ -557,6 +559,7 @@ function appendPlaceholder(id, target=content){
 }
 
 function setHeader(id){
+  if(id==='poetry'){panelTitle.textContent=text('Punk Poezja','Punk Poetry');panelDescription.textContent=text('Moje autorskie utwory poetyckie.','My original poetry.');return;}
   if(id===SUPPORT){
     panelTitle.textContent=text('Wesprzyj','Support me');
     panelDescription.textContent=text('Dobrowolne wpłaty na rozwój moich projektów.','Voluntary donations to support the development of my projects.');
@@ -972,6 +975,31 @@ function renderExperience(){
   content.replaceChildren(page);
 }
 
+async function renderPoetry(version){
+  status(text('Wczytywanie poezji…','Loading poetry…'));
+  const lang=language;
+  try{
+    let entries=window.POETRY_DATA?.[lang];
+    if(!Array.isArray(entries)){
+      const folder=lang==='en'?'/Translation':'';
+      const files=await getJSON('https://api.github.com/repos/IgorPieper/Opowiadania/contents'+folder+'?ref=main');
+      entries=files.filter(f=>f.type==='file'&&/^\d+_.+\.txt$/i.test(f.name)).map(f=>({name:f.name,url:f.html_url}));
+    }
+    if(version!==renderVersion)return;
+    content.replaceChildren();
+    const back=document.createElement('button');back.type='button';back.className='category';back.style.gridColumn='1/-1';back.textContent=text('← Wróć do Pozostałe','← Back to Other');back.onclick=()=>show('inne');content.append(back);
+    for(const entry of [...entries].sort((a,b)=>a.name.localeCompare(b.name,lang,{numeric:true}))){
+      const title=entry.name.replace(/^\d+_/,'').replace(/\.txt$/i,'').replace(/_/g,' ');
+      content.append(makeCard({title,url:entry.url,description:'Igor Pieper'}));
+    }
+    if(!entries.length){const p=document.createElement('p');p.className='status';p.textContent=text('Brak utworów w tym języku.','No poems in this language.');content.append(p);}
+  }catch(error){
+    if(version!==renderVersion)return;
+    status(text('Nie udało się wczytać poezji.','Could not load poetry.'));
+    const a=document.createElement('a');a.href='https://github.com/IgorPieper/Opowiadania'+(lang==='en'?'/tree/main/Translation':'');a.target='_blank';a.rel='noopener noreferrer';a.textContent=text('Otwórz repozytorium','Open repository');content.append(a);
+    const b=document.createElement('button');b.type='button';b.textContent=text('Wróć','Back');b.onclick=()=>show('inne');content.append(b);
+  }
+}
 async function show(id){
   if(id===SUPPORT && location.hash!=='#support')history.pushState(null,'','#support');
   else if(id!==SUPPORT && location.hash==='#support')history.pushState(null,'',location.pathname+location.search);
@@ -985,11 +1013,12 @@ async function show(id){
   shortTitlesControl.hidden=id!=='opracowania';
   const version=++renderVersion;
   setHeader(id);
-  for(const b of categories.children) b.setAttribute('aria-pressed', String(b.dataset.category===id));
+  for(const b of categories.children) b.setAttribute('aria-pressed', String(b.dataset.category===(id==='poetry'?'inne':id)));
   content.replaceChildren();
   if(id===HOME){renderHome();return;}
   if(id===SUPPORT){renderSupport();return;}
   if(id==='doswiadczenie'){renderExperience();return;}
+  if(id==='poetry'){await renderPoetry(version);return;}
   if(id!=='opracowania'){
     const categoryItems=SITE.projects.filter(x=>x.category===id);
     const items=id==='gry'?categoryItems:sortProjects(categoryItems);
